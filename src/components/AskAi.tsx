@@ -49,7 +49,7 @@ type AskAiProps = {
 };
 
 export function AskAi({
-  placeholder = "Ask anything about Kate…",
+  placeholder = "Ask anything about my work…",
   className,
 }: AskAiProps) {
   const [value, setValue] = React.useState("");

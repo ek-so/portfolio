@@ -1,0 +1,53 @@
+---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  actionHref?: string;
+  actionLabel?: string;
+  class?: string;
+  contentClass?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  actionHref,
+  actionLabel,
+  class: className,
+  contentClass,
+} = Astro.props;
+---
+
+<section id={id} class={cn("scroll-mt-28 py-20 md:py-28", className)}>
+  <div class="mx-auto w-full max-w-6xl px-6">
+    {
+      (eyebrow || title || actionLabel) && (
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+          <div class="max-w-2xl space-y-3">
+            {eyebrow && (
+              <p class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
+                {eyebrow}
+              </p>
+            )}
+            {title && <h2 class="text-title text-foreground">{title}</h2>}
+          </div>
+          {actionHref && actionLabel && (
+            <a
+              href={actionHref}
+              class="text-sm font-medium text-ink-subtle underline-offset-4 hover:text-foreground hover:underline"
+            >
+              {actionLabel}
+            </a>
+          )}
+        </div>
+      )
+    }
+    <div class={cn(contentClass)}>
+      <slot />
+    </div>
+  </div>
+</section>

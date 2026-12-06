@@ -1,0 +1,23 @@
+---
+import { Card, CardContent } from "@/components/ui/card";
+
+interface Props {
+  body: string;
+  name: string;
+  role: string;
+}
+
+const { body, name, role } = Astro.props;
+---
+
+<Card className="h-full gap-0 py-0">
+  <CardContent className="flex h-full flex-col justify-between gap-8 px-6 py-6">
+    <p class="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
+      “{body}”
+    </p>
+    <div>
+      <p class="text-sm font-medium text-foreground">{name}</p>
+      <p class="text-sm text-muted-foreground">{role}</p>
+    </div>
+  </CardContent>
+</Card>

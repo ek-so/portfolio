@@ -1,0 +1,177 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import Pill from "@/components/Pill.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import Quote from "@/components/Quote.astro";
+import Marquee from "@/components/Marquee.astro";
+import HeroStack from "@/components/HeroStack.astro";
+import { Faq } from "@/components/Faq";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { site } from "@/config/site";
+import { aboutStats, faqs, projects, quotes, services } from "@/data/home";
+import { cn } from "@/lib/utils";
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <main>
+    <section class="px-6 pt-28 pb-16 md:pt-36 md:pb-24">
+      <div
+        class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"
+      >
+        <div class="space-y-8">
+          <Pill tone="status">{site.availability}</Pill>
+          <div class="space-y-5">
+            <h1 class="text-display max-w-xl text-foreground">
+              Design that holds up in real products.
+            </h1>
+            <p class="max-w-lg text-lead text-muted-foreground">
+              {site.description}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${site.email}`}
+              class={cn(buttonVariants({ size: "lg" }))}
+            >
+              <span
+                class="flex size-6 items-center justify-center rounded-full bg-primary-foreground/15 text-[10px] font-semibold"
+              >
+                {site.author
+                  .split(" ")
+                  .map((part) => part[0])
+                  .join("")}
+              </span>
+              Book a call with me
+            </a>
+            <a
+              href="#work"
+              class={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+            >
+              See selected work
+            </a>
+          </div>
+          <p class="text-sm text-muted-foreground">
+            {site.role} · Systems, research, and shipping
+          </p>
+        </div>
+
+        <HeroStack />
+      </div>
+    </section>
+
+    <Section
+      id="work"
+      eyebrow="Selected work"
+      title="Latest projects"
+      actionHref="#work"
+      actionLabel="View all projects"
+      contentClass="grid gap-5 sm:grid-cols-2"
+    >
+      {projects.map((project) => <ProjectCard {...project} />)}
+    </Section>
+
+    <Section class="pt-0 md:pt-0">
+      <Quote {...quotes[0]} />
+    </Section>
+
+    <Section
+      id="services"
+      eyebrow="Services"
+      title="Ways I can help"
+      contentClass="space-y-8"
+    >
+      <p class="max-w-2xl text-lead text-muted-foreground">
+        From early product definition to systems that keep a team moving. The
+        same reusable pieces below power every section of this site.
+      </p>
+      <Marquee items={services} />
+    </Section>
+
+    <Section
+      id="about"
+      eyebrow="About"
+      title="Designing experiences that solve real problems"
+      contentClass="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]"
+    >
+      <Card className="gap-0 overflow-hidden py-0">
+        <CardContent className="space-y-8 px-6 py-8">
+          {
+            aboutStats.map((stat) => (
+              <div>
+                <p class="font-display text-5xl tracking-tight md:text-6xl">
+                  {stat.value}
+                </p>
+                <p class="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+              </div>
+            ))
+          }
+        </CardContent>
+      </Card>
+
+      <div class="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+        <p>
+          I love turning messy product ideas into something clear and usable. The
+          goal is not just a nicer interface. It is a system people can keep
+          shipping with.
+        </p>
+        <p>
+          I care about the small decisions: naming, empty states, hierarchy, and
+          how a pattern holds up after the first release. That attention is what
+          makes the work feel quiet and solid.
+        </p>
+        <p>
+          This site is a foundation first. Case studies, richer motion, and an AI
+          assistant can grow on top of the same components and content model.
+        </p>
+      </div>
+    </Section>
+
+    <Section
+      eyebrow="Clients"
+      title="What partners say"
+      contentClass="grid gap-5 md:grid-cols-3"
+    >
+      {quotes.map((quote) => <Quote {...quote} />)}
+    </Section>
+
+    <Section
+      id="faq"
+      eyebrow="FAQ"
+      title="Your questions answered"
+      contentClass="max-w-3xl"
+    >
+      <Faq client:visible items={faqs} />
+    </Section>
+
+    <section class="px-6 pb-24">
+      <div
+        class="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl border border-border/70 bg-surface px-8 py-10 shadow-soft md:flex-row md:items-center md:px-10"
+      >
+        <div class="max-w-xl space-y-3">
+          <h2 class="text-title">Still shaping something?</h2>
+          <p class="text-muted-foreground">
+            Tell me what you are trying to ship. We can start with a short
+            discovery call and a clear first milestone.
+          </p>
+        </div>
+        <a
+          href={`mailto:${site.email}`}
+          class={cn(buttonVariants({ size: "lg" }))}
+        >
+          Schedule now
+        </a>
+      </div>
+    </section>
+
+    <footer class="border-t border-border/70 px-6 py-8">
+      <div
+        class="mx-auto flex w-full max-w-6xl flex-col gap-3 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"
+      >
+        <p>{site.author}</p>
+        <p>Built with Astro, React, Tailwind, and shadcn/ui.</p>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>

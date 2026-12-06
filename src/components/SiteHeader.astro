@@ -1,0 +1,43 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/config/site";
+import { cn } from "@/lib/utils";
+---
+
+<header class="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
+  <div
+    class="pointer-events-auto mx-auto flex max-w-4xl items-center justify-between gap-4 rounded-pill border border-border/80 bg-surface/90 px-3 py-2 shadow-pill backdrop-blur-md"
+  >
+    <a href="/" class="flex min-w-0 items-center gap-2.5 rounded-pill px-2 py-1">
+      <span
+        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xs font-semibold text-primary-foreground"
+      >
+        {site.author
+          .split(" ")
+          .map((part) => part[0])
+          .join("")}
+      </span>
+      <span class="truncate text-sm font-medium">{site.author}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-pill px-3 py-2 text-sm text-ink-subtle transition-colors hover:bg-surface-muted hover:text-foreground"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href={`mailto:${site.email}`}
+      class={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+    >
+      Contact
+    </a>
+  </div>
+</header>

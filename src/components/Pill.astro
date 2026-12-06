@@ -1,0 +1,31 @@
+---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  tone?: "neutral" | "status" | "surface";
+  class?: string;
+}
+
+const { tone = "neutral", class: className } = Astro.props;
+
+const tones = {
+  neutral: "border-border/80 bg-surface text-ink-subtle shadow-pill",
+  status: "border-border/80 bg-surface text-foreground shadow-pill",
+  surface: "border-transparent bg-surface-muted text-ink-subtle",
+} as const;
+---
+
+<span
+  class={cn(
+    "inline-flex items-center gap-2 rounded-pill border px-3 py-1.5 text-xs font-medium",
+    tones[tone],
+    className,
+  )}
+>
+  {
+    tone === "status" && (
+      <span class="size-1.5 rounded-full bg-status" aria-hidden="true" />
+    )
+  }
+  <slot />
+</span>

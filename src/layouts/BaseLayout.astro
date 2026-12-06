@@ -1,13 +1,16 @@
 ---
 import "@/styles/globals.css";
+import PageFrame from "@/components/PageFrame.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 
 interface Props {
   title: string;
   description?: string;
+  /** Content rail width. Landing pages use 1400, reading pages use 1000. */
+  width?: "landing" | "reading";
 }
 
-const { title, description } = Astro.props;
+const { title, description, width = "landing" } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,21 +21,12 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     {description && <meta name="description" content={description} />}
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=switzer@500,600&f[]=fragment-mono@400&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
   </head>
-  <body class="min-h-dvh text-foreground">
-    <SiteHeader />
-    <slot />
+  <body class="min-h-dvh bg-background text-foreground">
+    <PageFrame width={width}>
+      <SiteHeader />
+      <slot />
+    </PageFrame>
   </body>
 </html>

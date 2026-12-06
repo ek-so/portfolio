@@ -1,177 +1,213 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Container from "@/components/Container.astro";
+import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
-import Pill from "@/components/Pill.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import Quote from "@/components/Quote.astro";
 import Marquee from "@/components/Marquee.astro";
-import HeroStack from "@/components/HeroStack.astro";
+import SocialProof from "@/components/SocialProof.astro";
+import WorkHistory from "@/components/WorkHistory.astro";
+import PricingCard from "@/components/PricingCard.astro";
+import BlogCard from "@/components/BlogCard.astro";
+import { AskAi } from "@/components/AskAi";
 import { Faq } from "@/components/Faq";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { site } from "@/config/site";
-import { aboutStats, faqs, projects, quotes, services } from "@/data/home";
+import {
+  about,
+  faqs,
+  featuredQuote,
+  posts,
+  pricingPlans,
+  pricingSteps,
+  projects,
+  quotes,
+  services,
+} from "@/data/home";
 import { cn } from "@/lib/utils";
 ---
 
-<BaseLayout title={site.title} description={site.description}>
+<BaseLayout title={site.title} description={site.description} width="landing">
   <main>
-    <section class="px-6 pt-28 pb-16 md:pt-36 md:pb-24">
-      <div
-        class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"
-      >
-        <div class="space-y-8">
-          <Pill tone="status">{site.availability}</Pill>
-          <div class="space-y-5">
-            <h1 class="text-display max-w-xl text-foreground">
-              Design that holds up in real products.
-            </h1>
-            <p class="max-w-lg text-lead text-muted-foreground">
-              {site.description}
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              class={cn(buttonVariants({ size: "lg" }))}
-            >
-              <span
-                class="flex size-6 items-center justify-center rounded-full bg-primary-foreground/15 text-[10px] font-semibold"
-              >
-                {site.author
-                  .split(" ")
-                  .map((part) => part[0])
-                  .join("")}
-              </span>
-              Book a call with me
-            </a>
-            <a
-              href="#work"
-              class={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-            >
-              See selected work
-            </a>
-          </div>
-          <p class="text-sm text-muted-foreground">
-            {site.role} · Systems, research, and shipping
+    <!-- Hero -->
+    <section class="border-b border-border py-20 md:py-28">
+      <Container class="flex flex-col items-center gap-10 text-center">
+        <div class="space-y-6">
+          <h1 class="text-display text-balance">
+            <span class="block text-muted-foreground">Hey there, I'm Kate 👋🏻</span>
+            <span class="block text-foreground">
+              Product designer for 12+ years
+            </span>
+          </h1>
+          <p class="mx-auto max-w-2xl text-lead text-muted-foreground">
+            {site.description}
           </p>
         </div>
-
-        <HeroStack />
-      </div>
+        <AskAi client:load />
+      </Container>
     </section>
 
+    <SocialProof />
+
+    <!-- Latest projects -->
     <Section
       id="work"
       eyebrow="Selected work"
-      title="Latest projects"
-      actionHref="#work"
-      actionLabel="View all projects"
-      contentClass="grid gap-5 sm:grid-cols-2"
+      title="Latest Projects"
+      contentClass="grid gap-8 sm:grid-cols-2"
     >
       {projects.map((project) => <ProjectCard {...project} />)}
     </Section>
 
-    <Section class="pt-0 md:pt-0">
-      <Quote {...quotes[0]} />
+    <Band contentClass="flex justify-center">
+      <a
+        href="#work"
+        class="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+      >
+        View all my projects ↗
+      </a>
+    </Band>
+
+    <!-- Featured quote -->
+    <Section>
+      <Quote {...featuredQuote} featured />
     </Section>
 
+    <!-- Services -->
     <Section
       id="services"
       eyebrow="Services"
-      title="Ways I can help"
+      title="Services that supercharge your business."
       contentClass="space-y-8"
     >
       <p class="max-w-2xl text-lead text-muted-foreground">
-        From early product definition to systems that keep a team moving. The
-        same reusable pieces below power every section of this site.
+        My tech stack and the craft I ship with — product, brand, motion, and
+        systems.
       </p>
       <Marquee items={services} />
     </Section>
 
+    <!-- About -->
     <Section
       id="about"
       eyebrow="About"
-      title="Designing experiences that solve real problems"
-      contentClass="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]"
+      title="Designing experiences that solve real problems."
+      contentClass="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]"
+      grid
     >
-      <Card className="gap-0 overflow-hidden py-0">
-        <CardContent className="space-y-8 px-6 py-8">
-          {
-            aboutStats.map((stat) => (
-              <div>
-                <p class="font-display text-5xl tracking-tight md:text-6xl">
-                  {stat.value}
-                </p>
-                <p class="mt-2 text-sm text-muted-foreground">{stat.label}</p>
-              </div>
-            ))
-          }
-        </CardContent>
-      </Card>
+      <div class="space-y-6">
+        <div>
+          <p class="font-display text-6xl tracking-tight md:text-7xl">
+            {about.stat}
+          </p>
+          <p class="mt-2 text-sm text-muted-foreground">{about.statLabel}</p>
+        </div>
+        <WorkHistory />
+      </div>
 
       <div class="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-        <p>
-          I love turning messy product ideas into something clear and usable. The
-          goal is not just a nicer interface. It is a system people can keep
-          shipping with.
-        </p>
-        <p>
-          I care about the small decisions: naming, empty states, hierarchy, and
-          how a pattern holds up after the first release. That attention is what
-          makes the work feel quiet and solid.
-        </p>
-        <p>
-          This site is a foundation first. Case studies, richer motion, and an AI
-          assistant can grow on top of the same components and content model.
-        </p>
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </Section>
 
+    <!-- Pricing -->
     <Section
-      eyebrow="Clients"
-      title="What partners say"
-      contentClass="grid gap-5 md:grid-cols-3"
+      id="pricing"
+      eyebrow="Pricing"
+      title="Simple pricing. Standout designs."
+      contentClass="space-y-10"
+    >
+      <p class="max-w-2xl text-lead text-muted-foreground">
+        Clear costs, no hidden fees. Select from monthly subscriptions or
+        individual project rates.
+      </p>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          pricingSteps.map((step, index) => (
+            <div class="rounded-2xl border border-border/70 bg-surface p-5 shadow-soft">
+              <p class="font-mono text-xs text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 class="mt-3 font-display text-lg font-semibold tracking-tight">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-sm text-muted-foreground">{step.body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        {pricingPlans.map((plan) => <PricingCard {...plan} />)}
+      </div>
+    </Section>
+
+    <!-- Testimonials -->
+    <Section
+      eyebrow="Trusted by many"
+      title="Hear from what my clients have to say."
+      contentClass="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
     >
       {quotes.map((quote) => <Quote {...quote} />)}
     </Section>
 
+    <!-- FAQ -->
     <Section
       id="faq"
       eyebrow="FAQ"
-      title="Your questions answered"
+      title="Your questions answered."
       contentClass="max-w-3xl"
     >
       <Faq client:visible items={faqs} />
     </Section>
 
-    <section class="px-6 pb-24">
+    <!-- Discovery CTA -->
+    <Section>
       <div
-        class="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl border border-border/70 bg-surface px-8 py-10 shadow-soft md:flex-row md:items-center md:px-10"
+        class="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border/70 bg-surface px-8 py-10 shadow-soft md:flex-row md:items-center md:px-10"
       >
         <div class="max-w-xl space-y-3">
-          <h2 class="text-title">Still shaping something?</h2>
+          <h2 class="text-title">Still not sure? Book a free discovery call.</h2>
           <p class="text-muted-foreground">
-            Tell me what you are trying to ship. We can start with a short
-            discovery call and a clear first milestone.
+            Learn more about how I work and how I can help you and your business
+            take the next step.
           </p>
         </div>
         <a
           href={`mailto:${site.email}`}
           class={cn(buttonVariants({ size: "lg" }))}
         >
-          Schedule now
+          Schedule Now
         </a>
       </div>
-    </section>
+    </Section>
 
-    <footer class="border-t border-border/70 px-6 py-8">
-      <div
-        class="mx-auto flex w-full max-w-6xl flex-col gap-3 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"
+    <!-- Blog -->
+    <Section
+      id="blog"
+      eyebrow="Blog"
+      title="From my blog, design insights."
+      actionHref="#blog"
+      actionLabel="View All"
+      contentClass="grid gap-5 md:grid-cols-2"
+    >
+      {posts.map((post) => <BlogCard {...post} />)}
+    </Section>
+
+    <Band
+      as="footer"
+      border="top"
+      contentClass="flex flex-col gap-3 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"
+    >
+      <p>{site.author}</p>
+      <a
+        href={`mailto:${site.email}`}
+        class="hover:text-foreground hover:underline"
       >
-        <p>{site.author}</p>
-        <p>Built with Astro, React, Tailwind, and shadcn/ui.</p>
-      </div>
-    </footer>
+        {site.email}
+      </a>
+    </Band>
   </main>
 </BaseLayout>

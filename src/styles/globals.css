@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -30,6 +32,10 @@
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
   --shadow-pill: var(--elevation-pill);
+
+  /* Content widths → max-w-landing / max-w-reading */
+  --container-landing: var(--width-landing);
+  --container-reading: var(--width-reading);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -74,9 +80,10 @@
   --radius: 1rem;
   --radius-full: 9999px;
 
-  --family-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --family-display: "Switzer", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --family-mono: "Fragment Mono", ui-monospace, monospace;
+  /* Same stack as maple.dev — Geist for UI + display, Geist Mono for labels */
+  --family-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --family-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --family-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --size-display: clamp(2.75rem, 6vw, 4rem);
   --size-title: clamp(1.75rem, 3vw, 2.625rem);
@@ -86,10 +93,14 @@
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.14);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
 
-  --background: oklch(0.985 0 0);
+  --width-landing: 87.5rem; /* 1400px — landing / marketing pages */
+  --width-reading: 62.5rem; /* 1000px — long-form / case study pages */
+
+  /* Notebook paper — same grey across the whole page */
+  --background: oklch(0.975 0 0);
   --foreground: oklch(0.145 0 0);
   --surface: oklch(1 0 0);
-  --surface-muted: oklch(0.975 0 0);
+  --surface-muted: oklch(0.97 0 0);
   --ink-subtle: oklch(0.42 0 0);
 
   --card: oklch(1 0 0);
@@ -175,17 +186,13 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
-    background-size: 72px 72px;
-    background-position: center top;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold tracking-tight;
+    /* Medium reads cleaner than semibold at large display sizes (Launchfolio-style). */
+    @apply font-display font-medium tracking-tight;
   }
 }
 
@@ -200,4 +207,21 @@
 
 @utility animate-marquee {
   animation: marquee 32s linear infinite;
+}
+
+/* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 70%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 70%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 72px 72px;
+  background-position: center top;
 }

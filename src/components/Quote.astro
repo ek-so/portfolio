@@ -1,23 +1,44 @@
 ---
-import { Card, CardContent } from "@/components/ui/card";
-
 interface Props {
   body: string;
   name: string;
   role: string;
+  avatar?: string;
+  featured?: boolean;
 }
 
-const { body, name, role } = Astro.props;
+const { body, name, role, avatar, featured = false } = Astro.props;
 ---
 
-<Card className="h-full gap-0 py-0">
-  <CardContent className="flex h-full flex-col justify-between gap-8 px-6 py-6">
-    <p class="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
-      “{body}”
-    </p>
-    <div>
-      <p class="text-sm font-medium text-foreground">{name}</p>
-      <p class="text-sm text-muted-foreground">{role}</p>
-    </div>
-  </CardContent>
-</Card>
+{
+  featured ? (
+    <figure class="mx-auto flex max-w-3xl flex-col items-center gap-8 text-center">
+      <blockquote class="font-display text-2xl leading-snug tracking-tight text-foreground md:text-3xl">
+        “{body}”
+      </blockquote>
+      <figcaption class="flex items-center gap-3">
+        {avatar && (
+          <img
+            src={avatar}
+            alt=""
+            class="size-11 rounded-full object-cover"
+          />
+        )}
+        <div class="text-left">
+          <p class="text-sm font-semibold text-foreground">{name}</p>
+          <p class="text-sm text-muted-foreground">{role}</p>
+        </div>
+      </figcaption>
+    </figure>
+  ) : (
+    <figure class="flex h-full flex-col justify-between gap-8 rounded-2xl border border-border/70 bg-surface p-6 shadow-soft">
+      <blockquote class="font-display text-xl leading-snug tracking-tight text-foreground">
+        “{body}”
+      </blockquote>
+      <figcaption>
+        <p class="text-sm font-medium text-foreground">{name}</p>
+        <p class="text-sm text-muted-foreground">{role}</p>
+      </figcaption>
+    </figure>
+  )
+}

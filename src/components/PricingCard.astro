@@ -1,0 +1,86 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  name: string;
+  description: string;
+  price: string;
+  period: string;
+  cta: string;
+  perks: readonly string[];
+  featured?: boolean;
+}
+
+const {
+  name,
+  description,
+  price,
+  period,
+  cta,
+  perks,
+  featured = false,
+} = Astro.props;
+---
+
+<article
+  class={cn(
+    "flex h-full flex-col gap-6 rounded-2xl border p-6 shadow-soft md:p-8",
+    featured
+      ? "border-foreground bg-primary text-primary-foreground"
+      : "border-border/70 bg-surface text-foreground",
+  )}
+>
+  <div class="space-y-3">
+    <div class="flex items-center justify-between gap-3">
+      <h3 class="font-display text-xl font-semibold tracking-tight">{name}</h3>
+      {
+        featured && (
+          <span class="rounded-pill bg-primary-foreground/10 px-3 py-1 text-xs font-medium">
+            Slots available
+          </span>
+        )
+      }
+    </div>
+    <p class={cn("text-sm leading-relaxed", featured ? "text-primary-foreground/75" : "text-muted-foreground")}>
+      {description}
+    </p>
+  </div>
+
+  <div class="flex items-end gap-1">
+    <p class="font-display text-4xl tracking-tight md:text-5xl">{price}</p>
+    {
+      period && (
+        <p class={cn("pb-1 text-sm", featured ? "text-primary-foreground/70" : "text-muted-foreground")}>
+          {period}
+        </p>
+      )
+    }
+  </div>
+
+  <ul class="space-y-3">
+    {
+      perks.map((perk) => (
+        <li class="flex items-start gap-2 text-sm">
+          <span class={cn("mt-1 size-1.5 shrink-0 rounded-full", featured ? "bg-primary-foreground" : "bg-foreground")} />
+          <span class={featured ? "text-primary-foreground/85" : "text-ink-subtle"}>
+            {perk}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a
+    href="#pricing"
+    class={cn(
+      buttonVariants({ size: "lg" }),
+      "mt-auto w-full",
+      featured
+        ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+        : "",
+    )}
+  >
+    {cta}
+  </a>
+</article>

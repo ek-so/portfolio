@@ -1,0 +1,31 @@
+---
+import Container from "@/components/Container.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Narrow notebook rows always use the same vertical padding (32px). */
+  class?: string;
+  contentClass?: string;
+  as?: "section" | "footer" | "div";
+  border?: "bottom" | "top" | "none";
+}
+
+const {
+  class: className,
+  contentClass,
+  as: Tag = "section",
+  border = "bottom",
+} = Astro.props;
+
+const borders = {
+  bottom: "border-b border-border",
+  top: "border-t border-border",
+  none: "",
+} as const;
+---
+
+<Tag class={cn(borders[border], className)}>
+  <Container class={cn("py-8", contentClass)}>
+    <slot />
+  </Container>
+</Tag>

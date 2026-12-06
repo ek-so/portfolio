@@ -4,17 +4,10 @@ import { cn } from "@/lib/utils";
 
 const featured = projects.slice(0, 3);
 
-const tones = {
-  warm: "from-muted via-secondary to-border",
-  cool: "from-surface-muted via-muted to-secondary",
-  soft: "from-border/40 via-secondary to-muted",
-  neutral: "from-secondary via-muted to-surface-muted",
-} as const;
-
 const poses = [
-  "-rotate-6 translate-y-6",
-  "rotate-3 -translate-y-2 z-10",
-  "rotate-8 translate-y-10",
+  "-rotate-6 translate-x-[-8%] translate-y-8",
+  "rotate-2 z-10",
+  "rotate-8 translate-x-[10%] translate-y-10",
 ] as const;
 ---
 
@@ -23,26 +16,16 @@ const poses = [
     featured.map((project, index) => (
       <div
         class={cn(
-          "absolute inset-[12%] overflow-hidden rounded-2xl border border-border/70 bg-linear-to-br shadow-float transition-transform duration-500",
-          tones[project.tone],
+          "absolute inset-[14%] overflow-hidden rounded-2xl border border-border/60 bg-surface shadow-float",
           poses[index],
         )}
         style={`z-index: ${index + 1}`}
       >
-        <div class="absolute inset-5 rounded-xl border border-border/50 bg-surface/75 p-4 shadow-soft backdrop-blur-sm">
-          <p class="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-            Case study
-          </p>
-          <p class="mt-3 font-display text-lg font-semibold tracking-tight">
-            {project.title}
-          </p>
-          <p class="mt-1 text-sm text-muted-foreground">{project.meta}</p>
-          <div class="mt-6 grid grid-cols-3 gap-2">
-            <div class="h-16 rounded-lg bg-muted" />
-            <div class="h-16 rounded-lg bg-surface-muted" />
-            <div class="h-16 rounded-lg bg-border/60" />
-          </div>
-        </div>
+        <img
+          src={project.image}
+          alt={project.title}
+          class="size-full object-cover"
+        />
       </div>
     ))
   }

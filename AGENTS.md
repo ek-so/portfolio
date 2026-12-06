@@ -39,14 +39,30 @@ Compose pages from these instead of one-off markup:
 
 | Chunk | File | Role |
 |---|---|---|
-| SiteHeader | `SiteHeader.astro` | Floating pill navigation |
+| PageFrame | `PageFrame.astro` | Vertical rails + page width (`landing` 1400 / `reading` 1000) |
+| SiteHeader | `SiteHeader.astro` | Sticky pill navigation inside the frame |
+| Container | `Container.astro` | Horizontal padding only (width lives on PageFrame) |
+| Band | `Band.astro` | Narrow full-bleed row; always `py-8` (32px) top + bottom |
 | Pill | `Pill.astro` | Status / meta badges |
-| Section | `Section.astro` | Vertical rhythm + title row |
+| Section | `Section.astro` | Tall content block with bottom rail; optional `grid` |
+| SocialProof | `SocialProof.astro` | Client avatars + logo strip |
 | ProjectCard | `ProjectCard.astro` | Work item |
-| Quote | `Quote.astro` | Testimonial |
+| Quote | `Quote.astro` | Testimonial (`featured` for big centered quote) |
 | Marquee | `Marquee.astro` | Scrolling skill strip |
+| WorkHistory | `WorkHistory.astro` | Role list card |
+| PricingCard | `PricingCard.astro` | Pricing plan |
+| BlogCard | `BlogCard.astro` | Blog / insight teaser |
+| AskAi | `AskAi.tsx` | Centered prompt input (`client:load`); AI backend later |
 | Faq | `Faq.tsx` | Accordion list (`client:visible`) |
 | Button / Card | `components/ui/` | shadcn primitives, pill + soft-shadow styled |
+
+Page layout (notebook):
+- One continuous slightly grey page (`bg-background`). Cards/pills can use white `bg-surface`.
+- `PageFrame` draws the vertical rails only (overlay at `landing` / `reading` width via `--frame-max`).
+- Each `Section` / `Band` / header draws a **full-bleed** horizontal rule edge to edge across the viewport.
+- Narrow rows (header, social proof, link bars, footer) use `Band` or the same `py-8` (32px) — never mix with taller Section padding.
+- `Container` centers content to `--frame-max`. Do not put the horizontal rules on the Container.
+- Pass `grid` on a Section for soft graph paper on that block only. Case studies: `<BaseLayout width="reading">`.
 
 For static links styled as buttons, use `buttonVariants()` on an `<a>` (Astro SSR does not reliably merge `Button asChild` onto children). Keep the React `Button` for real `<button>` interactions.
 

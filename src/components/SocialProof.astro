@@ -1,0 +1,34 @@
+---
+import Band from "@/components/Band.astro";
+import { site } from "@/config/site";
+import { clientAvatars, logos } from "@/data/home";
+---
+
+<Band
+  contentClass="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
+>
+  <div class="flex items-center gap-3">
+    <div class="flex -space-x-2">
+      {
+        clientAvatars.map((src) => (
+          <img
+            src={src}
+            alt=""
+            class="size-9 rounded-full border-2 border-background object-cover"
+          />
+        ))
+      }
+    </div>
+    <p class="text-sm font-medium text-foreground">{site.clientsLabel}</p>
+  </div>
+
+  <div
+    class="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium tracking-tight text-muted-foreground"
+  >
+    {
+      logos.map((logo) => (
+        <span class="font-display text-base text-ink-subtle/80">{logo}</span>
+      ))
+    }
+  </div>
+</Band>

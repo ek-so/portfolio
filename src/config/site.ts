@@ -8,9 +8,7 @@ export const site = {
   availability: "Open to new projects",
   clientsLabel: "99+ Happy clients",
   nav: [
-    { label: "Work", href: "#work" },
-    { label: "Services", href: "#services" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Blog", href: "#blog" },
+    { label: "Works", href: "#work" },
+    { label: "Experience", href: "#about" },
   ],
 } as const;

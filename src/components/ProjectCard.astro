@@ -10,35 +10,57 @@ interface Props {
 }
 
 const { title, meta, image, href = "#work", class: className } = Astro.props;
+
+const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 ---
 
-<a href={href} class={cn("group block", className)}>
-  <article class="space-y-4">
-    <div
-      class="overflow-hidden rounded-2xl border border-border/70 bg-surface-muted shadow-soft"
-    >
-      {
-        image ? (
-          <img
-            src={image}
-            alt={title}
-            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div class="aspect-[4/3] bg-muted" />
-        )
-      }
-    </div>
-    <div class="flex items-end justify-between gap-4 px-1">
-      <div>
-        <h3 class="font-display text-lg font-semibold tracking-tight">{title}</h3>
-        <p class="text-sm text-muted-foreground">{meta}</p>
+<a
+  href={href}
+  class={cn(
+    "group flex min-h-0 min-w-0 translate-y-0 flex-col overflow-hidden rounded-4xl border border-border/70 bg-surface p-3 shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+    "transition-[transform,border-color,box-shadow] duration-500",
+    ease,
+    "motion-reduce:transition-none",
+    "hover:-translate-y-1 hover:border-foreground/20 hover:shadow-pill",
+    className,
+  )}
+>
+  <div class="relative min-h-0 flex-1 overflow-hidden rounded-[calc(var(--radius-4xl)-0.75rem)]">
+    {
+      image ? (
+        <img
+          src={image}
+          alt={title}
+          class="absolute inset-0 size-full object-cover"
+        />
+      ) : (
+        <div class="absolute inset-0 bg-muted"></div>
+      )
+    }
+  </div>
+
+  <div
+    class={cn(
+      // Always visible on mobile; hover-only from md up.
+      "grid grid-rows-[1fr] opacity-100",
+      "md:grid-rows-[0fr] md:opacity-0",
+      "md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100",
+      "transition-[grid-template-rows,opacity] duration-500",
+      ease,
+      "motion-reduce:transition-none",
+    )}
+  >
+    <div class="min-h-0 overflow-hidden">
+      <div class="px-3 pt-4 pb-3">
+        <div class="min-w-0">
+          <p class="text-sm text-muted-foreground">
+            {meta}
+          </p>
+          <h3 class="font-display text-base font-semibold tracking-tight text-foreground md:text-lg">
+            {title}
+          </h3>
+        </div>
       </div>
-      <span
-        class="shrink-0 text-sm font-medium text-ink-subtle transition-colors group-hover:text-foreground"
-      >
-        View Project
-      </span>
     </div>
-  </article>
+  </div>
 </a>

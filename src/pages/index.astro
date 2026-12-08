@@ -5,8 +5,8 @@ import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import Quote from "@/components/Quote.astro";
-import Marquee from "@/components/Marquee.astro";
 import SocialProof from "@/components/SocialProof.astro";
+import ServiceTags from "@/components/ServiceTags.astro";
 import WorkHistory from "@/components/WorkHistory.astro";
 import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
@@ -23,9 +23,24 @@ import {
   pricingSteps,
   projects,
   quotes,
-  services,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
+
+/**
+ * Three flush bento rows on 12 columns:
+ * 1) rectangle + square
+ * 2) three cards — narrow, wide, narrow
+ * 3) square + rectangle (row 1 reversed)
+ */
+const projectLayouts = [
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-7 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-5 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-3 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-6 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-3 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-5 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-7 lg:min-h-0",
+] as const;
 ---
 
 <BaseLayout title={site.title} description={site.description} width="landing">
@@ -55,9 +70,16 @@ import { cn } from "@/lib/utils";
       id="work"
       eyebrow="Selected work"
       title="Latest Projects"
-      contentClass="grid gap-8 sm:grid-cols-2"
+      contentClass="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)_minmax(360px,44vh)_minmax(360px,44vh)] lg:gap-6"
     >
-      {projects.map((project) => <ProjectCard {...project} />)}
+      {
+        projects.map((project, index) => (
+          <ProjectCard
+            {...project}
+            class={projectLayouts[index] ?? projectLayouts[0]}
+          />
+        ))
+      }
     </Section>
 
     <Band contentClass="flex justify-center">
@@ -74,19 +96,7 @@ import { cn } from "@/lib/utils";
       <Quote {...featuredQuote} featured />
     </Section>
 
-    <!-- Services -->
-    <Section
-      id="services"
-      eyebrow="Services"
-      title="Services that supercharge your business."
-      contentClass="space-y-8"
-    >
-      <p class="max-w-2xl text-lead text-muted-foreground">
-        My tech stack and the craft I ship with — product, brand, motion, and
-        systems.
-      </p>
-      <Marquee items={services} />
-    </Section>
+    <ServiceTags />
 
     <!-- About -->
     <Section

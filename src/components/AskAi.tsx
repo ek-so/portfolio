@@ -3,30 +3,50 @@ import { createPortal } from "react-dom";
 import { ArrowUpIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { askAiStore } from "@/lib/ask-ai-store";
+import type { AskAiChatMessage } from "@/lib/ask-ai-store";
 import { cn } from "@/lib/utils";
 
 const HERO_ANCHOR_ID = "ask-ai-hero";
 const OVERLAY_INPUT_ID = "ask-ai-overlay";
 const MORPH_MS = 500;
 const MORPH_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+const OVERLAY_COLUMN = "w-full max-w-[calc(20rem*2+0.5rem)]";
 
 const prompts = [
   {
     label: "Work",
     text: "What kind of product work do you take on?",
     image: "/placeholders/project-1.jpg",
+    reply:
+      "I take on product design end to end — discovery, UX, UI, and design systems. Most often that means turning fuzzy goals into clear flows, then shipping interfaces that feel inevitable once you use them.",
   },
   {
     label: "Process",
     text: "How do you approach a new product problem?",
     image: "/placeholders/project-2.jpg",
+    reply:
+      "I start with the outcome, not the screen. I map who is stuck, what success looks like, and the constraints we have to honor. Then I prototype the smallest path that proves the idea before we polish anything.",
   },
   {
     label: "Experience",
     text: "What have you learned in 12+ years of design?",
     image: "/placeholders/project-3.jpg",
+    reply:
+      "Pretty interfaces are easy. Useful ones take judgment — knowing what to cut, when to slow down, and how to keep teams aligned while the product is still changing. The details matter, but only after the problem is right.",
   },
 ] as const;
+
+const FALLBACK_REPLY =
+  "Great question. In short: I design product experiences that are clear, useful, and built to ship — from strategy through the interface. Ask about my work, process, or experience and I can go deeper.";
+
+function replyFor(question: string): string {
+  const match = prompts.find((prompt) => prompt.text === question);
+  return match?.reply ?? FALLBACK_REPLY;
+}
+
+function newMessageId(): string {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
 const PROMPT_CARD_WIDTH = 320; // w-80
 const PROMPT_CARD_GAP = 8; // gap-2
@@ -70,7 +90,11 @@ type AskAiProps = {
   compact?: boolean;
 };
 
-function useAskAiStore(): { open: boolean; value: string } {
+function useAskAiStore(): {
+  open: boolean;
+  value: string;
+  messages: AskAiChatMessage[];
+} {
   const open = React.useSyncExternalStore(
     askAiStore.subscribe,
     askAiStore.getOpen,
@@ -81,7 +105,12 @@ function useAskAiStore(): { open: boolean; value: string } {
     askAiStore.getValue,
     () => "",
   );
-  return { open, value };
+  const messages = React.useSyncExternalStore(
+    askAiStore.subscribe,
+    askAiStore.getMessages,
+    () => [],
+  );
+  return { open, value, messages };
 }
 
 function PromptCard({
@@ -210,22 +239,57 @@ function PromptFan({
   );
 }
 
+function TypingDots() {
+  return (
+    <div
+      className="flex items-center gap-1 px-1 py-2"
+      aria-label="Kate is typing"
+    >
+      {[0, 1, 2].map((dot) => (
+        <span
+          key={dot}
+          className="size-1.5 animate-pulse rounded-full bg-ink-subtle"
+          style={{ animationDelay: `${dot * 160}ms` }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function AskAiOverlay({
   placeholder,
 }: {
   placeholder: string;
 }) {
-  const { open, value } = useAskAiStore();
-  const [note, setNote] = React.useState<string | null>(null);
+  const { open, value, messages } = useAskAiStore();
   const [mounted, setMounted] = React.useState(false);
   const [entered, setEntered] = React.useState(false);
+  const [answering, setAnswering] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const formRef = React.useRef<HTMLFormElement>(null);
   const shellRef = React.useRef<HTMLDivElement>(null);
+  const threadRef = React.useRef<HTMLDivElement>(null);
+  const answerTimerRef = React.useRef<number | null>(null);
+  const chatting = messages.length > 0;
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
+
+  React.useEffect(() => {
+    if (open) return;
+    setAnswering(false);
+    if (answerTimerRef.current != null) {
+      window.clearTimeout(answerTimerRef.current);
+      answerTimerRef.current = null;
+    }
+  }, [open]);
+
+  React.useEffect(() => {
+    const thread = threadRef.current;
+    if (!thread) return;
+    thread.scrollTop = thread.scrollHeight;
+  }, [messages, answering]);
 
   React.useLayoutEffect(() => {
     if (!open) {
@@ -317,18 +381,64 @@ function AskAiOverlay({
     };
   }, [open]);
 
+  function streamReply(question: string) {
+    const full = replyFor(question);
+    const id = newMessageId();
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    setAnswering(true);
+    askAiStore.setMessages((current) => [
+      ...current,
+      { id, role: "assistant", content: reduceMotion ? full : "" },
+    ]);
+
+    if (reduceMotion) {
+      setAnswering(false);
+      return;
+    }
+
+    let index = 0;
+
+    function tick() {
+      index += 1;
+      askAiStore.setMessages((current) =>
+        current.map((message) =>
+          message.id === id
+            ? { ...message, content: full.slice(0, index) }
+            : message,
+        ),
+      );
+
+      if (index < full.length) {
+        answerTimerRef.current = window.setTimeout(tick, 16);
+        return;
+      }
+
+      answerTimerRef.current = null;
+      setAnswering(false);
+    }
+
+    answerTimerRef.current = window.setTimeout(tick, 420);
+  }
+
   function onSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const question = value.trim();
-    if (!question) return;
+    if (!question || answering) return;
 
-    setNote("AI assistant is coming soon — your question is noted.");
+    askAiStore.setMessages((current) => [
+      ...current,
+      { id: newMessageId(), role: "user", content: question },
+    ]);
     askAiStore.setValue("");
+    streamReply(question);
   }
 
   function usePrompt(text: string) {
+    if (answering) return;
     askAiStore.setValue(text);
-    setNote(null);
     inputRef.current?.focus();
   }
 
@@ -336,7 +446,12 @@ function AskAiOverlay({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center px-6 py-10"
+      className={cn(
+        "fixed inset-0 z-[100] flex",
+        chatting
+          ? "flex-col"
+          : "items-center justify-center px-6 py-10",
+      )}
       role="dialog"
       aria-modal="true"
       aria-label="Ask AI about Kate"
@@ -354,92 +469,182 @@ function AskAiOverlay({
         }}
       />
 
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        className={cn(
-          "absolute top-6 right-6 z-20 transition-opacity duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
-          entered ? "opacity-100" : "opacity-0",
-        )}
-        aria-label="Close ask AI"
-        onClick={() => askAiStore.setOpen(false)}
-      >
-        <XIcon />
-      </Button>
-
-      <div className="relative z-10 flex w-fit max-w-full flex-col items-center">
-        <div
-          ref={shellRef}
-          className="mx-auto w-full max-w-[calc(20rem*2+0.5rem)]"
-        >
-        <form
-          ref={formRef}
-          onSubmit={onSubmit}
-          className="mx-auto flex w-full items-center gap-2 rounded-pill border-[1.5px] border-border/80 bg-surface p-2 shadow-pill transition-colors duration-200 has-[:focus]:border-foreground/80"
-        >
-          <label className="sr-only" htmlFor={OVERLAY_INPUT_ID}>
-            Ask AI about Kate
-          </label>
-          <input
-            ref={inputRef}
-            id={OVERLAY_INPUT_ID}
-            type="text"
-            value={value}
-            onChange={(event) => {
-              askAiStore.setValue(event.target.value);
-              if (note) setNote(null);
-            }}
-            placeholder={placeholder}
-            className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground"
-            autoComplete="off"
-          />
-          <div className="flex shrink-0 items-center gap-0.5">
-            {value.trim() && (
+      {chatting ? (
+        <div className="relative z-10 min-h-0 flex-1">
+          <header
+            className={cn(
+              "absolute inset-x-0 top-0 z-20 border-b border-border bg-background/90 backdrop-blur-md transition-opacity duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+              entered ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <div className="relative flex items-center justify-center px-6 py-6">
+              <h2 className="font-display text-2xl font-medium tracking-tight text-foreground">
+                Ask about my work
+              </h2>
               <Button
                 type="button"
-                variant="menu"
+                variant="outline"
                 size="icon"
-                aria-label="Clear input"
-                onClick={() => {
-                  askAiStore.setValue("");
-                  setNote(null);
-                  inputRef.current?.focus();
-                }}
+                className="absolute top-1/2 right-6 -translate-y-1/2"
+                aria-label="Close ask AI"
+                onClick={() => askAiStore.setOpen(false)}
               >
                 <XIcon />
               </Button>
+            </div>
+          </header>
+
+          <div
+            ref={threadRef}
+            className={cn(
+              "absolute inset-0 overflow-y-auto px-6 pt-28 pb-36 transition-opacity duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+              entered ? "opacity-100" : "opacity-0",
             )}
-            <Button
-              type="submit"
-              size="icon"
-              disabled={!value.trim()}
-              aria-label="Ask"
-            >
-              <ArrowUpIcon />
-            </Button>
+          >
+            <div className={cn("mx-auto flex flex-col gap-5", OVERLAY_COLUMN)}>
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={cn(
+                    "max-w-[85%] text-sm leading-relaxed",
+                    message.role === "user"
+                      ? "self-end rounded-3xl bg-primary px-4 py-3 text-primary-foreground"
+                      : "self-start text-foreground",
+                  )}
+                >
+                  {message.content || (answering ? <TypingDots /> : null)}
+                </div>
+              ))}
+            </div>
           </div>
-        </form>
+
+          <footer
+            className={cn(
+              "absolute inset-x-0 bottom-0 z-20 border-t border-border bg-background/90 backdrop-blur-md transition-opacity duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+              entered ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <div className="flex justify-center px-6 py-6">
+              <div ref={shellRef} className={OVERLAY_COLUMN}>
+                <AskAiForm
+                  formRef={formRef}
+                  inputRef={inputRef}
+                  value={value}
+                  placeholder={placeholder}
+                  answering={answering}
+                  onSubmit={onSubmit}
+                />
+              </div>
+            </div>
+          </footer>
         </div>
+      ) : (
+        <>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className={cn(
+              "absolute top-6 right-6 z-20 transition-opacity duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+              entered ? "opacity-100" : "opacity-0",
+            )}
+            aria-label="Close ask AI"
+            onClick={() => askAiStore.setOpen(false)}
+          >
+            <XIcon />
+          </Button>
 
-        <PromptFan
-          className={cn(
-            "mt-8 transition-opacity duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
-            entered ? "opacity-100 delay-100" : "opacity-0",
-          )}
-          expanded
-          value={value}
-          onPick={usePrompt}
-        />
+          <div className="relative z-10 flex w-fit max-w-full flex-col items-center">
+            <div ref={shellRef} className={cn("mx-auto", OVERLAY_COLUMN)}>
+              <AskAiForm
+                formRef={formRef}
+                inputRef={inputRef}
+                value={value}
+                placeholder={placeholder}
+                answering={answering}
+                onSubmit={onSubmit}
+              />
+            </div>
 
-        {note && (
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            {note}
-          </p>
-        )}
-      </div>
+            <PromptFan
+              className={cn(
+                "mt-8 transition-opacity duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+                entered ? "opacity-100 delay-100" : "opacity-0",
+              )}
+              expanded
+              value={value}
+              onPick={usePrompt}
+            />
+          </div>
+        </>
+      )}
     </div>,
     document.body,
+  );
+}
+
+function AskAiForm({
+  formRef,
+  inputRef,
+  value,
+  placeholder,
+  answering,
+  onSubmit,
+}: {
+  formRef: React.RefObject<HTMLFormElement | null>;
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  value: string;
+  placeholder: string;
+  answering: boolean;
+  onSubmit: (event: React.SyntheticEvent<HTMLFormElement>) => void;
+}) {
+  return (
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      className="mx-auto flex w-full items-center gap-2 rounded-pill border-[1.5px] border-border/80 bg-surface p-2 shadow-pill transition-colors duration-200 has-[:focus]:border-accent-foreground"
+    >
+      <label className="sr-only" htmlFor={OVERLAY_INPUT_ID}>
+        Ask AI about Kate
+      </label>
+      <input
+        ref={inputRef}
+        id={OVERLAY_INPUT_ID}
+        type="text"
+        value={value}
+        onChange={(event) => {
+          askAiStore.setValue(event.target.value);
+        }}
+        placeholder={placeholder}
+        disabled={answering}
+        className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
+        autoComplete="off"
+      />
+      <div className="flex shrink-0 items-center gap-0.5">
+        {value.trim() && !answering && (
+          <Button
+            type="button"
+            variant="menu"
+            size="icon"
+            aria-label="Clear input"
+            onClick={() => {
+              askAiStore.setValue("");
+              inputRef.current?.focus();
+            }}
+          >
+            <XIcon />
+          </Button>
+        )}
+        <Button
+          type="submit"
+          size="icon"
+          disabled={!value.trim() || answering}
+          aria-label="Ask"
+        >
+          <ArrowUpIcon />
+        </Button>
+      </div>
+    </form>
   );
 }
 
@@ -536,10 +741,10 @@ export function AskAi({
       className={cn(
         compact
           ? cn(
-              "grid shrink-0 transition-[grid-template-columns,opacity,margin] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+              "pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
               docked
-                ? "ml-0 grid-cols-[1fr] opacity-100"
-                : "pointer-events-none -ml-2 grid-cols-[0fr] opacity-0",
+                ? "pointer-events-auto opacity-100"
+                : "opacity-0",
             )
           : "mx-auto w-full max-w-5xl",
         className,
@@ -557,11 +762,10 @@ export function AskAi({
           id={compact ? undefined : HERO_ANCHOR_ID}
           onSubmit={onSubmit}
           className={cn(
-            "relative flex items-center gap-2 rounded-pill border border-border/80 bg-surface p-2 shadow-pill",
-            compact &&
-              "w-fit translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
-            compact && !docked && "-translate-x-2",
-            !compact && "mx-auto max-w-2xl",
+            "relative flex items-center",
+            compact
+              ? "w-fit max-w-[min(100vw-2rem,24rem)] gap-1 rounded-pill border border-border/80 bg-surface p-1 shadow-pill"
+              : "mx-auto max-w-2xl gap-2 rounded-pill border border-border/80 bg-surface p-2 shadow-pill",
             open && "opacity-0",
           )}
         >
@@ -572,7 +776,7 @@ export function AskAi({
             <span
               ref={measureRef}
               aria-hidden="true"
-              className="invisible absolute top-0 left-0 px-3 text-sm whitespace-pre"
+              className="invisible absolute top-0 left-0 px-2.5 text-sm whitespace-pre"
             >
               {measureText}
             </span>
@@ -595,22 +799,41 @@ export function AskAi({
                 : undefined
             }
             className={cn(
-              "cursor-text bg-transparent px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground",
+              "cursor-text bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground",
               compact
-                ? "min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
-                : "min-w-0 flex-1",
+                ? "min-w-0 overflow-hidden px-2.5 py-1 text-ellipsis whitespace-nowrap"
+                : "min-w-0 flex-1 px-3 py-2",
             )}
             autoComplete="off"
           />
-          <Button
-            type="button"
-            size="icon"
-            tabIndex={compact && !docked ? -1 : undefined}
-            aria-label="Ask"
-            onClick={() => openOverlay()}
-          >
-            <ArrowUpIcon />
-          </Button>
+          <div className="flex shrink-0 items-center gap-0.5">
+            {value.trim() && (
+              <Button
+                type="button"
+                variant="menu"
+                size={compact ? "icon-sm" : "icon"}
+                tabIndex={compact && !docked ? -1 : undefined}
+                aria-label="Clear input"
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  askAiStore.setValue("");
+                }}
+              >
+                <XIcon />
+              </Button>
+            )}
+            <Button
+              type="button"
+              size={compact ? "icon-sm" : "icon"}
+              disabled={!value.trim()}
+              tabIndex={compact && !docked ? -1 : undefined}
+              aria-label="Ask"
+              onClick={() => openOverlay()}
+            >
+              <ArrowUpIcon />
+            </Button>
+          </div>
         </form>
       </div>
 

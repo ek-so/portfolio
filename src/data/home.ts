@@ -23,6 +23,24 @@ export const projects = [
     image: "/placeholders/project-4.jpg",
     tone: "neutral",
   },
+  {
+    title: "Northline",
+    meta: "Product / Systems",
+    image: "/placeholders/project-2.jpg",
+    tone: "cool",
+  },
+  {
+    title: "Fieldnotes",
+    meta: "Brand / Digital",
+    image: "/placeholders/project-1.jpg",
+    tone: "warm",
+  },
+  {
+    title: "Orbit",
+    meta: "Product / Motion",
+    image: "/placeholders/project-3.jpg",
+    tone: "soft",
+  },
 ] as const;
 
 export const clientAvatars = [

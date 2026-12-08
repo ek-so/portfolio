@@ -15,6 +15,9 @@ const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground shadow-pill hover:bg-muted",
         ghost: "hover:bg-accent hover:text-accent-foreground",
+        /** Light muted fill like contact / tag chips — soft hover only. */
+        soft:
+          "border border-border/70 bg-surface-muted text-foreground hover:border-foreground/25 hover:bg-muted",
         menu: "font-normal text-ink-subtle hover:bg-surface-muted hover:text-foreground",
         link: "rounded-none text-foreground underline-offset-4 hover:underline",
       },
@@ -23,6 +26,7 @@ const buttonVariants = cva(
         sm: "h-8 px-3.5 text-xs",
         lg: "h-12 px-6 text-base",
         icon: "size-10",
+        "icon-sm": "size-8",
       },
     },
     defaultVariants: {

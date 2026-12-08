@@ -7,9 +7,16 @@ export type AskAiSourceRect = {
   height: number;
 };
 
+export type AskAiChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+};
+
 let open = false;
 let value = "";
 let sourceRect: AskAiSourceRect | null = null;
+let messages: AskAiChatMessage[] = [];
 const listeners = new Set<Listener>();
 
 function emit(): void {
@@ -31,6 +38,9 @@ export const askAiStore = {
   },
   getSourceRect(): AskAiSourceRect | null {
     return sourceRect;
+  },
+  getMessages(): AskAiChatMessage[] {
+    return messages;
   },
   openFrom(element: HTMLElement): void {
     const rect = element.getBoundingClientRect();
@@ -56,6 +66,14 @@ export const askAiStore = {
   setValue(next: string): void {
     if (value === next) return;
     value = next;
+    emit();
+  },
+  setMessages(
+    next:
+      | AskAiChatMessage[]
+      | ((current: AskAiChatMessage[]) => AskAiChatMessage[]),
+  ): void {
+    messages = typeof next === "function" ? next(messages) : next;
     emit();
   },
 };

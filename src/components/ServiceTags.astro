@@ -1,0 +1,23 @@
+---
+import Band from "@/components/Band.astro";
+import { services } from "@/data/home";
+
+const loop = [...services, ...services];
+---
+
+<Band class="bg-surface" contentClass="!px-0">
+  <div
+    class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+    aria-label="Skills and tools"
+  >
+    <div class="flex w-max animate-marquee gap-2 py-1 pr-2">
+      {
+        loop.map((item) => (
+          <span class="rounded-pill border border-border/70 bg-surface-muted px-4 py-2 text-sm text-ink-subtle whitespace-nowrap">
+            {item}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</Band>

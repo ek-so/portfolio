@@ -3,7 +3,7 @@ export const site = {
   author: "Kate Sosedova",
   role: "Product Designer",
   description:
-    "Strategic design that drives growth, not just looks good. I create product experiences your users need — clear, useful, and built to ship.",
+    "I grew up professionally in an agency, then moved into product design. Have worked on B2C and B2B products, in startups and large companies. Hold Graphic Design degree with a focus on Interface Design. Outside of work, I enjoy reading, traveling, sketching, crafting, learning, and creating side-projects with help of AI.",
   email: "hello@example.com",
   /** Place a PDF at this public path when ready. */
   cvUrl: "/cv.pdf",
@@ -11,7 +11,7 @@ export const site = {
   clientsLabel: "99+ Happy clients",
   nav: [
     { label: "Works", href: "#work" },
-    { label: "Experience", href: "#about" },
+    { label: "Reviews", href: "#reviews" },
     { label: "Contacts", href: "#contact" },
   ],
 } as const;

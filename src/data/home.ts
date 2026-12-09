@@ -1,45 +1,53 @@
+/** Real ekso.framer.website/projects — images from Framer CDN for now (test). */
 export const projects = [
   {
-    title: "Mango",
-    meta: "Branding / Packaging",
-    image: "/placeholders/project-1.jpg",
-    tone: "warm",
+    title: "Leapsome",
+    meta: "Jan 23–Jun 24 · Web App · HRIS",
+    image:
+      "https://framerusercontent.com/images/UIRWk7avGZ0ZdsJJJb01TIHFWA.png?width=1800&height=1140",
+    nda: true,
   },
   {
-    title: "Kora",
-    meta: "Branding / Merchandise",
-    image: "/placeholders/project-2.jpg",
-    tone: "cool",
+    title: "Yandex Services",
+    meta: "Mar 21–Jul 22 · Web & Mobile · On-demand",
+    image:
+      "https://framerusercontent.com/images/6lcBXC5K4jspkJ54ZRs1hvPw0.png?width=1800&height=1140",
+    nda: true,
   },
   {
-    title: "Adèle Roche",
-    meta: "Branding / Print",
-    image: "/placeholders/project-3.jpg",
-    tone: "soft",
+    title: "Mera Performance",
+    meta: "Aug 20–Mar 21 · Mobile App · Productivity",
+    image:
+      "https://framerusercontent.com/images/cQfA33T7as5MqfqhBJPY4aeDKA.png?width=1800&height=1140",
+    nda: false,
   },
   {
-    title: "The Rocha",
-    meta: "Branding / Packaging",
-    image: "/placeholders/project-4.jpg",
-    tone: "neutral",
+    title: "Sberdisk",
+    meta: "Sep 20–Jan 21 · Web & Mobile · Cloud",
+    image:
+      "https://framerusercontent.com/images/9Rm0I9kEazgcQ9rgFpzSMVDgjc.png?width=1800&height=1140",
+    nda: true,
   },
   {
-    title: "Northline",
-    meta: "Product / Systems",
-    image: "/placeholders/project-2.jpg",
-    tone: "cool",
+    title: "Plastic Surgery Institute",
+    meta: "Dec 19–Jun 20 · Mobile App · Medicine",
+    image:
+      "https://framerusercontent.com/images/ituKf4SYpm0GXOkJeDFb1zgqtrA.png?width=1800&height=1140",
+    nda: true,
   },
   {
-    title: "Fieldnotes",
-    meta: "Brand / Digital",
-    image: "/placeholders/project-1.jpg",
-    tone: "warm",
+    title: "Rival CrossFit",
+    meta: "Oct 19 · Mobile App · Sport",
+    image:
+      "https://framerusercontent.com/images/Hqc0p0fEZXsJq84tNdbjqxVrs.png?width=1800&height=1140",
+    nda: false,
   },
   {
-    title: "Orbit",
-    meta: "Product / Motion",
-    image: "/placeholders/project-3.jpg",
-    tone: "soft",
+    title: "Otkritie Bank",
+    meta: "Dec 18–Aug 19 · Mobile App · Finance",
+    image:
+      "https://framerusercontent.com/images/IFxv0AG0C9jWa09RtK6KNPAKc30.png?width=1800&height=1140",
+    nda: false,
   },
 ] as const;
 
@@ -75,12 +83,34 @@ export const services = [
   "UX / UI Consultation",
 ] as const;
 
-export const featuredQuote = {
-  body: "Working with Kate felt like having a seasoned design partner who truly understood our vision and brought it to life in ways we hadn't even imagined.",
-  name: "Thomas Weber",
-  role: "Co-founder of KYMA",
-  avatar: "/placeholders/avatar-2.jpg",
-} as const;
+/** Real testimonials from ekso.framer.website (names not published there — role + company only). */
+export const reviews = [
+  {
+    body: "Kate is an exceptionally passionate and consistently demonstrating a keen focus on delighting users through thorough UX research and the creation of intuitive UI and user experiences. Her commitment to excellence is evident in the multiple initiatives she has led and driven including design system and feature designs which result in substantial improvements to platform navigation and overall user experience.",
+    role: "Head of Product",
+    company: "Leapsome",
+    avatar:
+      "https://framerusercontent.com/images/3U5IaRfj7x7LhMtEj8BnpWGo.jpeg?width=100&height=100",
+  },
+  {
+    body: "Working with Kate on Leapsome has been an absolute pleasure. Before she joined the team, we didn’t have a dedicated designer, and her arrival felt like a breath of fresh air. We collaborated closely on both UI/UX and building out our design system, and her impact was immediately felt. On top of that, Kate is open, friendly, and an absolute joy to work with. Without a doubt, she’s the best designer I’ve ever worked with, and her contributions have been invaluable.",
+    role: "Senior Software Developer",
+    company: "Leapsome",
+    avatar:
+      "https://framerusercontent.com/images/yUZDm7Vn7BicWo0wfsWXOvDVI.jpeg?width=100&height=100",
+  },
+  {
+    body: "Kate is an exceptional designer. She joined my team during a critical period when we faced a significant product challenge and were in the midst of pivoting our business model. Kate adapted quickly and took responsibility for her part, helping the team accelerate the process. I also want to appreciate her eagerness to learn rapidly and product mindset! Kate is a highly open-minded product designer who is prepared to tackle challenges alongside her team.",
+    role: "Art Director",
+    company: "Yandex",
+    avatar:
+      "https://framerusercontent.com/images/I9DEuJNtFdAeMx0mV51PqW4fYM.jpeg?width=100&height=100",
+  },
+] as const;
+
+/** Same “More on Linkedin” target as ekso.framer.website testimonials. */
+export const reviewsMoreHref =
+  "https://www.linkedin.com/in/ekso/details/recommendations/";
 
 export const about = {
   stat: "1,214",
@@ -156,39 +186,6 @@ export const pricingPlans = [
       "3 revision rounds",
       "Milestone updates",
     ],
-  },
-] as const;
-
-export const quotes = [
-  {
-    body: "The new UI design cut our customer support tickets in half. It's been a game-changer for us.",
-    name: "Martina Martinez",
-    role: "Customer Manager at SupportEase",
-  },
-  {
-    body: "Working with Kate felt like having a seasoned design partner who truly understood our vision and brought it to life.",
-    name: "Thomas Weber",
-    role: "Co-founder of KYMA",
-  },
-  {
-    body: "Our website conversion rate improved significantly thanks to Kate's expertise.",
-    name: "Ben Harper",
-    role: "CTO of Nexus",
-  },
-  {
-    body: "Kate's design approach brought clarity to our complex workflows. Our users are thrilled.",
-    name: "Michael Wong",
-    role: "Data Scientist at DataSphere",
-  },
-  {
-    body: "The rebranding exceeded our expectations. It's given us a competitive edge in our industry.",
-    name: "Natalie Rivera",
-    role: "Brand Manager at UnityBrands",
-  },
-  {
-    body: "The redesign transformed our brand image. We've seen a 30% increase in engagement since launch.",
-    name: "Emma Kraft",
-    role: "CMO of TechVista",
   },
 ] as const;
 

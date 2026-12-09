@@ -4,34 +4,34 @@ import Container from "@/components/Container.astro";
 import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
-import Quote from "@/components/Quote.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
-import WorkHistory from "@/components/WorkHistory.astro";
 import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
+import { ReviewsStories } from "@/components/ReviewsStories";
 import { Faq } from "@/components/Faq";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
 import {
-  about,
   faqs,
-  featuredQuote,
   posts,
   pricingPlans,
   pricingSteps,
   projects,
-  quotes,
+  reviews,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
 const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
 
-/** Same uneven bento as before — first three slots are scatter targets. */
+/**
+ * Seven projects in 2 / 3 / 2 — uneven bento rhythm:
+ * 7+5, then narrow–wide–narrow (3+6+3), then mirrored 5+7.
+ */
 const projectLayouts = [
   "min-h-[360px] sm:min-h-[400px] lg:col-span-7 lg:min-h-0",
   "min-h-[360px] sm:min-h-[400px] lg:col-span-5 lg:min-h-0",
@@ -55,8 +55,17 @@ const projectLayouts = [
               Product designer for 12+ years
             </span>
           </h1>
-          <p class="mx-auto max-w-2xl text-lead text-muted-foreground">
-            {site.description}
+          <p class="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground">
+            I started in an agency, then moved into product. I've worked on both
+            B2C and B2B, across large companies and small startups. Currently at{" "}
+            <a
+              href="https://www.elastic.co/"
+              target="_blank"
+              rel="noreferrer"
+              class="underline underline-offset-4 transition-colors hover:text-ink-subtle"
+            >
+              Elastic
+            </a>.
           </p>
         </div>
         <!-- Scatter starts here (tight under copy); keep short so hero doesn’t grow -->
@@ -91,6 +100,7 @@ const projectLayouts = [
               title={project.title}
               meta={project.meta}
               image={project.image}
+              nda={project.nda}
               caption={index % 2 === 0 ? "bottom" : "top"}
               class="h-full opacity-0 pointer-events-none"
             />
@@ -103,6 +113,7 @@ const projectLayouts = [
             title={project.title}
             meta={project.meta}
             image={project.image}
+            nda={project.nda}
             caption={(index + 3) % 2 === 0 ? "bottom" : "top"}
             class={projectLayouts[index + 3] ?? projectLayouts[0]}
           />
@@ -123,35 +134,17 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Featured quote -->
-    <Section>
-      <Quote {...featuredQuote} featured />
-    </Section>
+    <!-- Featured reviews — white full-bleed; 64px inset from the content rails -->
+    <section
+      id="reviews"
+      class="scroll-mt-28 border-b border-border bg-surface"
+    >
+      <div class="mx-auto w-full max-w-(--frame-max) p-16">
+        <ReviewsStories client:visible reviews={reviews} />
+      </div>
+    </section>
 
     <ServiceTags />
-
-    <!-- About -->
-    <Section
-      id="about"
-      eyebrow="About"
-      title="Designing experiences that solve real problems."
-      contentClass="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]"
-      grid
-    >
-      <div class="space-y-6">
-        <div>
-          <p class="font-display text-6xl tracking-tight md:text-7xl">
-            {about.stat}
-          </p>
-          <p class="mt-2 text-sm text-muted-foreground">{about.statLabel}</p>
-        </div>
-        <WorkHistory />
-      </div>
-
-      <div class="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-    </Section>
 
     <!-- Pricing -->
     <Section
@@ -184,15 +177,6 @@ const projectLayouts = [
       <div class="grid gap-5 lg:grid-cols-2">
         {pricingPlans.map((plan) => <PricingCard {...plan} />)}
       </div>
-    </Section>
-
-    <!-- Testimonials -->
-    <Section
-      eyebrow="Trusted by many"
-      title="Hear from what my clients have to say."
-      contentClass="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-    >
-      {quotes.map((quote) => <Quote {...quote} />)}
     </Section>
 
     <!-- FAQ -->

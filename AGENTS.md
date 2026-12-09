@@ -52,9 +52,12 @@ Compose pages from these instead of one-off markup:
 | WorkHistory | `WorkHistory.astro` | Role list card |
 | PricingCard | `PricingCard.astro` | Pricing plan |
 | BlogCard | `BlogCard.astro` | Blog / insight teaser |
-| AskAi | `AskAi.tsx` | Centered prompt input (`client:load`); AI backend later |
+| PillInput | `PillInput.tsx` | Reusable pill input shell (Ask AI look, no agent behavior) |
+| ScatterWorks | `ScatterWorks.tsx` | Hero scatter → scroll-settle work cards (`client:load`) |
+| ElasticPage | `ElasticPage.tsx` | Top overscroll rubber-bands `#page-elastic` (`client:load`) |
 | Faq | `Faq.tsx` | Accordion list (`client:visible`) |
 | Button / Card | `components/ui/` | shadcn primitives, pill + soft-shadow styled |
+| Icons | `lucide-react` | Lucide only — use `*Icon` exports |
 
 Page layout (notebook):
 - One continuous slightly grey page (`bg-background`). Cards/pills can use white `bg-surface`.

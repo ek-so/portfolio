@@ -10,10 +10,12 @@ import ServiceTags from "@/components/ServiceTags.astro";
 import WorkHistory from "@/components/WorkHistory.astro";
 import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
-import { AskAi } from "@/components/AskAi";
+import { ScatterWorks } from "@/components/ScatterWorks";
+import { ElasticPage } from "@/components/ElasticPage";
 import { Faq } from "@/components/Faq";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
+import { ArrowUpRightIcon } from "lucide-react";
 import {
   about,
   faqs,
@@ -26,12 +28,10 @@ import {
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
-/**
- * Three flush bento rows on 12 columns:
- * 1) rectangle + square
- * 2) three cards — narrow, wide, narrow
- * 3) square + rectangle (row 1 reversed)
- */
+const scatterProjects = projects.slice(0, 3);
+const restProjects = projects.slice(3);
+
+/** Same uneven bento as before — first three slots are scatter targets. */
 const projectLayouts = [
   "min-h-[360px] sm:min-h-[400px] lg:col-span-7 lg:min-h-0",
   "min-h-[360px] sm:min-h-[400px] lg:col-span-5 lg:min-h-0",
@@ -47,8 +47,8 @@ const projectLayouts = [
   <main>
     <!-- Hero -->
     <section class="border-b border-border py-20 md:py-28">
-      <Container class="flex flex-col items-center gap-16 text-center">
-        <div class="space-y-6">
+      <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
+        <div class="relative z-20 space-y-6">
           <h1 class="text-display text-balance">
             <span class="block text-muted-foreground">Hey there, I'm Kate 👋🏻</span>
             <span class="block text-foreground">
@@ -59,13 +59,19 @@ const projectLayouts = [
             {site.description}
           </p>
         </div>
-        <AskAi client:load />
+        <!-- Scatter starts here (tight under copy); keep short so hero doesn’t grow -->
+        <div
+          id="scatter-origin"
+          class="relative z-0 h-[min(22vh,11.5rem)] w-full max-w-3xl"
+          aria-hidden="true"
+        >
+        </div>
       </Container>
     </section>
 
     <SocialProof />
 
-    <!-- Latest projects -->
+    <!-- Latest projects — uneven 12-col bento; slots 0–2 receive the flying cards -->
     <Section
       id="work"
       eyebrow="Selected work"
@@ -73,21 +79,47 @@ const projectLayouts = [
       contentClass="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)_minmax(360px,44vh)_minmax(360px,44vh)] lg:gap-6"
     >
       {
-        projects.map((project, index) => (
+        scatterProjects.map((project, index) => (
+          <div
+            data-scatter-slot={String(index)}
+            class={cn(
+              "min-h-0",
+              projectLayouts[index] ?? projectLayouts[0],
+            )}
+          >
+            <ProjectCard
+              title={project.title}
+              meta={project.meta}
+              image={project.image}
+              caption={index % 2 === 0 ? "bottom" : "top"}
+              class="h-full opacity-0 pointer-events-none"
+            />
+          </div>
+        ))
+      }
+      {
+        restProjects.map((project, index) => (
           <ProjectCard
-            {...project}
-            class={projectLayouts[index] ?? projectLayouts[0]}
+            title={project.title}
+            meta={project.meta}
+            image={project.image}
+            caption={(index + 3) % 2 === 0 ? "bottom" : "top"}
+            class={projectLayouts[index + 3] ?? projectLayouts[0]}
           />
         ))
       }
     </Section>
 
+    <ElasticPage client:load />
+    <ScatterWorks client:load projects={scatterProjects} />
+
     <Band contentClass="flex justify-center">
       <a
         href="#work"
-        class="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+        class={cn(buttonVariants({ variant: "outline", size: "default" }))}
       >
-        View all my projects ↗
+        View all my projects
+        <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
       </a>
     </Band>
 
@@ -173,8 +205,8 @@ const projectLayouts = [
       <Faq client:visible items={faqs} />
     </Section>
 
-    <!-- Discovery CTA -->
-    <Section>
+    <!-- Discovery CTA / contact -->
+    <Section id="contact">
       <div
         class="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border/70 bg-surface px-8 py-10 shadow-soft md:flex-row md:items-center md:px-10"
       >

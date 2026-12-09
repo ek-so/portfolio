@@ -11,14 +11,14 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow-float hover:bg-primary/90",
         outline:
-          "border border-border bg-surface text-foreground shadow-pill hover:bg-surface-muted",
+          "border border-border bg-surface text-foreground shadow-pill transition-[box-shadow,border-color,background-color] hover:border-foreground/20 hover:bg-surface hover:shadow-[0_4px_20px_rgb(0_0_0/0.07)]",
         secondary:
           "bg-secondary text-secondary-foreground shadow-pill hover:bg-muted",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         /** Light muted fill like contact / tag chips — soft hover only. */
         soft:
           "border border-border/70 bg-surface-muted text-foreground hover:border-foreground/25 hover:bg-muted",
-        menu: "font-normal text-ink-subtle hover:bg-surface-muted hover:text-foreground",
+        menu: "font-medium text-ink-subtle hover:bg-foreground/6 hover:text-foreground",
         link: "rounded-none text-foreground underline-offset-4 hover:underline",
       },
       size: {

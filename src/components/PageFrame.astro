@@ -14,8 +14,8 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
 
 <!--
   Notebook page: one continuous paper colour.
-  Vertical rails sit on top as a full-height overlay.
-  Horizontal rules are drawn by Sections edge-to-edge across the viewport.
+  Header stays outside #page-elastic so overscroll rubber-banding
+  only moves the content (+ scatter cards) below.
 -->
 <div
   class={cn("relative min-h-dvh w-full bg-background", className)}
@@ -26,7 +26,14 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
     class="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-(--frame-max) -translate-x-1/2 border-x border-border"
   >
   </div>
-  <div class="relative z-0">
+
+  <!-- Sticky needs a tall ancestor — keep header a direct child of this frame. -->
+  <slot name="header" />
+
+  <div
+    id="page-elastic"
+    class="relative z-0 will-change-transform"
+  >
     <slot />
   </div>
 </div>

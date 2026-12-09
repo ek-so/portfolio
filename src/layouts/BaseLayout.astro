@@ -25,7 +25,7 @@ const { title, description, width = "landing" } = Astro.props;
   </head>
   <body class="min-h-dvh bg-background text-foreground">
     <PageFrame width={width}>
-      <SiteHeader />
+      <SiteHeader slot="header" />
       <slot />
     </PageFrame>
   </body>

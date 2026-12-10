@@ -94,7 +94,7 @@ export function ReviewsStories({
               rel="noreferrer"
               className={cn(
                 buttonVariants({ variant: "menu", size: "default" }),
-                "shrink-0 hover:bg-transparent",
+                "shrink-0",
               )}
             >
               View more reviews

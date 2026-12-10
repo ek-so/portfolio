@@ -68,15 +68,21 @@ export function Experience({
       const trackRect = track.getBoundingClientRect();
       const trackTop = trackRect.top + window.scrollY;
       const trackHeight = track.offsetHeight || 1;
-      // Finish while the last node is still mid-viewport (~65%), before the
-      // section scrolls away. Slightly short range so fill completes earlier.
-      const probe = window.scrollY + window.innerHeight * 0.65;
+      const sectionEl =
+        (root.closest("section") as HTMLElement | null) ?? root;
+      const sectionTop =
+        sectionEl.getBoundingClientRect().top + window.scrollY;
+      // Start as soon as the section top enters the viewport; keep a 1:1
+      // fill rate against the track length (no accelerated range).
+      const start = sectionTop - window.innerHeight;
+      const end = trackTop + trackHeight - window.innerHeight * 0.35;
       const next = Math.min(
         1,
-        Math.max(0, (probe - trackTop) / (trackHeight * 0.75)),
+        Math.max(0, (window.scrollY - start) / Math.max(1, end - start)),
       );
       setProgress(next);
 
+      const probe = trackTop + next * trackHeight;
       let reached = 0;
       for (const node of nodeRefs.current) {
         if (!node) continue;

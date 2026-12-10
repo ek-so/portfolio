@@ -1,0 +1,270 @@
+- generic [active] [ref=f47e1]:
+  - generic [ref=f47e3]:
+    - generic [ref=f47e7]:
+      - complementary [ref=f47e8]:
+        - link [ref=f47e12]:
+          - /url: ./#top
+        - generic [ref=f47e15]:
+          - paragraph [ref=f47e17]: Kate Sosedova
+          - heading [level=3] [ref=f47e19]:
+            - text: Hey! 👋🏻 I’m Kate, a product designer for over
+            - link "10 years" [ref=f47e20]:
+              - /url: ./#experience-1
+            - text: . Currently at
+            - link "Elastic" [ref=f47e21]:
+              - /url: https://www.elastic.co/
+            - text: .
+        - generic [ref=f47e22]:
+          - paragraph [ref=f47e24]: ContacTs
+          - generic [ref=f47e25]:
+            - paragraph [ref=f47e30]:
+              - link "linkedin.com/in/ekso" [ref=f47e31]:
+                - /url: https://www.linkedin.com/in/ekso/
+            - paragraph [ref=f47e36]:
+              - link "eksomail@gmail.com" [ref=f47e37]:
+                - /url: mailto:hey@henrywalker.com
+        - generic [ref=f47e38]:
+          - paragraph [ref=f47e40]: Location
+          - generic [ref=f47e43]:
+            - paragraph [ref=f47e45]: Berlin
+            - generic [ref=f47e46]:
+              - paragraph [ref=f47e48]: (
+              - paragraph [ref=f47e50]: 08:20:07
+              - paragraph [ref=f47e52]: now
+              - paragraph [ref=f47e54]: )
+        - generic [ref=f47e55]:
+          - paragraph [ref=f47e57]: Skills
+          - generic [ref=f47e58]:
+            - paragraph [ref=f47e63]: UX/UI
+            - paragraph [ref=f47e68]: Prototyping
+            - paragraph [ref=f47e73]: Animation
+            - paragraph [ref=f47e78]: User Research
+            - paragraph [ref=f47e83]: Design Systems
+            - paragraph [ref=f47e88]: HTML
+            - paragraph [ref=f47e93]: CSS
+            - paragraph [ref=f47e98]: JS
+            - paragraph [ref=f47e103]: React
+            - paragraph [ref=f47e108]: Figma
+            - paragraph [ref=f47e113]: Cursor
+            - paragraph [ref=f47e118]: AI
+            - paragraph [ref=f47e123]: Agents
+            - paragraph [ref=f47e128]: Framer
+        - generic [ref=f47e129]:
+          - paragraph [ref=f47e131]: Languages
+          - generic [ref=f47e132]:
+            - generic [ref=f47e135]:
+              - paragraph [ref=f47e137]: English
+              - paragraph [ref=f47e139]: ᐧ
+              - paragraph [ref=f47e141]: C1
+            - generic [ref=f47e150]:
+              - paragraph [ref=f47e152]: Russian
+              - paragraph [ref=f47e154]: ᐧ
+              - paragraph [ref=f47e156]: C2
+            - generic [ref=f47e167]:
+              - paragraph [ref=f47e169]: German
+              - paragraph [ref=f47e171]: ᐧ
+              - paragraph [ref=f47e173]: B1
+      - link [ref=f47e182]:
+        - /url: https://drive.google.com/file/d/1FVDViHyCTMJTrOD0W-OYiIjInvSw8mmC/view?usp=sharing
+        - paragraph [ref=f47e185]: Download CV
+    - main [ref=f47e188]:
+      - generic [ref=f47e189]:
+        - generic [ref=f47e190]:
+          - paragraph [ref=f47e192]: Projects
+          - generic [ref=f47e193]:
+            - link "NDA Leapsome Jan 23–Jun 24 Web App HRIS" [ref=f47e198]:
+              - /url: ./lockers/leapsome
+              - generic [ref=f47e199]:
+                - paragraph [ref=f47e208]: NDA
+                - generic [ref=f47e212]:
+                  - paragraph [ref=f47e214]: Leapsome
+                  - generic [ref=f47e215]:
+                    - paragraph [ref=f47e219]: Jan 23–Jun 24
+                    - paragraph [ref=f47e223]: Web App
+                    - paragraph [ref=f47e227]: HRIS
+            - link "NDA Yandex Services Mar 21–Jul 22 Web & Mobile App On-demand" [ref=f47e232]:
+              - /url: ./lockers/yandex
+              - generic [ref=f47e233]:
+                - paragraph [ref=f47e242]: NDA
+                - generic [ref=f47e246]:
+                  - paragraph [ref=f47e248]: Yandex Services
+                  - generic [ref=f47e249]:
+                    - paragraph [ref=f47e253]: Mar 21–Jul 22
+                    - paragraph [ref=f47e257]: Web & Mobile App
+                    - paragraph [ref=f47e261]: On-demand
+            - link "Mera Performance Aug 20–Mar 21 Mobile App Productivity" [ref=f47e266]:
+              - /url: ./projects/mera
+              - generic [ref=f47e274]:
+                - paragraph [ref=f47e276]: Mera Performance
+                - generic [ref=f47e277]:
+                  - paragraph [ref=f47e281]: Aug 20–Mar 21
+                  - paragraph [ref=f47e285]: Mobile App
+                  - paragraph [ref=f47e289]: Productivity
+            - link "NDA Sberdisk Sep 20–Jan 21 Web & Mobile App Cloud" [ref=f47e293]:
+              - /url: ./lockers/sberdisk
+              - generic [ref=f47e294]:
+                - paragraph [ref=f47e303]: NDA
+                - generic [ref=f47e307]:
+                  - paragraph [ref=f47e309]: Sberdisk
+                  - generic [ref=f47e310]:
+                    - paragraph [ref=f47e314]: Sep 20–Jan 21
+                    - paragraph [ref=f47e318]: Web & Mobile App
+                    - paragraph [ref=f47e322]: Cloud
+          - link [ref=f47e326]:
+            - /url: ./projects
+            - paragraph [ref=f47e329]: More projects
+        - generic [ref=f47e330]:
+          - paragraph [ref=f47e332]: Experience
+          - generic [ref=f47e333]:
+            - link "Senior Product Designer Since 2024 Elastic Berlin Search AI Platform to store, analyze, and protect data with powerful solutions for Search, Observability, and Security." [ref=f47e336]:
+              - /url: https://www.elastic.co/
+              - generic [ref=f47e339]:
+                - generic [ref=f47e340]:
+                  - paragraph [ref=f47e342]: Senior Product Designer
+                  - generic [ref=f47e343]:
+                    - paragraph [ref=f47e347]: Since 2024
+                    - paragraph [ref=f47e351]: Elastic
+                    - paragraph [ref=f47e355]: Berlin
+                - paragraph [ref=f47e361]: Search AI Platform to store, analyze, and protect data with powerful solutions for Search, Observability, and Security.
+            - link "Senior Product Designer, Founding Designer 2023–2024 Leapsome Berlin All-in-one HR platform for performance management, employee engagement, OKRs, payroll, and learning." [ref=f47e364]:
+              - /url: https://www.leapsome.com/
+              - generic [ref=f47e367]:
+                - generic [ref=f47e368]:
+                  - paragraph [ref=f47e370]: Senior Product Designer, Founding Designer
+                  - generic [ref=f47e371]:
+                    - paragraph [ref=f47e375]: 2023–2024
+                    - paragraph [ref=f47e379]: Leapsome
+                    - paragraph [ref=f47e383]: Berlin
+                - paragraph [ref=f47e389]: All-in-one HR platform for performance management, employee engagement, OKRs, payroll, and learning.
+            - link "Senior Product Designer 2021–2022 Yandex Moscow Russia’s largest search engine, along with on-demand delivery, media streaming, navigation, cloud services, and more." [ref=f47e392]:
+              - /url: https://yandex.com/
+              - generic [ref=f47e395]:
+                - generic [ref=f47e396]:
+                  - paragraph [ref=f47e398]: Senior Product Designer
+                  - generic [ref=f47e399]:
+                    - paragraph [ref=f47e403]: 2021–2022
+                    - paragraph [ref=f47e407]: Yandex
+                    - paragraph [ref=f47e411]: Moscow
+                - paragraph [ref=f47e417]: Russia’s largest search engine, along with on-demand delivery, media streaming, navigation, cloud services, and more.
+            - link "Senior UX/UI designer 2018–2021 Redmadrobot Moscow Design agency offering full-cycle mobile and web development for major clients like Beeline, Otkritie Bank, AlfaStrakhovanie etc." [ref=f47e420]:
+              - /url: https://www.redmadrobot.com/
+              - generic [ref=f47e423]:
+                - generic [ref=f47e424]:
+                  - paragraph [ref=f47e426]: Senior UX/UI designer
+                  - generic [ref=f47e427]:
+                    - paragraph [ref=f47e431]: 2018–2021
+                    - paragraph [ref=f47e435]: Redmadrobot
+                    - paragraph [ref=f47e439]: Moscow
+                - paragraph [ref=f47e445]: Design agency offering full-cycle mobile and web development for major clients like Beeline, Otkritie Bank, AlfaStrakhovanie etc.
+            - link "Product Designer 2017–2018 Sber Moscow The largest bank in Russia, with over 70 million MAU on its mobile app alone at the time I worked there." [ref=f47e448]:
+              - /url: https://www.sberbank.com/about
+              - generic [ref=f47e451]:
+                - generic [ref=f47e452]:
+                  - paragraph [ref=f47e454]: Product Designer
+                  - generic [ref=f47e455]:
+                    - paragraph [ref=f47e459]: 2017–2018
+                    - paragraph [ref=f47e463]: Sber
+                    - paragraph [ref=f47e467]: Moscow
+                - paragraph [ref=f47e473]: The largest bank in Russia, with over 70 million MAU on its mobile app alone at the time I worked there.
+            - link "Digital Designer 2015–2017 TBWA Moscow Global advertising agency with offices in Asia Pacific, Europe, North America, and other regions." [ref=f47e476]:
+              - /url: https://tbwa.com/
+              - generic [ref=f47e479]:
+                - generic [ref=f47e480]:
+                  - paragraph [ref=f47e482]: Digital Designer
+                  - generic [ref=f47e483]:
+                    - paragraph [ref=f47e487]: 2015–2017
+                    - paragraph [ref=f47e491]: TBWA
+                    - paragraph [ref=f47e495]: Moscow
+                - paragraph [ref=f47e501]: Global advertising agency with offices in Asia Pacific, Europe, North America, and other regions.
+            - link "Graphic Designer, Freelancer 2011–2014 Freelance Moscow Diverse range of clients, including travel agencies, food retail businesses, online shops, and more." [ref=f47e504]:
+              - /url: ./#:tMM9cvofQ
+              - generic [ref=f47e507]:
+                - generic [ref=f47e508]:
+                  - paragraph [ref=f47e510]: Graphic Designer, Freelancer
+                  - generic [ref=f47e511]:
+                    - paragraph [ref=f47e515]: 2011–2014
+                    - paragraph [ref=f47e519]: Freelance
+                    - paragraph [ref=f47e523]: Moscow
+                - paragraph [ref=f47e529]: Diverse range of clients, including travel agencies, food retail businesses, online shops, and more.
+        - generic [ref=f47e530]:
+          - paragraph [ref=f47e532]: Education
+          - generic [ref=f47e539]:
+            - paragraph [ref=f47e541]: Graphic Designer
+            - generic [ref=f47e542]:
+              - paragraph [ref=f47e546]: 2013–2017
+              - paragraph [ref=f47e550]: Institute of History of Cultures
+              - paragraph [ref=f47e554]: Bachelor
+          - generic [ref=f47e561]:
+            - paragraph [ref=f47e563]: Landscape Architect / Engineer
+            - generic [ref=f47e564]:
+              - paragraph [ref=f47e568]: 2005–2010
+              - paragraph [ref=f47e572]: Moscow Agricultural University
+              - paragraph [ref=f47e576]: Specialist
+        - generic [ref=f47e577]:
+          - paragraph [ref=f47e579]: Testimonials
+          - generic [ref=f47e588]:
+            - generic [ref=f47e589]:
+              - paragraph [ref=f47e591]: Head of Product
+              - paragraph [ref=f47e593]: Leapsome
+            - paragraph [ref=f47e612]: Kate is an exceptionally passionate and consistently demonstrating a keen focus on delighting users through thorough UX research and the creation of intuitive UI and user experiences. Her commitment to excellence is evident in the multiple initiatives she has led and driven including design system and feature designs which result in substantial improvements to platform navigation and overall user experience.
+          - generic [ref=f47e621]:
+            - generic [ref=f47e622]:
+              - paragraph [ref=f47e624]: Senior Software Developer
+              - paragraph [ref=f47e626]: Leapsome
+            - paragraph [ref=f47e645]: Working with Kate on Leapsome has been an absolute pleasure. Before she joined the team, we didn’t have a dedicated designer, and her arrival felt like a breath of fresh air. We collaborated closely on both UI/UX and building out our design system, and her impact was immediately felt. On top of that, Kate is open, friendly, and an absolute joy to work with. Without a doubt, she’s the best designer I’ve ever worked with, and her contributions have been invaluable.
+          - generic [ref=f47e654]:
+            - generic [ref=f47e655]:
+              - paragraph [ref=f47e657]: Art Director
+              - paragraph [ref=f47e659]: Yandex
+            - paragraph [ref=f47e678]: Kate is an exceptional designer. She joined my team during a critical period when we faced a significant product challenge and were in the midst of pivoting our business model. Kate adapted quickly and took responsibility for her part, helping the team accelerate the process. I also want to appreciate her eagerness to learn rapidly and product mindset! Kate is a highly open-minded product designer who is prepared to tackle challenges alongside her team.
+          - link [ref=f47e682]:
+            - /url: https://www.linkedin.com/in/ekso/details/recommendations/
+            - paragraph [ref=f47e684]: More on Linkedin
+        - generic [ref=f47e688]:
+          - generic [ref=f47e689]:
+            - paragraph [ref=f47e691]: Contacts
+            - generic [ref=f47e693]:
+              - link [ref=f47e695]:
+                - /url: ./#:tMM9cvofQ
+                - paragraph [ref=f47e697]: Website
+                - paragraph [ref=f47e700]: ekso.framer.website
+              - link [ref=f47e702]:
+                - /url: mailto:eksomail@gmail.com
+                - paragraph [ref=f47e704]: Email
+                - paragraph [ref=f47e707]: eksomail@gmail.com
+              - link [ref=f47e709]:
+                - /url: https://www.linkedin.com/in/ekso/
+                - paragraph [ref=f47e711]: LinkedIn
+                - paragraph [ref=f47e714]: /ekso
+          - generic [ref=f47e716]:
+            - generic [ref=f47e717]:
+              - link [ref=f47e719]:
+                - /url: mailto:eksomail@gmail.com
+              - link [ref=f47e722]:
+                - /url: https://www.linkedin.com/in/ekso/
+              - link [ref=f47e725]:
+                - /url: https://www.figma.com/@ekso
+            - generic [ref=f47e727]:
+              - link [ref=f47e729]:
+                - /url: https://github.com/ek-so
+              - link [ref=f47e732]:
+                - /url: https://dribbble.com/ekso
+              - link [ref=f47e735]:
+                - /url: https://www.behance.net/ekso-design
+          - generic [ref=f47e737]:
+            - paragraph [ref=f47e739]: © 2026. Made with love by
+            - paragraph [ref=f47e741]:
+              - link "Kate S." [ref=f47e742]:
+                - /url: mailto:eksomail@gmail.com
+    - generic [ref=f47e750]:
+      - link [ref=f47e752]:
+        - /url: ./#top
+      - link [ref=f47e755]:
+        - /url: ./#projects
+      - link [ref=f47e758]:
+        - /url: ./#experience-1
+      - link [ref=f47e761]:
+        - /url: ./#contacts
+  - link [ref=f47e777]:
+    - /url: https://www.framer.com
+    - paragraph [ref=f47e782]: Create a free website with Framer, the website builder loved by startups, designers and agencies.

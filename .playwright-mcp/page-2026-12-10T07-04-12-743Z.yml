@@ -1,0 +1,271 @@
+- generic [ref=f34e2]:
+  - banner [ref=f34e3]:
+    - generic [ref=f34e5]:
+      - link "KS Kate Sosedova" [ref=f34e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f34e7]: KS
+        - generic [ref=f34e8]: Kate Sosedova
+      - generic [ref=f34e9]:
+        - navigation "Primary" [ref=f34e10]:
+          - link "Works" [ref=f34e11] [cursor=pointer]:
+            - /url: "#work"
+          - link "Reviews" [ref=f34e12] [cursor=pointer]:
+            - /url: "#reviews"
+          - link "Contacts" [ref=f34e13] [cursor=pointer]:
+            - /url: "#contact"
+        - link "CV" [ref=f34e14] [cursor=pointer]:
+          - /url: /cv.pdf
+  - generic [ref=f34e15]:
+    - main [ref=f34e16]:
+      - generic [ref=f34e19]:
+        - heading "Hey there, I'm Kate 👋🏻 Product designer for 12+ years" [level=1] [ref=f34e20]:
+          - generic [ref=f34e21]: Hey there, I'm Kate 👋🏻
+          - generic [ref=f34e22]: Product designer for 12+ years
+        - paragraph [ref=f34e23]:
+          - text: I started in an agency, then moved into product. I've worked on both B2C and B2B, across large companies and small startups. Currently at
+          - link "Elastic" [ref=f34e24] [cursor=pointer]:
+            - /url: https://www.elastic.co/
+          - text: .
+      - generic [ref=f34e28]:
+        - paragraph [ref=f34e31]: 99+ Happy clients
+        - generic [ref=f34e32]:
+          - generic [ref=f34e33]: Luminary
+          - generic [ref=f34e34]: 45 Degrees
+          - generic [ref=f34e35]: Codecraft
+          - generic [ref=f34e36]: Frequencii
+          - generic [ref=f34e37]: Vortex
+      - generic [ref=f34e39]:
+        - generic [ref=f34e41]:
+          - paragraph [ref=f34e42]: Selected work
+          - heading "Latest Projects" [level=2] [ref=f34e43]
+        - generic [ref=f34e44]:
+          - link [ref=f34e46] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e47]:
+              - img "Leapsome" [ref=f34e48]
+              - generic: NDA
+              - generic:
+                - paragraph: Jan 23–Jun 24 · Web App · HRIS
+                - heading "Leapsome" [level=3]
+          - link [ref=f34e50] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e51]:
+              - img "Yandex Services" [ref=f34e52]
+              - generic: NDA
+              - generic:
+                - paragraph: Mar 21–Jul 22 · Web & Mobile · On-demand
+                - heading "Yandex Services" [level=3]
+          - link [ref=f34e54] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e55]:
+              - img "Mera Performance" [ref=f34e56]
+              - generic:
+                - paragraph: Aug 20–Mar 21 · Mobile App · Productivity
+                - heading "Mera Performance" [level=3]
+          - link [ref=f34e57] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e58]:
+              - img "Sberdisk" [ref=f34e59]
+              - generic: NDA
+              - generic:
+                - paragraph: Sep 20–Jan 21 · Web & Mobile · Cloud
+                - heading "Sberdisk" [level=3]
+          - link [ref=f34e60] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e61]:
+              - img "Plastic Surgery Institute" [ref=f34e62]
+              - generic: NDA
+              - generic:
+                - paragraph: Dec 19–Jun 20 · Mobile App · Medicine
+                - heading "Plastic Surgery Institute" [level=3]
+          - link [ref=f34e63] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e64]:
+              - img "Rival CrossFit" [ref=f34e65]
+              - generic:
+                - paragraph: Oct 19 · Mobile App · Sport
+                - heading "Rival CrossFit" [level=3]
+          - link [ref=f34e66] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f34e67]:
+              - img "Otkritie Bank" [ref=f34e68]
+              - generic:
+                - paragraph: Dec 18–Aug 19 · Mobile App · Finance
+                - heading "Otkritie Bank" [level=3]
+      - link "View all my projects" [ref=f34e72] [cursor=pointer]:
+        - /url: "#work"
+      - generic [ref=f34e77]:
+        - tablist "Reviews" [ref=f34e78]:
+          - tab "Show review 01" [ref=f34e79]: "01"
+          - generic [ref=f34e80]: "|"
+          - tab "Show review 02" [selected] [ref=f34e81]: "02"
+          - generic [ref=f34e82]: "|"
+          - tab "Show review 03" [ref=f34e83]: "03"
+          - generic [ref=f34e84]: "|"
+          - link "more" [ref=f34e85] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/ekso/details/recommendations/
+        - figure [ref=f34e86]:
+          - blockquote [ref=f34e87]: Working with Kate on Leapsome has been an absolute pleasure. Before she joined the team, we didn’t have a dedicated designer, and her arrival felt like a breath of fresh air. We collaborated closely on both UI/UX and building out our design system, and her impact was immediately felt. On top of that, Kate is open, friendly, and an absolute joy to work with. Without a doubt, she’s the best designer I’ve ever worked with, and her contributions have been invaluable.
+          - generic [ref=f34e89]:
+            - paragraph [ref=f34e90]: Senior Software Developer
+            - paragraph [ref=f34e91]: Leapsome
+      - generic "Skills and tools" [ref=f34e93]:
+        - generic [ref=f34e94]:
+          - generic [ref=f34e95]: Figma
+          - generic [ref=f34e96]: Framer
+          - generic [ref=f34e97]: Webflow
+          - generic [ref=f34e98]: Rive
+          - generic [ref=f34e99]: Blender
+          - generic [ref=f34e100]: ChatGPT
+          - generic [ref=f34e101]: Claude
+          - generic [ref=f34e102]: Framer Development
+          - generic [ref=f34e103]: Brand Design
+          - generic [ref=f34e104]: Web Apps
+          - generic [ref=f34e105]: Landing Pages
+          - generic [ref=f34e106]: Motion Graphics
+          - generic [ref=f34e107]: 3D Design
+          - generic [ref=f34e108]: UX / UI Consultation
+          - generic [ref=f34e109]: Figma
+          - generic [ref=f34e110]: Framer
+          - generic [ref=f34e111]: Webflow
+          - generic [ref=f34e112]: Rive
+          - generic [ref=f34e113]: Blender
+          - generic [ref=f34e114]: ChatGPT
+          - generic [ref=f34e115]: Claude
+          - generic [ref=f34e116]: Framer Development
+          - generic [ref=f34e117]: Brand Design
+          - generic [ref=f34e118]: Web Apps
+          - generic [ref=f34e119]: Landing Pages
+          - generic [ref=f34e120]: Motion Graphics
+          - generic [ref=f34e121]: 3D Design
+          - generic [ref=f34e122]: UX / UI Consultation
+      - generic [ref=f34e124]:
+        - generic [ref=f34e126]:
+          - paragraph [ref=f34e127]: Pricing
+          - heading "Simple pricing. Standout designs." [level=2] [ref=f34e128]
+        - generic [ref=f34e129]:
+          - paragraph [ref=f34e130]: Clear costs, no hidden fees. Select from monthly subscriptions or individual project rates.
+          - generic [ref=f34e131]:
+            - generic [ref=f34e132]:
+              - paragraph [ref=f34e133]: "01"
+              - heading "Subscribe" [level=3] [ref=f34e134]
+              - paragraph [ref=f34e135]: Subscribe via Stripe and start requesting through my board.
+            - generic [ref=f34e136]:
+              - paragraph [ref=f34e137]: "02"
+              - heading "Request" [level=3] [ref=f34e138]
+              - paragraph [ref=f34e139]: Request whatever service I offer, from branding to product design.
+            - generic [ref=f34e140]:
+              - paragraph [ref=f34e141]: "03"
+              - heading "Receive" [level=3] [ref=f34e142]
+              - paragraph [ref=f34e143]: Receive your design within 48 hours on average.
+          - generic [ref=f34e144]:
+            - article [ref=f34e145]:
+              - generic [ref=f34e146]:
+                - generic [ref=f34e147]:
+                  - heading "Unlimited Design" [level=3] [ref=f34e148]
+                  - generic [ref=f34e149]: Slots available
+                - paragraph [ref=f34e150]: One flat monthly rate for unlimited design requests. Ideal for ongoing design requirements.
+              - generic [ref=f34e151]:
+                - paragraph [ref=f34e152]: $8,000
+                - paragraph [ref=f34e153]: / month
+              - list [ref=f34e154]:
+                - listitem [ref=f34e155]:
+                  - generic [ref=f34e157]: No contracts or commitments
+                - listitem [ref=f34e158]:
+                  - generic [ref=f34e160]: Pause or cancel anytime
+                - listitem [ref=f34e161]:
+                  - generic [ref=f34e163]: Multiple brands
+                - listitem [ref=f34e164]:
+                  - generic [ref=f34e166]: Unlimited requests
+                - listitem [ref=f34e167]:
+                  - generic [ref=f34e169]: Avg 48 hour turnaround
+                - listitem [ref=f34e170]:
+                  - generic [ref=f34e172]: Product & brand design
+              - link "Get Started" [ref=f34e173] [cursor=pointer]:
+                - /url: "#pricing"
+            - article [ref=f34e174]:
+              - generic [ref=f34e175]:
+                - heading "Single Project" [level=3] [ref=f34e177]
+                - paragraph [ref=f34e178]: Comprehensive design services for any project scope. Ideal for one-time design needs.
+              - paragraph [ref=f34e180]: Custom
+              - list [ref=f34e181]:
+                - listitem [ref=f34e182]:
+                  - generic [ref=f34e184]: Clearly defined scope
+                - listitem [ref=f34e185]:
+                  - generic [ref=f34e187]: Fixed timeline
+                - listitem [ref=f34e188]:
+                  - generic [ref=f34e190]: 3 revision rounds
+                - listitem [ref=f34e191]:
+                  - generic [ref=f34e193]: Milestone updates
+              - link "Get quote" [ref=f34e194] [cursor=pointer]:
+                - /url: "#pricing"
+      - generic [ref=f34e196]:
+        - generic [ref=f34e198]:
+          - paragraph [ref=f34e199]: FAQ
+          - heading "Your questions answered." [level=2] [ref=f34e200]
+        - generic [ref=f34e203]:
+          - heading [level=3] [ref=f34e205]:
+            - button "01 How long does a typical project take to complete?" [ref=f34e206]:
+              - generic [ref=f34e207]:
+                - generic [ref=f34e208]: "01"
+                - generic [ref=f34e209]: How long does a typical project take to complete?
+          - heading [level=3] [ref=f34e211]:
+            - button "02 Can you work with my existing brand and designs?" [ref=f34e212]:
+              - generic [ref=f34e213]:
+                - generic [ref=f34e214]: "02"
+                - generic [ref=f34e215]: Can you work with my existing brand and designs?
+          - heading [level=3] [ref=f34e217]:
+            - button "03 What makes your design process unique?" [ref=f34e218]:
+              - generic [ref=f34e219]:
+                - generic [ref=f34e220]: "03"
+                - generic [ref=f34e221]: What makes your design process unique?
+          - heading [level=3] [ref=f34e223]:
+            - button "04 Do you offer ongoing support after the project is completed?" [ref=f34e224]:
+              - generic [ref=f34e225]:
+                - generic [ref=f34e226]: "04"
+                - generic [ref=f34e227]: Do you offer ongoing support after the project is completed?
+          - heading [level=3] [ref=f34e229]:
+            - button "05 How do you handle confidentiality and intellectual property rights?" [ref=f34e230]:
+              - generic [ref=f34e231]:
+                - generic [ref=f34e232]: "05"
+                - generic [ref=f34e233]: How do you handle confidentiality and intellectual property rights?
+      - generic [ref=f34e237]:
+        - generic [ref=f34e238]:
+          - heading "Still not sure? Book a free discovery call." [level=2] [ref=f34e239]
+          - paragraph [ref=f34e240]: Learn more about how I work and how I can help you and your business take the next step.
+        - link "Schedule Now" [ref=f34e241] [cursor=pointer]:
+          - /url: mailto:hello@example.com
+      - generic [ref=f34e243]:
+        - generic [ref=f34e244]:
+          - generic [ref=f34e245]:
+            - paragraph [ref=f34e246]: Blog
+            - heading "From my blog, design insights." [level=2] [ref=f34e247]
+          - link "View All" [ref=f34e248] [cursor=pointer]:
+            - /url: "#blog"
+        - generic [ref=f34e249]:
+          - link [ref=f34e250] [cursor=pointer]:
+            - /url: "#blog"
+            - article [ref=f34e251]:
+              - paragraph [ref=f34e252]: Mar 6, 2025 · Kate Sosedova
+              - heading "How designers and developers can actually collaborate." [level=3] [ref=f34e253]
+              - paragraph [ref=f34e254]: Discover proven strategies to bridge the designer-developer gap and ship better products faster.
+          - link [ref=f34e255] [cursor=pointer]:
+            - /url: "#blog"
+            - article [ref=f34e256]:
+              - paragraph [ref=f34e257]: Apr 22, 2025 · Kate Sosedova
+              - heading "Why faster isn't always better." [level=3] [ref=f34e258]
+          - link [ref=f34e259] [cursor=pointer]:
+            - /url: "#blog"
+            - article [ref=f34e260]:
+              - paragraph [ref=f34e261]: Apr 1, 2025 · Kate Sosedova
+              - heading "Designing for human connection." [level=3] [ref=f34e262]
+      - generic [ref=f34e265]:
+        - paragraph [ref=f34e266]: Kate Sosedova
+        - link "hello@example.com" [ref=f34e267] [cursor=pointer]:
+          - /url: mailto:hello@example.com
+    - link:
+      - /url: "#work"
+    - link:
+      - /url: "#work"
+    - link:
+      - /url: "#work"

@@ -68,8 +68,13 @@ export function Experience({
       const trackRect = track.getBoundingClientRect();
       const trackTop = trackRect.top + window.scrollY;
       const trackHeight = track.offsetHeight || 1;
-      const probe = window.scrollY + window.innerHeight * 0.35;
-      const next = Math.min(1, Math.max(0, (probe - trackTop) / trackHeight));
+      // Finish while the last node is still mid-viewport (~65%), before the
+      // section scrolls away. Slightly short range so fill completes earlier.
+      const probe = window.scrollY + window.innerHeight * 0.65;
+      const next = Math.min(
+        1,
+        Math.max(0, (probe - trackTop) / (trackHeight * 0.75)),
+      );
       setProgress(next);
 
       let reached = 0;

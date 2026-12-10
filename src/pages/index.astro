@@ -50,7 +50,7 @@ const projectLayouts = [
     <!-- Hero -->
     <section class="border-b border-border py-20 md:py-28">
       <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
-        <div class="relative z-20 w-full space-y-6 px-6 md:px-8">
+        <div class="relative z-20 w-full space-y-6 px-(--content-px)">
           <h1 class="text-display text-balance">
             <span class="block text-muted-foreground">Hey there, I'm Kate 👋🏻</span>
             <span class="block text-foreground">
@@ -73,7 +73,7 @@ const projectLayouts = [
         <!-- Scatter starts here (tight under copy); keep short so hero doesn’t grow -->
         <div
           id="scatter-origin"
-          class="relative z-0 h-[min(22vh,11.5rem)] w-full max-w-3xl px-6 md:px-8"
+          class="relative z-0 h-[min(22vh,11.5rem)] w-full max-w-3xl px-(--content-px)"
           aria-hidden="true"
         >
         </div>
@@ -138,7 +138,7 @@ const projectLayouts = [
       id="reviews"
       class="scroll-mt-28 border-b border-border py-16 md:py-24"
     >
-      <div class="mx-auto w-full max-w-(--frame-max) px-6 md:px-8">
+      <div class="mx-auto w-full max-w-(--frame-max) px-(--content-px)">
         <ReviewsStories client:visible reviews={reviews} />
       </div>
     </section>

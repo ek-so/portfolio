@@ -72,11 +72,10 @@ export function Experience({
         (root.closest("section") as HTMLElement | null) ?? root;
       const sectionTop =
         sectionEl.getBoundingClientRect().top + window.scrollY;
-      // Start once the section is ~1/4 into the viewport (top at 75% down),
-      // later than first enter but earlier than the original mid-screen cue.
-      // Advance 1:1 with track length — normal rate, no acceleration.
+      // Start once the section is ~1/4 into the viewport (top at 75% down).
+      // Stretch the range past the track length so fill advances more gradually.
       const start = sectionTop - window.innerHeight * 0.75;
-      const end = start + trackHeight;
+      const end = start + trackHeight * 1.65;
       const next = Math.min(
         1,
         Math.max(0, (window.scrollY - start) / Math.max(1, end - start)),

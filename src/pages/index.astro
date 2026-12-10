@@ -10,7 +10,7 @@ import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
-import { ReviewsMeasure } from "@/components/ReviewsMeasure";
+import { ReviewsStories } from "@/components/ReviewsStories";
 import { Faq } from "@/components/Faq";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -131,13 +131,13 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Featured reviews — white full-bleed; measure sits edge-to-edge in the frame -->
+    <!-- Featured reviews — centered quote + dot slider -->
     <section
       id="reviews"
-      class="scroll-mt-28 border-b border-border bg-surface"
+      class="scroll-mt-28 border-b border-border py-16 md:py-24"
     >
-      <div class="mx-auto w-full max-w-(--frame-max)">
-        <ReviewsMeasure client:visible reviews={reviews} />
+      <div class="mx-auto w-full max-w-(--frame-max) px-6 md:px-8">
+        <ReviewsStories client:visible reviews={reviews} />
       </div>
     </section>
 

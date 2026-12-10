@@ -69,8 +69,8 @@ export function ReviewsStories({
                   className={cn(
                     labelClass,
                     selected
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "font-semibold text-foreground"
+                      : "font-normal text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {label}

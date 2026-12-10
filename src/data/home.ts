@@ -112,42 +112,14 @@ export const reviews = [
 export const reviewsMoreHref =
   "https://www.linkedin.com/in/ekso/details/recommendations/";
 
-/** Work history from ekso.framer.website. */
+/** Work history from ekso.framer.website — oldest → newest. */
 export const experience = [
   {
-    company: "Elastic",
-    role: "Senior Product Designer",
-    dates: "Since 2024",
+    company: "Freelance",
+    role: "Graphic Designer, Freelancer",
+    dates: "2011–2014",
     description:
-      "Search AI Platform to store, analyze, and protect data with powerful solutions for Search, Observability, and Security.",
-  },
-  {
-    company: "Leapsome",
-    role: "Senior Product Designer, Founding Designer",
-    dates: "2023–2024",
-    description:
-      "All-in-one HR platform for performance management, employee engagement, OKRs, payroll, and learning.",
-  },
-  {
-    company: "Yandex",
-    role: "Senior Product Designer",
-    dates: "2021–2022",
-    description:
-      "Russia’s largest search engine, along with on-demand delivery, media streaming, navigation, cloud services, and more.",
-  },
-  {
-    company: "Redmadrobot",
-    role: "Senior UX/UI designer",
-    dates: "2018–2021",
-    description:
-      "Design agency offering full-cycle mobile and web development for major clients like Beeline, Otkritie Bank, AlfaStrakhovanie etc.",
-  },
-  {
-    company: "Sber",
-    role: "Product Designer",
-    dates: "2017–2018",
-    description:
-      "The largest bank in Russia, with over 70 million MAU on its mobile app alone at the time I worked there.",
+      "Diverse range of clients, including travel agencies, food retail businesses, online shops, and more.",
   },
   {
     company: "TBWA",
@@ -157,11 +129,39 @@ export const experience = [
       "Global advertising agency with offices in Asia Pacific, Europe, North America, and other regions.",
   },
   {
-    company: "Freelance",
-    role: "Graphic Designer, Freelancer",
-    dates: "2011–2014",
+    company: "Sber",
+    role: "Product Designer",
+    dates: "2017–2018",
     description:
-      "Diverse range of clients, including travel agencies, food retail businesses, online shops, and more.",
+      "The largest bank in Russia, with over 70 million MAU on its mobile app alone at the time I worked there.",
+  },
+  {
+    company: "Redmadrobot",
+    role: "Senior UX/UI designer",
+    dates: "2018–2021",
+    description:
+      "Design agency offering full-cycle mobile and web development for major clients like Beeline, Otkritie Bank, AlfaStrakhovanie etc.",
+  },
+  {
+    company: "Yandex",
+    role: "Senior Product Designer",
+    dates: "2021–2022",
+    description:
+      "Russia’s largest search engine, along with on-demand delivery, media streaming, navigation, cloud services, and more.",
+  },
+  {
+    company: "Leapsome",
+    role: "Senior Product Designer, Founding Designer",
+    dates: "2023–2024",
+    description:
+      "All-in-one HR platform for performance management, employee engagement, OKRs, payroll, and learning.",
+  },
+  {
+    company: "Elastic",
+    role: "Senior Product Designer",
+    dates: "Since 2024",
+    description:
+      "Search AI Platform to store, analyze, and protect data with powerful solutions for Search, Observability, and Security.",
   },
 ] as const;
 

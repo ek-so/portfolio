@@ -1,6 +1,4 @@
 import * as React from "react";
-import { ArrowUpRightIcon } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { reviewsMoreHref } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -18,8 +16,8 @@ type ReviewsStoriesProps = {
 };
 
 /**
- * Centered review: dots on top, plain quote, author with View more centered under it.
- * No cards, borders, hover chrome, or story stripes.
+ * Centered review: numbered 01 | 02 | 03 | more switcher (Selected Work eyebrow style),
+ * plain quote + author. “more” opens LinkedIn.
  */
 export function ReviewsStories({
   reviews,
@@ -32,6 +30,9 @@ export function ReviewsStories({
 
   if (!active || count === 0) return null;
 
+  const labelClass =
+    "font-mono text-xs tracking-[0.08em] uppercase transition-colors";
+
   return (
     <div
       className={cn(
@@ -40,67 +41,76 @@ export function ReviewsStories({
       )}
     >
       <div className="flex w-full flex-col items-center gap-8">
-        {count > 1 && (
-          <div
-            className="flex items-center gap-1"
-            role="tablist"
-            aria-label="Reviews"
-          >
-            {reviews.map((review, i) => {
-              const selected = i === index;
-              return (
+        <div
+          className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+          role="tablist"
+          aria-label="Reviews"
+        >
+          {reviews.map((review, i) => {
+            const selected = i === index;
+            const label = String(i + 1).padStart(2, "0");
+            return (
+              <React.Fragment key={`${review.role}-${review.company}-${i}`}>
+                {i > 0 && (
+                  <span
+                    className="font-mono text-xs text-border"
+                    aria-hidden="true"
+                  >
+                    |
+                  </span>
+                )}
                 <button
-                  key={`${review.role}-${review.company}-${i}`}
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  aria-label={`Show review ${i + 1}`}
+                  aria-label={`Show review ${label}`}
                   onClick={() => setIndex(i)}
-                  className="group -mx-0.5 flex items-center justify-center px-1.5 py-3"
+                  className={cn(
+                    labelClass,
+                    selected
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
                 >
-                  <span
-                    className={cn(
-                      "h-1 w-7 rounded-pill transition-colors",
-                      selected
-                        ? "bg-foreground"
-                        : "bg-border group-hover:bg-muted-foreground",
-                    )}
-                  />
+                  {label}
                 </button>
-              );
-            })}
-          </div>
-        )}
+              </React.Fragment>
+            );
+          })}
+          <span className="font-mono text-xs text-border" aria-hidden="true">
+            |
+          </span>
+          <a
+            href={moreHref}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(
+              labelClass,
+              "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            more
+          </a>
+        </div>
 
         <figure className="flex w-full flex-col items-center gap-5">
           <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
             {active.body}
           </blockquote>
-          <figcaption className="flex flex-col items-center gap-3">
-            <div className="flex items-center gap-3 text-left">
-              {active.avatar && (
-                <img
-                  src={active.avatar}
-                  alt=""
-                  className="size-10 shrink-0 rounded-full object-cover"
-                />
-              )}
-              <div>
-                <p className="text-sm font-semibold text-foreground">
-                  {active.role}
-                </p>
-                <p className="text-sm text-muted-foreground">{active.company}</p>
-              </div>
+          <figcaption className="flex items-center gap-3 text-left">
+            {active.avatar && (
+              <img
+                src={active.avatar}
+                alt=""
+                className="size-10 shrink-0 rounded-full object-cover"
+              />
+            )}
+            <div>
+              <p className="text-sm font-semibold text-foreground">
+                {active.role}
+              </p>
+              <p className="text-sm text-muted-foreground">{active.company}</p>
             </div>
-            <a
-              href={moreHref}
-              target="_blank"
-              rel="noreferrer"
-              className={buttonVariants({ variant: "menu", size: "default" })}
-            >
-              View more reviews
-              <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-            </a>
           </figcaption>
         </figure>
       </div>

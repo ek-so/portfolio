@@ -13,15 +13,17 @@ type ReviewsMeasureProps = {
   className?: string;
 };
 
-const VISIBLE = 3;
+const COLUMNS = 3;
 
 /**
- * Prototype: three stacked review rows with a Figma-like measure rail on the left.
- * Hover widens the rail and shows a horizontal spacing arrow; click advances reviews.
+ * Prototype: one rounded frame — three left measure columns + one large review area.
+ * Hover a column for a Figma ↔ arrow and widen bounce; click expands that column
+ * (accordion) and reveals the next review card one at a time in the large area.
  */
 export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
   const count = reviews.length;
-  const [offset, setOffset] = React.useState(0);
+  const [index, setIndex] = React.useState(0);
+  const [expanded, setExpanded] = React.useState<number | null>(null);
   const reduceMotion = React.useSyncExternalStore(
     (onStoreChange) => {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,89 +36,98 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
 
   if (count === 0) return null;
 
-  const slots = Array.from({ length: Math.min(VISIBLE, count) }, (_, i) => {
-    return reviews[(offset + i) % count]!;
-  });
+  const active = reviews[index]!;
 
-  function advance() {
+  function onColumnClick(column: number) {
+    setExpanded(column);
     if (count < 2) return;
-    setOffset((value) => (value + 1) % count);
+    setIndex((value) => (value + 1) % count);
   }
+
+  const spring = reduceMotion
+    ? "transition-none"
+    : "transition-[flex-grow,width,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]";
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="flex flex-col">
-        {slots.map((review, index) => (
-          <button
-            key={`slot-${index}`}
-            type="button"
-            onClick={advance}
-            aria-label={`Show next review. Current: ${review.role} at ${review.company}`}
-            className={cn(
-              "group relative flex w-full items-stretch gap-0 border-b border-border text-left last:border-b-0",
-              "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
-            )}
-          >
-            {/* Measure rail — vertical scale mark; widens + arrow on hover */}
-            <span
-              aria-hidden="true"
-              className={cn(
-                "relative flex shrink-0 justify-center",
-                "w-10 group-hover:w-16 group-focus-visible:w-16",
-                reduceMotion
-                  ? "transition-none"
-                  : "transition-[width] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-              )}
-            >
-              <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-foreground/25" />
+      <div className="flex min-h-[22rem] w-full overflow-hidden rounded-3xl border border-border md:min-h-[26rem]">
+        {/* Three equal measure columns (~1/4 of frame) */}
+        <div
+          className="flex w-[min(30%,13rem)] shrink-0"
+          role="group"
+          aria-label="Review measures"
+        >
+          {Array.from({ length: COLUMNS }, (_, column) => {
+            const isExpanded = expanded === column;
 
-              {/* Figma-style horizontal spacing indicator */}
-              <span
+            return (
+              <button
+                key={column}
+                type="button"
+                onClick={() => onColumnClick(column)}
+                aria-expanded={isExpanded}
+                aria-label={`Expand measure ${column + 1} and show next review`}
                 className={cn(
-                  "pointer-events-none absolute top-1/2 left-1/2 flex w-[calc(100%-0.5rem)] -translate-x-1/2 -translate-y-1/2 items-center",
-                  "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
-                  reduceMotion
-                    ? "transition-none"
-                    : "transition-opacity duration-200 ease-out",
+                  "group relative flex h-full min-h-[22rem] items-center justify-center outline-none md:min-h-[26rem]",
+                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  spring,
+                  isExpanded ? "flex-[2.2]" : "flex-1 hover:flex-[1.35]",
                 )}
               >
-                <span className="size-0 border-y-[3px] border-r-[5px] border-y-transparent border-r-foreground/55" />
-                <span className="h-px flex-1 bg-foreground/45" />
-                <span className="size-0 border-y-[3px] border-l-[5px] border-y-transparent border-l-foreground/55" />
-              </span>
-            </span>
+                {/* Per-block vertical line — edge-to-edge inside the block (no center mark) */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 right-0 w-px bg-border"
+                />
 
-            <figure
-              className={cn(
-                "min-w-0 flex-1 py-6 pr-1 pl-4 md:py-8 md:pl-6",
-                reduceMotion
-                  ? undefined
-                  : "transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1",
+                {/* Figma ↔ measurement arrow on hover / expanded */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute top-1/2 left-1/2 z-10 flex w-[calc(100%-0.75rem)] max-w-14 -translate-x-1/2 -translate-y-1/2 items-center",
+                    isExpanded
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+                    reduceMotion
+                      ? "transition-none"
+                      : "transition-opacity duration-200 ease-out",
+                  )}
+                >
+                  <span className="size-0 border-y-[3px] border-r-[5px] border-y-transparent border-r-foreground/55" />
+                  <span className="h-px flex-1 bg-foreground/45" />
+                  <span className="size-0 border-y-[3px] border-l-[5px] border-y-transparent border-l-foreground/55" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Large review area — only one card visible */}
+        <div className="relative min-w-0 flex-1">
+          <figure
+            key={index}
+            className="flex h-full flex-col justify-center gap-5 p-6 md:gap-6 md:p-10"
+          >
+            <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
+              {active.body}
+            </blockquote>
+            <figcaption className="flex items-center gap-3">
+              {active.avatar && (
+                <img
+                  src={active.avatar}
+                  alt=""
+                  className="size-10 rounded-full object-cover"
+                />
               )}
-            >
-              <blockquote className="font-display text-lg leading-snug tracking-tight text-foreground md:text-xl">
-                {review.body}
-              </blockquote>
-              <figcaption className="mt-4 flex items-center gap-3">
-                {review.avatar && (
-                  <img
-                    src={review.avatar}
-                    alt=""
-                    className="size-9 rounded-full object-cover"
-                  />
-                )}
-                <div>
-                  <p className="text-sm font-semibold text-foreground">
-                    {review.role}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {review.company}
-                  </p>
-                </div>
-              </figcaption>
-            </figure>
-          </button>
-        ))}
+              <div>
+                <p className="text-sm font-semibold text-foreground">
+                  {active.role}
+                </p>
+                <p className="text-sm text-muted-foreground">{active.company}</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   );

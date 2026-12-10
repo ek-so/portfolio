@@ -112,6 +112,28 @@ export const reviews = [
 export const reviewsMoreHref =
   "https://www.linkedin.com/in/ekso/details/recommendations/";
 
+/** Placeholder roles — companies / dates / copy TBD. */
+export const experience = [
+  {
+    company: "Company name",
+    role: "Role title",
+    dates: "YYYY–Present",
+    description: "Short description of scope and impact. TBD.",
+  },
+  {
+    company: "Company name",
+    role: "Role title",
+    dates: "YYYY–YYYY",
+    description: "Short description of scope and impact. TBD.",
+  },
+  {
+    company: "Company name",
+    role: "Role title",
+    dates: "YYYY–YYYY",
+    description: "Short description of scope and impact. TBD.",
+  },
+] as const;
+
 export const about = {
   stat: "1,214",
   statLabel: "Projects shipped across product teams",

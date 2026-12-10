@@ -6,6 +6,7 @@ import Section from "@/components/Section.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
+import Experience from "@/components/Experience.astro";
 import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import { ScatterWorks } from "@/components/ScatterWorks";
@@ -16,6 +17,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
 import {
+  experience,
   faqs,
   posts,
   pricingPlans,
@@ -140,6 +142,15 @@ const projectLayouts = [
         <ReviewsStories client:visible reviews={reviews} />
       </div>
     </section>
+
+    <!-- Experience — placeholder roles; copy TBD -->
+    <Section
+      id="experience"
+      eyebrow="Experience"
+      title="Where I've worked"
+    >
+      <Experience items={experience} />
+    </Section>
 
     <ServiceTags />
 

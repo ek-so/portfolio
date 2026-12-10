@@ -21,9 +21,13 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
   class={cn("relative min-h-dvh w-full bg-background", className)}
   style={`--frame-max: ${frameMax}`}
 >
+  <!--
+    Above the sticky header (z-50) so the notebook rails run continuous
+    full height and cross the menu; pointer-events-none keeps nav clickable.
+  -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-(--frame-max) -translate-x-1/2 border-x border-border"
+    class="pointer-events-none absolute inset-y-0 left-1/2 z-60 w-full max-w-(--frame-max) -translate-x-1/2 border-x border-border"
   >
   </div>
 

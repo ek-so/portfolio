@@ -121,8 +121,8 @@ export function ReviewsStories({
                   className={cn(
                     navItemClass,
                     selected
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-muted-foreground",
+                      ? "font-semibold text-foreground"
+                      : "font-normal text-muted-foreground hover:text-muted-foreground",
                   )}
                 >
                   {label}

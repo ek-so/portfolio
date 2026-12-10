@@ -116,7 +116,7 @@ export function Experience({
       )}
     >
       {/* Left 50% — section header */}
-      <div className="max-w-md space-y-3 md:pr-12 md:text-right">
+      <div className="max-w-md space-y-3 md:pr-12">
         <p
           ref={eyebrowRef}
           className="font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase"

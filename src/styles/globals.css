@@ -97,7 +97,10 @@
   --width-reading: 62.5rem; /* 1000px — long-form / case study pages */
   /* Horizontal inset inside the frame — wide sections vs narrow bands/menu */
   --content-px: 80px;
-  --content-px-narrow: 84px;
+  --content-px-narrow: 24px;
+  /* SiteHeader: py-6 + h-10 control + border-b — keep in sync with SiteHeader.astro */
+  --site-header-height: calc(3rem + 2.5rem + 1px);
+  --sticky-gap-below-menu: 48px;
 
   /* Notebook paper — same grey across the whole page */
   --background: oklch(0.975 0 0);

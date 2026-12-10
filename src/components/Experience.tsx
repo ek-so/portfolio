@@ -132,7 +132,7 @@ export function Experience({
       )}
     >
       {/* Left — 5 of 12; sticky within this section only (not viewport-fixed) */}
-      <div className="max-w-md space-y-3 md:sticky md:top-28 md:col-span-5 md:self-start md:pr-10">
+      <div className="max-w-md space-y-3 md:sticky md:top-[calc(var(--site-header-height)+var(--sticky-gap-below-menu))] md:col-span-5 md:self-start md:pr-10">
         <p
           ref={eyebrowRef}
           className="font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase"

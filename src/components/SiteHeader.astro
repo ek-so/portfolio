@@ -9,46 +9,47 @@ import { DownloadIcon } from "lucide-react";
 <header
   class="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md"
 >
-  <Container class="py-6">
-    <div class="relative flex w-full items-center justify-between gap-4 px-(--content-px)">
-      <a
-        href="/"
-        class="relative z-10 flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
+  <Container
+    pad="narrow"
+    class="relative flex w-full items-center justify-between gap-4 py-6"
+  >
+    <a
+      href="/"
+      class="relative z-10 flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
+    >
+      <span
+        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xs font-semibold text-primary-foreground"
       >
-        <span
-          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xs font-semibold text-primary-foreground"
-        >
-          {site.author
-            .split(" ")
-            .map((part) => part[0])
-            .join("")}
-        </span>
-        <span class="truncate text-sm font-medium">{site.author}</span>
+        {site.author
+          .split(" ")
+          .map((part) => part[0])
+          .join("")}
+      </span>
+      <span class="truncate text-sm font-medium">{site.author}</span>
+    </a>
+
+    <div class="relative z-10 flex shrink-0 items-center gap-2">
+      <nav class="hidden items-center gap-0 md:flex" aria-label="Primary">
+        {
+          site.nav.map((item) => (
+            <a
+              href={item.href}
+              class={buttonVariants({ variant: "menu", size: "default" })}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href={site.cvUrl}
+        download
+        class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+      >
+        <DownloadIcon className="size-4" strokeWidth={2.25} />
+        CV
       </a>
-
-      <div class="relative z-10 flex shrink-0 items-center gap-2">
-        <nav class="hidden items-center gap-0 md:flex" aria-label="Primary">
-          {
-            site.nav.map((item) => (
-              <a
-                href={item.href}
-                class={buttonVariants({ variant: "menu", size: "default" })}
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
-
-        <a
-          href={site.cvUrl}
-          download
-          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
-        >
-          <DownloadIcon className="size-4" strokeWidth={2.25} />
-          CV
-        </a>
-      </div>
     </div>
   </Container>
 </header>

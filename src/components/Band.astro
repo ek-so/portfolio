@@ -25,9 +25,7 @@ const borders = {
 ---
 
 <Tag class={cn(borders[border], className)}>
-  <Container class="py-8">
-    <div class={cn("px-(--content-px)", contentClass)}>
-      <slot />
-    </div>
+  <Container pad="narrow" class={cn("py-8", contentClass)}>
+    <slot />
   </Container>
 </Tag>

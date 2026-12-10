@@ -4,16 +4,30 @@ import { cn } from "@/lib/utils";
 interface Props {
   class?: string;
   as?: "div" | "section" | "footer" | "main";
+  /**
+   * Horizontal inset inside the frame.
+   * `wide` = 80px (sections). `narrow` = 84px (menu, bands).
+   * `false` skips padding for rare full-bleed-inside-frame cases.
+   */
+  pad?: "wide" | "narrow" | false;
 }
 
-const { class: className, as: Tag = "div" } = Astro.props;
+const { class: className, as: Tag = "div", pad = "wide" } = Astro.props;
+
+const padClass =
+  pad === "wide"
+    ? "px-(--content-px)"
+    : pad === "narrow"
+      ? "px-(--content-px-narrow)"
+      : undefined;
 ---
 
 <!--
-  Centers content to the page frame width (`--frame-max` from PageFrame).
-  No horizontal padding here — each child pads itself (`px-(--content-px)`) so
-  full-width blocks (e.g. project grid) can span rail to rail.
+  Single source for content width + horizontal padding.
+  `--frame-max` from PageFrame; pad tokens from globals.css.
 -->
-<Tag class={cn("mx-auto w-full max-w-(--frame-max)", className)}>
+<Tag
+  class={cn("mx-auto w-full max-w-(--frame-max)", padClass, className)}
+>
   <slot />
 </Tag>

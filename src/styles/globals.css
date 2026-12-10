@@ -95,7 +95,9 @@
 
   --width-landing: 87.5rem; /* 1400px — landing / marketing pages */
   --width-reading: 62.5rem; /* 1000px — long-form / case study pages */
-  --content-px: 84px; /* main content horizontal padding inside the frame */
+  /* Horizontal inset inside the frame — wide sections vs narrow bands/menu */
+  --content-px: 80px;
+  --content-px-narrow: 84px;
 
   /* Notebook paper — same grey across the whole page */
   --background: oklch(0.975 0 0);

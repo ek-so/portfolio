@@ -16,14 +16,15 @@ type ReviewsMeasureProps = {
 const COLUMNS = 3;
 
 /**
- * Prototype: three measure columns in one rounded frame.
- * Hover shows a Figma ↔ arrow (no widen bounce). Click expands that column
- * like a card, pushes columns to its right, and reveals one review inside it.
+ * Prototype: three measure columns, no outer box.
+ * Hover shows Figma ↔. Click expands that column (pushes right) and fades
+ * the review in inside it — one at a time.
  */
 export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
   const count = reviews.length;
   const [index, setIndex] = React.useState(0);
   const [expanded, setExpanded] = React.useState<number | null>(null);
+  const [textVisible, setTextVisible] = React.useState(false);
   const reduceMotion = React.useSyncExternalStore(
     (onStoreChange) => {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,6 +35,24 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
     () => false,
   );
 
+  React.useEffect(() => {
+    if (expanded === null) {
+      setTextVisible(false);
+      return;
+    }
+
+    if (reduceMotion) {
+      setTextVisible(true);
+      return;
+    }
+
+    setTextVisible(false);
+    const id = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setTextVisible(true));
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [expanded, index, reduceMotion]);
+
   if (count === 0) return null;
 
   const active = reviews[index]!;
@@ -42,7 +61,6 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
     const alreadyOpen = expanded === column;
     setExpanded(column);
     if (count < 2) return;
-    // First open shows current; further clicks (or re-click) advance one at a time.
     if (alreadyOpen || expanded !== null) {
       setIndex((value) => (value + 1) % count);
     }
@@ -55,7 +73,7 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
   return (
     <div className={cn("w-full", className)}>
       <div
-        className="flex min-h-[22rem] w-full overflow-hidden rounded-3xl border border-border md:min-h-[26rem]"
+        className="flex min-h-[22rem] w-full md:min-h-[26rem]"
         role="group"
         aria-label="Review measures"
       >
@@ -106,9 +124,17 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
                 </span>
               )}
 
-              {/* Review lives inside the expanded block only */}
               {isExpanded && (
-                <figure className="flex h-full min-w-0 flex-col justify-center gap-5 overflow-hidden px-5 py-6 text-left md:gap-6 md:px-8 md:py-10">
+                <figure
+                  key={`${column}-${index}`}
+                  className={cn(
+                    "flex h-full min-w-0 flex-col justify-center gap-5 overflow-hidden px-5 py-6 text-left md:gap-6 md:px-8 md:py-10",
+                    reduceMotion
+                      ? "opacity-100"
+                      : "transition-opacity duration-500 ease-out",
+                    textVisible ? "opacity-100" : "opacity-0",
+                  )}
+                >
                   <blockquote className="font-display text-lg leading-snug tracking-tight text-foreground md:text-xl lg:text-2xl">
                     {active.body}
                   </blockquote>
@@ -135,8 +161,9 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
           );
         })}
 
-        {/* Trailing spacer so collapsed columns sit left and expansion pushes right */}
-        {expanded === null && <div className="min-w-0 flex-1" aria-hidden="true" />}
+        {expanded === null && (
+          <div className="min-w-0 flex-1" aria-hidden="true" />
+        )}
       </div>
     </div>
   );

@@ -14,17 +14,20 @@ type ReviewsMeasureProps = {
 };
 
 const COLUMNS = 3;
+const EXPAND_MS = 350;
+const FADE_MS = 280;
 
 /**
  * Prototype: three measure columns, no outer box.
- * Hover shows Figma ↔. Click expands that column (pushes right) and fades
- * the review in inside it — one at a time.
+ * Hover shows Figma ↔. Click expands that column (pushes right).
+ * Review card uses whole-content opacity fade only (already laid out).
  */
 export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
   const count = reviews.length;
   const [index, setIndex] = React.useState(0);
   const [expanded, setExpanded] = React.useState<number | null>(null);
-  const [textVisible, setTextVisible] = React.useState(false);
+  const [cardOpaque, setCardOpaque] = React.useState(false);
+  const fadeTimer = React.useRef<number | null>(null);
   const reduceMotion = React.useSyncExternalStore(
     (onStoreChange) => {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,34 +39,61 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
   );
 
   React.useEffect(() => {
-    if (expanded === null) {
-      setTextVisible(false);
-      return;
-    }
-
-    if (reduceMotion) {
-      setTextVisible(true);
-      return;
-    }
-
-    setTextVisible(false);
-    const id = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => setTextVisible(true));
-    });
-    return () => window.cancelAnimationFrame(id);
-  }, [expanded, index, reduceMotion]);
+    return () => {
+      if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current);
+    };
+  }, []);
 
   if (count === 0) return null;
 
   const active = reviews[index]!;
 
-  function onColumnClick(column: number) {
-    const alreadyOpen = expanded === column;
-    setExpanded(column);
-    if (count < 2) return;
-    if (alreadyOpen || expanded !== null) {
-      setIndex((value) => (value + 1) % count);
+  function clearFadeTimer() {
+    if (fadeTimer.current !== null) {
+      window.clearTimeout(fadeTimer.current);
+      fadeTimer.current = null;
     }
+  }
+
+  function fadeCardIn(delayMs: number) {
+    clearFadeTimer();
+    setCardOpaque(false);
+    fadeTimer.current = window.setTimeout(() => {
+      setCardOpaque(true);
+      fadeTimer.current = null;
+    }, delayMs);
+  }
+
+  function onColumnClick(column: number) {
+    const isFirstOpen = expanded === null;
+
+    if (isFirstOpen) {
+      setExpanded(column);
+      fadeCardIn(reduceMotion ? 0 : EXPAND_MS);
+      return;
+    }
+
+    if (count < 2) {
+      setExpanded(column);
+      setCardOpaque(true);
+      return;
+    }
+
+    if (reduceMotion) {
+      setExpanded(column);
+      setIndex((value) => (value + 1) % count);
+      setCardOpaque(true);
+      return;
+    }
+
+    // Whole-card opacity out → swap → opacity in (layout already final).
+    setCardOpaque(false);
+    clearFadeTimer();
+    fadeTimer.current = window.setTimeout(() => {
+      setExpanded(column);
+      setIndex((value) => (value + 1) % count);
+      fadeCardIn(32);
+    }, FADE_MS);
   }
 
   const spring = reduceMotion
@@ -100,13 +130,11 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
                   : "w-12 shrink-0 grow-0 basis-12 items-center justify-center md:w-14 md:basis-14",
               )}
             >
-              {/* Per-block vertical line — full height at the block’s right edge */}
               <span
                 aria-hidden="true"
                 className="absolute inset-y-0 right-0 w-px bg-border"
               />
 
-              {/* Figma ↔ on hover only — no width bounce */}
               {!isExpanded && (
                 <span
                   aria-hidden="true"
@@ -126,13 +154,12 @@ export function ReviewsMeasure({ reviews, className }: ReviewsMeasureProps) {
 
               {isExpanded && (
                 <figure
-                  key={`${column}-${index}`}
                   className={cn(
-                    "flex h-full min-w-0 flex-col justify-center gap-5 overflow-hidden px-5 py-6 text-left md:gap-6 md:px-8 md:py-10",
+                    "flex h-full min-w-0 flex-col justify-center gap-5 px-5 text-left md:gap-6 md:px-8",
                     reduceMotion
                       ? "opacity-100"
-                      : "transition-opacity duration-500 ease-out",
-                    textVisible ? "opacity-100" : "opacity-0",
+                      : "transition-opacity duration-300 ease-in-out",
+                    cardOpaque ? "opacity-100" : "opacity-0",
                   )}
                 >
                   <blockquote className="font-display text-lg leading-snug tracking-tight text-foreground md:text-xl lg:text-2xl">

@@ -118,7 +118,9 @@ export function ReviewsStories({
                   onClick={() => select(i)}
                   className={cn(
                     navItemClass,
-                    selected && "text-foreground",
+                    selected
+                      ? "font-medium text-foreground"
+                      : "font-medium text-muted-foreground hover:text-muted-foreground",
                   )}
                 >
                   {label}

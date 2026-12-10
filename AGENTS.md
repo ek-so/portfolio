@@ -41,7 +41,7 @@ Compose pages from these instead of one-off markup:
 |---|---|---|
 | PageFrame | `PageFrame.astro` | Vertical rails + page width (`landing` 1400 / `reading` 1000) |
 | SiteHeader | `SiteHeader.astro` | Sticky pill navigation inside the frame |
-| Container | `Container.astro` | Horizontal padding only (width lives on PageFrame) |
+| Container | `Container.astro` | Centers to `--frame-max` (no horizontal pad — children use `px-6 md:px-8`) |
 | Band | `Band.astro` | Narrow full-bleed row; always `py-8` (32px) top + bottom |
 | Pill | `Pill.astro` | Status / meta badges |
 | Section | `Section.astro` | Tall content block with bottom rail; optional `grid` |
@@ -64,7 +64,7 @@ Page layout (notebook):
 - `PageFrame` draws the vertical rails only (overlay at `landing` / `reading` width via `--frame-max`).
 - Each `Section` / `Band` / header draws a **full-bleed** horizontal rule edge to edge across the viewport.
 - Narrow rows (header, social proof, link bars, footer) use `Band` or the same `py-8` (32px) — never mix with taller Section padding.
-- `Container` centers content to `--frame-max`. Do not put the horizontal rules on the Container.
+- `Container` centers content to `--frame-max` with no horizontal padding. Each child applies `px-6 md:px-8` itself so full-width blocks (e.g. project grid) can span rail to rail. Do not put the horizontal rules on the Container.
 - Pass `grid` on a Section for soft graph paper on that block only. Case studies: `<BaseLayout width="reading">`.
 
 For static links styled as buttons, use `buttonVariants()` on an `<a>` (Astro SSR does not reliably merge `Button asChild` onto children). Keep the React `Button` for real `<button>` interactions.

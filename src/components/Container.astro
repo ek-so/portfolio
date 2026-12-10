@@ -11,8 +11,9 @@ const { class: className, as: Tag = "div" } = Astro.props;
 
 <!--
   Centers content to the page frame width (`--frame-max` from PageFrame).
-  Horizontal notebook lines stay full-bleed on the Section; only content insets.
+  No horizontal padding here — each child pads itself (`px-6 md:px-8`) so
+  full-width blocks (e.g. project grid) can span rail to rail.
 -->
-<Tag class={cn("mx-auto w-full max-w-(--frame-max) px-6 md:px-8", className)}>
+<Tag class={cn("mx-auto w-full max-w-(--frame-max)", className)}>
   <slot />
 </Tag>

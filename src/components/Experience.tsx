@@ -127,8 +127,8 @@ export function Experience({
         className,
       )}
     >
-      {/* Left — 5 of 12 */}
-      <div className="max-w-md space-y-3 md:col-span-5 md:pr-10">
+      {/* Left — 5 of 12; sticky within this section only (not viewport-fixed) */}
+      <div className="max-w-md space-y-3 md:sticky md:top-28 md:col-span-5 md:self-start md:pr-10">
         <p
           ref={eyebrowRef}
           className="font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase"

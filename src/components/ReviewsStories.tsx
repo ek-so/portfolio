@@ -42,7 +42,7 @@ export function ReviewsStories({
       <div className="flex w-full flex-col items-center gap-8">
         {count > 1 && (
           <div
-            className="flex items-center gap-2"
+            className="flex items-center gap-1"
             role="tablist"
             aria-label="Reviews"
           >
@@ -57,7 +57,7 @@ export function ReviewsStories({
                   aria-label={`Show review ${i + 1}`}
                   onClick={() => setIndex(i)}
                   className={cn(
-                    "h-1.5 w-4 rounded-pill transition-colors",
+                    "h-1.5 w-5 rounded-pill transition-colors",
                     selected
                       ? "bg-foreground"
                       : "bg-border hover:bg-muted-foreground",

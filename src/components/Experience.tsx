@@ -16,8 +16,8 @@ type ExperienceProps = {
 };
 
 /**
- * 50/50 layout: section header left, timeline entries right.
- * Center line runs first circle → last with scroll-driven fill.
+ * 1/3 + 2/3 layout: left-aligned header, entries on the right.
+ * Line sits between columns and fills on scroll from the first circle.
  * “Experience” eyebrow top aligns with the first years label.
  */
 export function Experience({
@@ -111,12 +111,12 @@ export function Experience({
     <div
       ref={rootRef}
       className={cn(
-        "relative grid w-full grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-0",
+        "relative grid w-full grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-0",
         className,
       )}
     >
-      {/* Left 50% — section header */}
-      <div className="max-w-md space-y-3 md:pr-12">
+      {/* Left 1/3 — section header */}
+      <div className="max-w-md space-y-3 md:pr-10">
         <p
           ref={eyebrowRef}
           className="font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase"
@@ -126,10 +126,10 @@ export function Experience({
         {title && <h2 className="text-title text-foreground">{title}</h2>}
       </div>
 
-      {/* Center line: first circle → last */}
+      {/* Line between columns: first circle → last */}
       <div
         ref={trackRef}
-        className="pointer-events-none absolute left-4 w-px bg-border md:left-1/2 md:-translate-x-1/2"
+        className="pointer-events-none absolute left-4 w-px bg-border md:left-1/3 md:-translate-x-1/2"
         style={{ top: trackBox.top, height: trackBox.height }}
         aria-hidden="true"
       >
@@ -139,7 +139,7 @@ export function Experience({
         />
       </div>
 
-      {/* Right 50% — entries */}
+      {/* Right 2/3 — entries */}
       <ol className="relative flex flex-col gap-12 md:gap-16">
         {items.map((item, i) => {
           const active = i < activeCount;

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { reviewsMoreHref } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -86,10 +87,11 @@ export function ReviewsStories({
             rel="noreferrer"
             className={cn(
               labelClass,
-              "text-muted-foreground hover:text-foreground",
+              "inline-flex items-center gap-1 text-muted-foreground hover:text-foreground",
             )}
           >
             more
+            <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
           </a>
         </div>
 

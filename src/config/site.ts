@@ -11,7 +11,7 @@ export const site = {
   clientsLabel: "99+ Happy clients",
   nav: [
     { label: "Works", href: "#work" },
-    { label: "Reviews", href: "#reviews" },
+    { label: "Experience", href: "#experience" },
     { label: "Contacts", href: "#contact" },
   ],
 } as const;

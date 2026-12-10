@@ -68,7 +68,14 @@ export function ReviewsStories({
           </div>
         )}
 
-        <figure className="flex w-full flex-col items-center gap-5">
+        <figure
+          className={cn(
+            "flex w-full flex-col items-center gap-5 rounded-4xl border border-border/70 bg-surface p-8 shadow-[0_1px_2px_rgb(0_0_0/0.03)] md:p-10",
+            "transition-[transform,border-color,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
+            "hover:-translate-y-1 hover:border-foreground/10 hover:shadow-[var(--shadow-pill)] hover:delay-220",
+            "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+          )}
+        >
           <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
             {active.body}
           </blockquote>

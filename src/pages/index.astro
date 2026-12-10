@@ -92,7 +92,7 @@ const projectRows = [
 
     <SocialProof />
 
-    <!-- Latest projects — full-bleed 12-col bento; destructive red cell rails -->
+    <!-- Latest projects — framed 12-col bento; site border cell rails -->
     <section id="work" class="scroll-mt-28 border-b border-border pt-16 md:pt-24">
       <Container>
         <div class="mb-10 space-y-3 md:mb-14">
@@ -101,72 +101,72 @@ const projectRows = [
           </p>
           <h2 class="text-title text-foreground">Latest Projects</h2>
         </div>
-      </Container>
 
-      <div class="w-full border border-destructive">
-        {
-          projectRows.map((row, rowIndex) => {
-            const indexOffset = projectRows
-              .slice(0, rowIndex)
-              .reduce((sum, r) => sum + r.cells.length, 0);
-            const isLastRow = rowIndex === projectRows.length - 1;
+        <div class="w-full border border-border">
+          {
+            projectRows.map((row, rowIndex) => {
+              const indexOffset = projectRows
+                .slice(0, rowIndex)
+                .reduce((sum, r) => sum + r.cells.length, 0);
+              const isLastRow = rowIndex === projectRows.length - 1;
 
-            return (
-              <div
-                class={cn(
-                  "grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)]",
-                  !isLastRow && "border-b border-destructive",
-                )}
-              >
-                {row.cells.map((cell, cellIndex) => {
-                  const globalIndex = indexOffset + cellIndex;
-                  const scatterSlot =
-                    "scatterSlot" in cell ? cell.scatterSlot : undefined;
-                  const isLastCell = cellIndex === row.cells.length - 1;
+              return (
+                <div
+                  class={cn(
+                    "grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)]",
+                    !isLastRow && "border-b border-border",
+                  )}
+                >
+                  {row.cells.map((cell, cellIndex) => {
+                    const globalIndex = indexOffset + cellIndex;
+                    const scatterSlot =
+                      "scatterSlot" in cell ? cell.scatterSlot : undefined;
+                    const isLastCell = cellIndex === row.cells.length - 1;
 
-                  return (
-                    <div
-                      data-scatter-slot={
-                        scatterSlot !== undefined
-                          ? String(scatterSlot)
-                          : undefined
-                      }
-                      class={cn(
-                        "min-h-[360px] p-3 sm:min-h-[400px] lg:min-h-0",
-                        cell.span,
-                        !isLastCell &&
-                          "border-b border-destructive lg:border-r lg:border-b-0",
-                      )}
-                    >
-                      <ProjectCard
-                        title={cell.project.title}
-                        meta={cell.project.meta}
-                        image={cell.project.image}
-                        nda={cell.project.nda}
-                        caption={globalIndex % 2 === 0 ? "bottom" : "top"}
+                    return (
+                      <div
+                        data-scatter-slot={
+                          scatterSlot !== undefined
+                            ? String(scatterSlot)
+                            : undefined
+                        }
                         class={cn(
-                          "h-full",
-                          scatterSlot !== undefined &&
-                            "pointer-events-none opacity-0",
+                          "min-h-[360px] p-6 sm:min-h-[400px] lg:min-h-0",
+                          cell.span,
+                          !isLastCell &&
+                            "border-b border-border lg:border-r lg:border-b-0",
                         )}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            );
-          })
-        }
-      </div>
+                      >
+                        <ProjectCard
+                          title={cell.project.title}
+                          meta={cell.project.meta}
+                          image={cell.project.image}
+                          nda={cell.project.nda}
+                          caption={globalIndex % 2 === 0 ? "bottom" : "top"}
+                          class={cn(
+                            "h-full",
+                            scatterSlot !== undefined &&
+                              "pointer-events-none opacity-0",
+                          )}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })
+          }
+        </div>
 
-      <Container class="flex justify-center py-8">
-        <a
-          href="#work"
-          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
-        >
-          View all my projects
-          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-        </a>
+        <div class="flex justify-center py-8">
+          <a
+            href="#work"
+            class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+          >
+            View all my projects
+            <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+          </a>
+        </div>
       </Container>
     </section>
 

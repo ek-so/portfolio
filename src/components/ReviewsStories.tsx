@@ -56,13 +56,17 @@ export function ReviewsStories({
                   aria-selected={selected}
                   aria-label={`Show review ${i + 1}`}
                   onClick={() => setIndex(i)}
-                  className={cn(
-                    "h-1 w-7 rounded-pill transition-colors",
-                    selected
-                      ? "bg-foreground"
-                      : "bg-border hover:bg-muted-foreground",
-                  )}
-                />
+                  className="group -mx-0.5 flex items-center justify-center px-1.5 py-3"
+                >
+                  <span
+                    className={cn(
+                      "h-1 w-7 rounded-pill transition-colors",
+                      selected
+                        ? "bg-foreground"
+                        : "bg-border group-hover:bg-muted-foreground",
+                    )}
+                  />
+                </button>
               );
             })}
           </div>

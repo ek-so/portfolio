@@ -16,9 +16,12 @@ type ReviewsStoriesProps = {
   className?: string;
 };
 
+const CYCLE_MS = 6500;
+const FADE_MS = 320;
+
 /**
- * Centered review: numbered 01 | 02 | 03 | more switcher (Selected Work eyebrow style),
- * plain quote + author. “more” opens LinkedIn.
+ * Centered review: numbered 01 | 02 | 03 | more switcher with auto-cycle.
+ * Manual picks still work and reset the timer. “more” opens LinkedIn.
  */
 export function ReviewsStories({
   reviews,
@@ -27,8 +30,52 @@ export function ReviewsStories({
 }: ReviewsStoriesProps) {
   const count = reviews.length;
   const [index, setIndex] = React.useState(0);
-  const active = reviews[index];
+  const [displayIndex, setDisplayIndex] = React.useState(0);
+  const [opaque, setOpaque] = React.useState(true);
+  const [cycleKey, setCycleKey] = React.useState(0);
 
+  React.useEffect(() => {
+    if (index === displayIndex) {
+      setOpaque(true);
+      return;
+    }
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) {
+      setDisplayIndex(index);
+      setOpaque(true);
+      return;
+    }
+
+    setOpaque(false);
+    const t = window.setTimeout(() => {
+      setDisplayIndex(index);
+      setOpaque(true);
+    }, FADE_MS);
+    return () => window.clearTimeout(t);
+  }, [index, displayIndex]);
+
+  React.useEffect(() => {
+    if (count < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "hidden") return;
+      setIndex((current) => (current + 1) % count);
+    }, CYCLE_MS);
+
+    return () => window.clearInterval(id);
+  }, [count, cycleKey]);
+
+  const select = (next: number) => {
+    setIndex(next);
+    setCycleKey((key) => key + 1);
+  };
+
+  const active = reviews[displayIndex];
   if (!active || count === 0) return null;
 
   const labelClass =
@@ -65,7 +112,7 @@ export function ReviewsStories({
                   role="tab"
                   aria-selected={selected}
                   aria-label={`Show review ${label}`}
-                  onClick={() => setIndex(i)}
+                  onClick={() => select(i)}
                   className={cn(
                     labelClass,
                     "-mx-1 px-2.5 py-3",
@@ -96,7 +143,14 @@ export function ReviewsStories({
           </a>
         </div>
 
-        <figure className="flex w-full flex-col items-center gap-5">
+        <figure
+          className={cn(
+            "flex w-full flex-col items-center gap-5 transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)]",
+            opaque ? "opacity-100" : "opacity-0",
+          )}
+          style={{ transitionDuration: `${FADE_MS}ms` }}
+          aria-live="polite"
+        >
           <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
             {active.body}
           </blockquote>

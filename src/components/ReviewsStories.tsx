@@ -57,7 +57,7 @@ export function ReviewsStories({
                   aria-label={`Show review ${i + 1}`}
                   onClick={() => setIndex(i)}
                   className={cn(
-                    "size-2 rounded-full transition-colors",
+                    "h-1.5 w-4 rounded-pill transition-colors",
                     selected
                       ? "bg-foreground"
                       : "bg-border hover:bg-muted-foreground",

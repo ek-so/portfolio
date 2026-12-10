@@ -112,10 +112,12 @@ export const reviews = [
 export const reviewsMoreHref =
   "https://www.linkedin.com/in/ekso/details/recommendations/";
 
-/** Work history from ekso.framer.website — oldest → newest. */
+/** Work history from ekso.framer.website — oldest → newest. Company hrefs match Framer. */
 export const experience = [
   {
     company: "Freelance",
+    /** No public company URL on Framer (only an in-page hash). */
+    href: "#",
     role: "Graphic Designer, Freelancer",
     dates: "2011–2014",
     description:
@@ -123,6 +125,7 @@ export const experience = [
   },
   {
     company: "TBWA",
+    href: "https://tbwa.com/",
     role: "Digital Designer",
     dates: "2015–2017",
     description:
@@ -130,6 +133,7 @@ export const experience = [
   },
   {
     company: "Sber",
+    href: "https://www.sberbank.com/about",
     role: "Product Designer",
     dates: "2017–2018",
     description:
@@ -137,6 +141,7 @@ export const experience = [
   },
   {
     company: "Redmadrobot",
+    href: "https://www.redmadrobot.com/",
     role: "Senior UX/UI designer",
     dates: "2018–2021",
     description:
@@ -144,6 +149,7 @@ export const experience = [
   },
   {
     company: "Yandex",
+    href: "https://yandex.com/",
     role: "Senior Product Designer",
     dates: "2021–2022",
     description:
@@ -151,6 +157,7 @@ export const experience = [
   },
   {
     company: "Leapsome",
+    href: "https://www.leapsome.com/",
     role: "Senior Product Designer, Founding Designer",
     dates: "2023–2024",
     description:
@@ -158,6 +165,7 @@ export const experience = [
   },
   {
     company: "Elastic",
+    href: "https://www.elastic.co/",
     role: "Senior Product Designer",
     dates: "Since 2024",
     description:

@@ -3,10 +3,15 @@ import { cn } from "@/lib/utils";
 
 export type ExperienceItem = {
   company: string;
+  /** Company site URL from Framer; `#` placeholder when unknown. */
+  href: string;
   role: string;
   dates: string;
   description: string;
 };
+
+const companyLinkClass =
+  "underline underline-offset-4 transition-colors hover:text-ink-subtle";
 
 type ExperienceProps = {
   items: readonly ExperienceItem[];
@@ -182,7 +187,15 @@ export function Experience({
                 {item.dates}
               </p>
               <h3 className="mt-2 font-display text-xl font-medium tracking-tight text-foreground md:text-2xl">
-                {item.company}
+                <a
+                  href={item.href}
+                  {...(item.href !== "#"
+                    ? { target: "_blank" as const, rel: "noreferrer" }
+                    : {})}
+                  className={companyLinkClass}
+                >
+                  {item.company}
+                </a>
               </h3>
               <p className="mt-1 text-sm text-ink-subtle">{item.role}</p>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">

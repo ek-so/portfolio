@@ -6,7 +6,7 @@ import Section from "@/components/Section.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
-import Experience from "@/components/Experience.astro";
+import { Experience } from "@/components/Experience";
 import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import { ScatterWorks } from "@/components/ScatterWorks";
@@ -151,7 +151,7 @@ const projectLayouts = [
       eyebrow="Experience"
       title="Where I've worked"
     >
-      <Experience items={experience} />
+      <Experience client:visible items={experience} />
     </Section>
 
     <!-- Pricing -->

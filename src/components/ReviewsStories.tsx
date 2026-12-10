@@ -149,7 +149,7 @@ export function ReviewsStories({
 
         <figure
           className={cn(
-            "flex w-full flex-col items-center gap-5 transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "flex w-full flex-col items-center gap-7 transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)]",
             opaque ? "opacity-100" : "opacity-0",
           )}
           style={{ transitionDuration: `${FADE_MS}ms` }}

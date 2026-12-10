@@ -79,9 +79,11 @@ export function ReviewsStories({
   const active = reviews[displayIndex];
   if (!active || count === 0) return null;
 
+  // Type matches Section eyebrow (“Selected work”): mono xs, 0.08em, uppercase, normal weight.
+  // Menu variant only for padding + rounded hover hit.
   const navItemClass = cn(
     buttonVariants({ variant: "menu", size: "default" }),
-    "font-mono text-xs tracking-[0.08em] uppercase",
+    "font-mono text-xs font-normal tracking-[0.08em] uppercase",
   );
 
   return (
@@ -119,8 +121,8 @@ export function ReviewsStories({
                   className={cn(
                     navItemClass,
                     selected
-                      ? "font-medium text-foreground"
-                      : "font-medium text-muted-foreground hover:text-muted-foreground",
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-muted-foreground",
                   )}
                 >
                   {label}

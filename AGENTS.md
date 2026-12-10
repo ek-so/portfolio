@@ -50,7 +50,7 @@ Compose pages from these instead of one-off markup:
 | Quote | `Quote.astro` | Testimonial (`featured` for big centered quote) |
 | Marquee | `Marquee.astro` | Scrolling skill strip |
 | WorkHistory | `WorkHistory.astro` | Role list card |
-| Experience | `Experience.tsx` | 1/3 header + 2/3 scroll-fill timeline (`client:visible`) |
+| Experience | `Experience.tsx` | 12-col scroll-fill timeline: header 5 / entries 7 (`client:visible`) |
 | PricingCard | `PricingCard.astro` | Pricing plan |
 | BlogCard | `BlogCard.astro` | Blog / insight teaser |
 | PillInput | `PillInput.tsx` | Reusable pill input shell (Ask AI look, no agent behavior) |

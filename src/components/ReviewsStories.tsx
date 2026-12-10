@@ -1,5 +1,6 @@
 import * as React from "react";
 import { ArrowUpRightIcon } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { reviewsMoreHref } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -78,8 +79,10 @@ export function ReviewsStories({
   const active = reviews[displayIndex];
   if (!active || count === 0) return null;
 
-  const labelClass =
-    "font-mono text-xs tracking-[0.08em] uppercase transition-colors";
+  const navItemClass = cn(
+    buttonVariants({ variant: "menu", size: "default" }),
+    "font-mono text-xs tracking-[0.08em] uppercase",
+  );
 
   return (
     <div
@@ -90,7 +93,7 @@ export function ReviewsStories({
     >
       <div className="flex w-full flex-col items-center gap-8">
         <div
-          className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+          className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2"
           role="tablist"
           aria-label="Reviews"
         >
@@ -114,11 +117,10 @@ export function ReviewsStories({
                   aria-label={`Show review ${label}`}
                   onClick={() => select(i)}
                   className={cn(
-                    labelClass,
-                    "-mx-1 px-2.5 py-3",
+                    navItemClass,
                     selected
                       ? "font-semibold text-foreground"
-                      : "font-normal text-muted-foreground hover:text-foreground",
+                      : "font-normal",
                   )}
                 >
                   {label}
@@ -133,10 +135,7 @@ export function ReviewsStories({
             href={moreHref}
             target="_blank"
             rel="noreferrer"
-            className={cn(
-              labelClass,
-              "inline-flex items-center gap-1 text-muted-foreground hover:text-foreground",
-            )}
+            className={navItemClass}
           >
             more
             <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />

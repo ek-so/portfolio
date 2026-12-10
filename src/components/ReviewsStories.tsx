@@ -68,6 +68,7 @@ export function ReviewsStories({
                   onClick={() => setIndex(i)}
                   className={cn(
                     labelClass,
+                    "-mx-1 px-2.5 py-3",
                     selected
                       ? "font-semibold text-foreground"
                       : "font-normal text-muted-foreground hover:text-foreground",

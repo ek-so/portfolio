@@ -118,9 +118,7 @@ export function ReviewsStories({
                   onClick={() => select(i)}
                   className={cn(
                     navItemClass,
-                    selected
-                      ? "font-semibold text-foreground"
-                      : "font-normal",
+                    selected && "text-foreground",
                   )}
                 >
                   {label}
@@ -135,7 +133,10 @@ export function ReviewsStories({
             href={moreHref}
             target="_blank"
             rel="noreferrer"
-            className={navItemClass}
+            className={cn(
+              navItemClass,
+              "text-muted-foreground hover:text-muted-foreground",
+            )}
           >
             more
             <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />

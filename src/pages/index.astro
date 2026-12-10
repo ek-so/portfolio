@@ -10,7 +10,7 @@ import PricingCard from "@/components/PricingCard.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
-import { ReviewsStories } from "@/components/ReviewsStories";
+import { ReviewsMeasure } from "@/components/ReviewsMeasure";
 import { Faq } from "@/components/Faq";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -137,7 +137,7 @@ const projectLayouts = [
       class="scroll-mt-28 border-b border-border bg-surface"
     >
       <div class="mx-auto w-full max-w-(--frame-max) p-16">
-        <ReviewsStories client:visible reviews={reviews} />
+        <ReviewsMeasure client:visible reviews={reviews} />
       </div>
     </section>
 

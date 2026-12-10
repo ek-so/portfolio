@@ -7,8 +7,6 @@ import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
 import { Experience } from "@/components/Experience";
-import PricingCard from "@/components/PricingCard.astro";
-import BlogCard from "@/components/BlogCard.astro";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
 import { ReviewsStories } from "@/components/ReviewsStories";
@@ -19,9 +17,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import {
   experience,
   faqs,
-  posts,
-  pricingPlans,
-  pricingSteps,
+  petProjects,
   projects,
   reviews,
 } from "@/data/home";
@@ -150,37 +146,26 @@ const projectLayouts = [
       <Experience client:visible items={experience} />
     </Section>
 
-    <!-- Pricing -->
+    <!-- Pet projects — white band where Pricing used to sit -->
     <Section
-      id="pricing"
-      eyebrow="Pricing"
-      title="Simple pricing. Standout designs."
-      contentClass="space-y-10"
+      id="pet-projects"
+      eyebrow="Pet projects"
+      title="Things I build on the side."
+      class="bg-surface"
+      contentClass="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
     >
-      <p class="max-w-2xl text-lead text-muted-foreground">
-        Clear costs, no hidden fees. Select from monthly subscriptions or
-        individual project rates.
-      </p>
-
-      <div class="grid gap-4 md:grid-cols-3">
-        {
-          pricingSteps.map((step, index) => (
-            <div class="rounded-2xl border border-border/70 bg-surface p-5 shadow-soft">
-              <p class="font-mono text-xs text-muted-foreground">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 class="mt-3 font-display text-lg font-semibold tracking-tight">
-                {step.title}
-              </h3>
-              <p class="mt-2 text-sm text-muted-foreground">{step.body}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="grid gap-5 lg:grid-cols-2">
-        {pricingPlans.map((plan) => <PricingCard {...plan} />)}
-      </div>
+      {
+        petProjects.map((project, index) => (
+          <ProjectCard
+            title={project.title}
+            meta={project.meta}
+            image={project.image}
+            href={project.href}
+            caption={index % 2 === 0 ? "bottom" : "top"}
+            class="min-h-[280px] sm:min-h-[320px]"
+          />
+        ))
+      }
     </Section>
 
     <!-- FAQ -->
@@ -191,18 +176,6 @@ const projectLayouts = [
       contentClass="max-w-3xl"
     >
       <Faq client:visible items={faqs} />
-    </Section>
-
-    <!-- Blog -->
-    <Section
-      id="blog"
-      eyebrow="Blog"
-      title="From my blog, design insights."
-      actionHref="#blog"
-      actionLabel="View All"
-      contentClass="grid gap-5 md:grid-cols-2"
-    >
-      {posts.map((post) => <BlogCard {...post} />)}
     </Section>
 
     <!-- Contacts + footer share a dark theme band -->

@@ -200,53 +200,28 @@ export const about = {
   ],
 } as const;
 
-export const pricingSteps = [
+/** Side / pet projects — placeholders until real case links land. */
+export const petProjects = [
   {
-    title: "Subscribe",
-    body: "Subscribe via Stripe and start requesting through my board.",
+    title: "AI sketch companion",
+    meta: "Side project · Prototype",
+    image:
+      "https://framerusercontent.com/images/cQfA33T7as5MqfqhBJPY4aeDKA.png?width=1800&height=1140",
+    href: "https://github.com/ek-so",
   },
   {
-    title: "Request",
-    body: "Request whatever service I offer, from branding to product design.",
+    title: "Weekend UI experiments",
+    meta: "Figma · Exploration",
+    image:
+      "https://framerusercontent.com/images/Hqc0p0fEZXsJq84tNdbjqxVrs.png?width=1800&height=1140",
+    href: "https://www.figma.com/@ekso",
   },
   {
-    title: "Receive",
-    body: "Receive your design within 48 hours on average.",
-  },
-] as const;
-
-export const pricingPlans = [
-  {
-    name: "Unlimited Design",
-    description:
-      "One flat monthly rate for unlimited design requests. Ideal for ongoing design requirements.",
-    price: "$8,000",
-    period: "/ month",
-    cta: "Get Started",
-    featured: true,
-    perks: [
-      "No contracts or commitments",
-      "Pause or cancel anytime",
-      "Multiple brands",
-      "Unlimited requests",
-      "Avg 48 hour turnaround",
-      "Product & brand design",
-    ],
-  },
-  {
-    name: "Single Project",
-    description:
-      "Comprehensive design services for any project scope. Ideal for one-time design needs.",
-    price: "Custom",
-    period: "",
-    cta: "Get quote",
-    featured: false,
-    perks: [
-      "Clearly defined scope",
-      "Fixed timeline",
-      "3 revision rounds",
-      "Milestone updates",
-    ],
+    title: "Craft & motion studies",
+    meta: "Personal · Motion",
+    image:
+      "https://framerusercontent.com/images/IFxv0AG0C9jWa09RtK6KNPAKc30.png?width=1800&height=1140",
+    href: "https://dribbble.com/ekso",
   },
 ] as const;
 
@@ -278,27 +253,3 @@ export const faqs = [
   },
 ] as const;
 
-export const posts = [
-  {
-    title: "How designers and developers can actually collaborate.",
-    date: "Mar 6, 2025",
-    author: "Kate Sosedova",
-    excerpt:
-      "Discover proven strategies to bridge the designer-developer gap and ship better products faster.",
-    featured: true,
-  },
-  {
-    title: "Why faster isn't always better.",
-    date: "Apr 22, 2025",
-    author: "Kate Sosedova",
-    excerpt: "",
-    featured: false,
-  },
-  {
-    title: "Designing for human connection.",
-    date: "Apr 1, 2025",
-    author: "Kate Sosedova",
-    excerpt: "",
-    featured: false,
-  },
-] as const;

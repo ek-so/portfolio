@@ -18,7 +18,7 @@ type ReviewsStoriesProps = {
 };
 
 /**
- * Centered review: dots on top, plain quote, author row with View more on the right.
+ * Centered review: dots on top, plain quote, centered author | View more row.
  * No cards, borders, hover chrome, or story stripes.
  */
 export function ReviewsStories({
@@ -72,7 +72,7 @@ export function ReviewsStories({
           <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
             {active.body}
           </blockquote>
-          <figcaption className="flex w-full flex-wrap items-center justify-between gap-4">
+          <figcaption className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <div className="flex items-center gap-3 text-left">
               {active.avatar && (
                 <img
@@ -88,6 +88,10 @@ export function ReviewsStories({
                 <p className="text-sm text-muted-foreground">{active.company}</p>
               </div>
             </div>
+            <span
+              className="hidden h-6 w-px shrink-0 bg-border sm:block"
+              aria-hidden="true"
+            />
             <a
               href={moreHref}
               target="_blank"

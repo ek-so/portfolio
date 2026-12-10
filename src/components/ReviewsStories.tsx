@@ -18,8 +18,8 @@ type ReviewsStoriesProps = {
 };
 
 /**
- * Centered review: dots on top, horizontal author, menu-style LinkedIn link.
- * No story stripes or measure lines.
+ * Centered review: dots on top, plain quote, author row with View more on the right.
+ * No cards, borders, hover chrome, or story stripes.
  */
 export function ReviewsStories({
   reviews,
@@ -68,51 +68,40 @@ export function ReviewsStories({
           </div>
         )}
 
-        <figure
-          className={cn(
-            "flex w-full flex-col items-center gap-5 rounded-4xl border border-border/70 bg-surface p-8 shadow-[0_1px_2px_rgb(0_0_0/0.03)] md:p-10",
-            "transition-[transform,border-color,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
-            "hover:-translate-y-1 hover:border-foreground/10 hover:shadow-[var(--shadow-pill)] hover:delay-220",
-            "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-          )}
-        >
+        <figure className="flex w-full flex-col items-center gap-5">
           <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
             {active.body}
           </blockquote>
-          <figcaption className="flex items-center gap-3 text-left">
-            {active.avatar && (
-              <img
-                src={active.avatar}
-                alt=""
-                className="size-10 shrink-0 rounded-full object-cover"
-              />
-            )}
-            <div>
-              <p className="text-sm font-semibold text-foreground">
-                {active.role}
-              </p>
-              <p className="text-sm text-muted-foreground">{active.company}</p>
+          <figcaption className="flex w-full flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-left">
+              {active.avatar && (
+                <img
+                  src={active.avatar}
+                  alt=""
+                  className="size-10 shrink-0 rounded-full object-cover"
+                />
+              )}
+              <div>
+                <p className="text-sm font-semibold text-foreground">
+                  {active.role}
+                </p>
+                <p className="text-sm text-muted-foreground">{active.company}</p>
+              </div>
             </div>
+            <a
+              href={moreHref}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(
+                buttonVariants({ variant: "menu", size: "default" }),
+                "shrink-0 hover:bg-transparent",
+              )}
+            >
+              View more reviews
+              <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+            </a>
           </figcaption>
         </figure>
-      </div>
-
-      {/* Full-bleed divider above View more reviews */}
-      <div className="mt-8 w-screen max-w-[100vw] relative left-1/2 -translate-x-1/2 border-t border-border">
-        <div className="flex justify-center py-8">
-          <a
-            href={moreHref}
-            target="_blank"
-            rel="noreferrer"
-            className={cn(
-              buttonVariants({ variant: "menu", size: "default" }),
-              "hover:bg-transparent",
-            )}
-          >
-            View more reviews
-            <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-          </a>
-        </div>
       </div>
     </div>
   );

@@ -26,32 +26,20 @@ import {
 import { cn } from "@/lib/utils";
 
 const scatterProjects = projects.slice(0, 3);
+const restProjects = projects.slice(3);
 
 /**
  * Seven projects in 2 / 3 / 2 — uneven bento rhythm:
  * 7+5, then narrow–wide–narrow (3+6+3), then mirrored 5+7.
- * Each row is its own grid so vertical cell lines follow that row only.
  */
-const projectRows = [
-  {
-    cells: [
-      { project: projects[0]!, span: "lg:col-span-7", scatterSlot: 0 },
-      { project: projects[1]!, span: "lg:col-span-5", scatterSlot: 1 },
-    ],
-  },
-  {
-    cells: [
-      { project: projects[2]!, span: "lg:col-span-3", scatterSlot: 2 },
-      { project: projects[3]!, span: "lg:col-span-6" },
-      { project: projects[4]!, span: "lg:col-span-3" },
-    ],
-  },
-  {
-    cells: [
-      { project: projects[5]!, span: "lg:col-span-5" },
-      { project: projects[6]!, span: "lg:col-span-7" },
-    ],
-  },
+const projectLayouts = [
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-7 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-5 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-3 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-6 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-3 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-5 lg:min-h-0",
+  "min-h-[360px] sm:min-h-[400px] lg:col-span-7 lg:min-h-0",
 ] as const;
 ---
 
@@ -92,98 +80,56 @@ const projectRows = [
 
     <SocialProof />
 
-    <!-- Latest projects — framed 12-col bento; site border cell rails -->
-    <section id="work" class="scroll-mt-28 border-b border-border pt-16 md:pt-24">
-      <Container>
-        <div class="mb-10 space-y-3 px-6 md:mb-14 md:px-8">
-          <p class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
-            Selected work
-          </p>
-          <h2 class="text-title text-foreground">Latest Projects</h2>
-        </div>
-
-        <div class="w-full border border-border">
-          {
-            projectRows.map((row, rowIndex) => {
-              const indexOffset = projectRows
-                .slice(0, rowIndex)
-                .reduce((sum, r) => sum + r.cells.length, 0);
-              const isLastRow = rowIndex === projectRows.length - 1;
-
-              return (
-                <div
-                  class={cn(
-                    "grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)]",
-                    !isLastRow && "border-b border-border",
-                  )}
-                >
-                  {row.cells.map((cell, cellIndex) => {
-                    const globalIndex = indexOffset + cellIndex;
-                    const scatterSlot =
-                      "scatterSlot" in cell ? cell.scatterSlot : undefined;
-                    const isLastCell = cellIndex === row.cells.length - 1;
-
-                    return (
-                      <div
-                        class={cn(
-                          "flex min-h-[360px] flex-col gap-3 p-6 sm:min-h-[400px] lg:min-h-0",
-                          cell.span,
-                          !isLastCell &&
-                            "border-b border-border lg:border-r lg:border-b-0",
-                        )}
-                      >
-                        <div
-                          data-scatter-slot={
-                            scatterSlot !== undefined
-                              ? String(scatterSlot)
-                              : undefined
-                          }
-                          class="min-h-0 flex-1"
-                        >
-                          <ProjectCard
-                            title={cell.project.title}
-                            meta={cell.project.meta}
-                            image={cell.project.image}
-                            nda={cell.project.nda}
-                            caption={globalIndex % 2 === 0 ? "bottom" : "top"}
-                            class={cn(
-                              "h-full",
-                              scatterSlot !== undefined &&
-                                "pointer-events-none opacity-0",
-                            )}
-                          />
-                        </div>
-                        <div class="shrink-0 space-y-1">
-                          <h3 class="font-display text-base font-medium tracking-tight text-foreground md:text-lg">
-                            {cell.project.title}
-                          </h3>
-                          <p class="text-sm text-muted-foreground">
-                            {cell.project.meta}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })
-          }
-        </div>
-
-        <div class="flex justify-center px-6 py-8 md:px-8">
-          <a
-            href="#work"
-            class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+    <!-- Latest projects — uneven 12-col bento; slots 0–2 receive the flying cards -->
+    <Section
+      id="work"
+      eyebrow="Selected work"
+      title="Latest Projects"
+      contentClass="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)_minmax(360px,44vh)_minmax(360px,44vh)] lg:gap-6"
+    >
+      {
+        scatterProjects.map((project, index) => (
+          <div
+            data-scatter-slot={String(index)}
+            class={cn("min-h-0", projectLayouts[index] ?? projectLayouts[0])}
           >
-            View all my projects
-            <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-          </a>
-        </div>
-      </Container>
-    </section>
+            <ProjectCard
+              title={project.title}
+              meta={project.meta}
+              image={project.image}
+              nda={project.nda}
+              caption={index % 2 === 0 ? "bottom" : "top"}
+              class="h-full opacity-0 pointer-events-none"
+            />
+          </div>
+        ))
+      }
+      {
+        restProjects.map((project, index) => (
+          <ProjectCard
+            title={project.title}
+            meta={project.meta}
+            image={project.image}
+            nda={project.nda}
+            caption={(index + 3) % 2 === 0 ? "bottom" : "top"}
+            class={projectLayouts[index + 3] ?? projectLayouts[0]}
+          />
+        ))
+      }
+    </Section>
 
     <ElasticPage client:load />
     <ScatterWorks client:load projects={scatterProjects} />
+
+    <Band contentClass="flex justify-center">
+      <a
+        href="#work"
+        class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+      >
+        View all my projects
+        <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+      </a>
+    </Band>
 
     <!-- Featured reviews — white full-bleed; 64px inset from the content rails -->
     <section

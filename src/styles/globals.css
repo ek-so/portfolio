@@ -306,7 +306,8 @@
   );
 }
 
-/* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`. */
+/* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`.
+   Thin border-token lines, ~48px square cells, centered on the content frame. */
 @utility bg-grid {
   background-image:
     linear-gradient(
@@ -319,6 +320,6 @@
       color-mix(in oklab, var(--border) 70%, transparent) 1px,
       transparent 1px
     );
-  background-size: 72px 72px;
+  background-size: 48px 48px;
   background-position: center top;
 }

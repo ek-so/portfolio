@@ -18,12 +18,14 @@ import { FooterWordmark } from "@/components/FooterWordmark";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
+import BlogCard from "@/components/BlogCard.astro";
 import {
   experience,
   faqs,
   petProjects,
   projects,
   reviews,
+  thoughts,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -233,6 +235,26 @@ const projectLayouts = [
       contentClass="max-w-3xl"
     >
       <Faq client:visible items={faqs} />
+    </Section>
+
+    <!-- Thoughts — last light section before the dark footer; soft square grid -->
+    <Section
+      id="thoughts"
+      eyebrow="Thoughts"
+      title="Notes from the desk."
+      grid
+      contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
+    >
+      {
+        thoughts.map((post) => (
+          <BlogCard
+            title={post.title}
+            date={post.date}
+            excerpt={post.excerpt}
+            href="#thoughts"
+          />
+        ))
+      }
     </Section>
 
     <!-- Contact + footer: one tall dark band, soft rails, progressive KATE -->

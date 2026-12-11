@@ -231,6 +231,28 @@ export const petProjects = [
   },
 ] as const;
 
+/** Placeholder writing / notes for the Thoughts section. */
+export const thoughts = [
+  {
+    title: "Designing with agents in the loop",
+    date: "Dec 2026",
+    excerpt:
+      "Notes on pairing with AI on real product work — where it helps, where it gets in the way, and how to keep craft in the process.",
+  },
+  {
+    title: "Small systems that scale",
+    date: "Nov 2026",
+    excerpt:
+      "Why tight tokens, boring components, and a clear content model beat one-off hero layouts when a portfolio has to grow.",
+  },
+  {
+    title: "Motion as hierarchy",
+    date: "Oct 2026",
+    excerpt:
+      "A few rules for scroll and hover that create presence without noise — and when to leave the page still.",
+  },
+] as const;
+
 export const faqs = [
   {
     question: "How long does a typical project take to complete?",

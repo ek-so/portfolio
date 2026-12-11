@@ -157,25 +157,30 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    <!-- Kind words band — square grid; rails + marks off (mid-page: rail gap until ServiceTags). -->
-    <Section
+    <!-- Kind words band — square grid; rails + marks off.
+         Height = 10×56px cells (border-box). With bg-grid’s -1px Y offset and the
+         1px bottom border, the padding box is 559px so the last rule sits flush. -->
+    <Block
       id="thoughts"
-      grid
       rails={false}
       marks={false}
-      contentClass="flex min-h-[18rem] items-center justify-center md:min-h-[21rem]"
+      bottomBorder
+      background="bg-background bg-grid"
+      class="flex h-[560px] scroll-mt-28 items-center justify-center"
     >
-      <div class="space-y-3 text-center">
-        <p
-          class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
-        >
-          Reviews
-        </p>
-        <h2 class="text-title text-foreground">
-          Kind words from my colleagues
-        </h2>
-      </div>
-    </Section>
+      <Container>
+        <div class="space-y-3 text-center">
+          <p
+            class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+          >
+            Reviews
+          </p>
+          <h2 class="text-title text-foreground">
+            Kind words from my colleagues
+          </h2>
+        </div>
+      </Container>
+    </Block>
 
     <ServiceTags />
 

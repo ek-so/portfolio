@@ -1,8 +1,8 @@
 ---
 /**
- * Oversized footer name: heavy caps, progressive vertical blur
+ * Oversized footer name: title case, medium weight, progressive blur
  * (sharp at the top → heavily blurred toward the cropped bottom).
- * Left-aligned with the contact headline; slight optical pull for K bearing.
+ * Left-aligned with the contact headline; sized to fit one line.
  */
 const layers = [
   { blur: 0, mask: "linear-gradient(to bottom, #000 0%, #000 28%, transparent 55%)" },
@@ -13,16 +13,16 @@ const layers = [
 ---
 
 <div
-  class="relative min-h-[clamp(7rem,24vw,15rem)] overflow-hidden"
+  class="relative min-h-[clamp(5rem,16vw,10rem)] overflow-hidden"
   aria-hidden="true"
 >
   {
     layers.map(({ blur, mask }) => (
       <p
-        class="pointer-events-none absolute bottom-0 left-0 translate-y-[38%] select-none text-left font-display text-[clamp(5.5rem,26vw,20rem)] leading-none font-bold tracking-[-0.06em] text-foreground/85 uppercase"
+        class="pointer-events-none absolute bottom-0 left-0 max-w-full translate-y-[38%] select-none text-left font-display text-[clamp(2.25rem,9.2vw,7.25rem)] leading-none font-medium tracking-[-0.04em] text-foreground/85 whitespace-nowrap"
         style={`filter: blur(${blur}px); -webkit-mask-image: ${mask}; mask-image: ${mask};`}
       >
-        KATE
+        Kate Sosedova
       </p>
     ))
   }

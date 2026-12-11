@@ -321,17 +321,6 @@ const petColumns = [
           <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
         </a>
       </Band>
-      <Band contentClass="flex justify-center">
-        <a
-          href={reviewsMoreHref}
-          target="_blank"
-          rel="noreferrer"
-          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
-        >
-          More on LinkedIn
-          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-        </a>
-      </Band>
       <Band marks={false} contentClass="flex justify-center">
         <span class="text-sm text-muted-foreground"
           >marks=false (rails stay; used above the dark footer)</span
@@ -553,7 +542,7 @@ const petColumns = [
       id="kind-words"
       name="Kind words + ReviewPins"
       path="src/pages/index.astro (#reviews) · src/components/ReviewPins.tsx"
-      props="Block h-[560px] · bg-grid · rails={false} · ReviewPins · Band “More on LinkedIn” (reviewsMoreHref) under the grid"
+      props="Block h-[560px] · bg-grid · rails={false} · ReviewPins · “More on LinkedIn” outline button under heading (reviewsMoreHref)"
     >
       <Block
         rails={false}
@@ -563,30 +552,33 @@ const petColumns = [
         class="relative flex h-[560px] items-center justify-center overflow-visible"
       >
         <Container class="relative z-[1]">
-          <div class="pointer-events-none space-y-3 text-center">
-            <p
-              class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+          <div class="flex flex-col items-center gap-6 text-center">
+            <div class="pointer-events-none space-y-3">
+              <p
+                class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+              >
+                Reviews
+              </p>
+              <h2 class="text-title text-foreground">
+                Kind words from my colleagues
+              </h2>
+            </div>
+            <a
+              href={reviewsMoreHref}
+              target="_blank"
+              rel="noreferrer"
+              class={cn(
+                buttonVariants({ variant: "outline", size: "default" }),
+                "pointer-events-auto relative z-[2]",
+              )}
             >
-              Reviews
-            </p>
-            <h2 class="text-title text-foreground">
-              Kind words from my colleagues
-            </h2>
+              More on LinkedIn
+              <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+            </a>
           </div>
         </Container>
         <ReviewPins client:visible reviews={reviews} />
       </Block>
-      <Band contentClass="flex justify-center">
-        <a
-          href={reviewsMoreHref}
-          target="_blank"
-          rel="noreferrer"
-          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
-        >
-          More on LinkedIn
-          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-        </a>
-      </Band>
     </ComponentDemo>
 
     <!-- Experience -->

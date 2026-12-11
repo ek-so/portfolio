@@ -12,13 +12,17 @@ type CardPlace = "right" | "left" | "bottom" | "top";
  * Percent positions snapped toward 56px-grid intersections around the
  * centered title. Lower pins open upward so the full card stays on-screen.
  */
+/**
+ * Keep pins off the centered heading + “More on LinkedIn” CTA (~mid column).
+ * Corners only; lower pins open upward so cards stay in the grid.
+ */
 const PIN_SLOTS: ReadonlyArray<{ left: string; top: string; card: CardPlace }> =
   [
-    { left: "14%", top: "20%", card: "right" },
-    { left: "82%", top: "24%", card: "left" },
-    { left: "18%", top: "72%", card: "top" },
-    { left: "78%", top: "70%", card: "top" },
-    { left: "50%", top: "14%", card: "bottom" },
+    { left: "12%", top: "16%", card: "right" },
+    { left: "88%", top: "20%", card: "left" },
+    { left: "10%", top: "80%", card: "top" },
+    { left: "90%", top: "78%", card: "top" },
+    { left: "22%", top: "42%", card: "right" },
   ];
 
 const RELATIVE_DATES = [

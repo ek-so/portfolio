@@ -186,8 +186,11 @@ const projectLayouts = [
         </div>
       </Container>
 
+      <!-- Full page-width rule under the header (beyond the content frame). -->
+      <div class="border-t border-border" aria-hidden="true"></div>
+
       <Container pad={false} class="relative">
-        <div class="grid grid-cols-3 grid-rows-2 border-t border-border">
+        <div class="grid grid-cols-3 grid-rows-2">
           {
             petGridCells.map((cell, index) => {
               const col = index % 3;

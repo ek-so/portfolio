@@ -107,7 +107,7 @@ const projectLayouts = [
       id="work"
       eyebrow="Selected work"
       title="Latest Projects"
-      contentClass="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)_minmax(360px,44vh)_minmax(360px,44vh)] lg:gap-6"
+      contentClass="grid grid-cols-1 gap-(--card-cell-inset) sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[minmax(360px,44vh)_minmax(360px,44vh)_minmax(360px,44vh)]"
     >
       {
         scatterProjects.map((project, index) => (
@@ -204,7 +204,7 @@ const projectLayouts = [
                   )}
                 >
                   {cell.kind === "image" ? (
-                    <div class="absolute inset-0 p-4 md:p-5">
+                    <div class="absolute inset-0 p-(--card-cell-inset)">
                       <ProjectCard
                         title={cell.project.title}
                         meta={cell.project.meta}

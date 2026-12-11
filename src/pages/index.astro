@@ -11,7 +11,6 @@ import ServiceTags from "@/components/ServiceTags.astro";
 import { Experience } from "@/components/Experience";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
-import { ReviewsStories } from "@/components/ReviewsStories";
 import { ContactHeadline } from "@/components/ContactHeadline";
 import { FooterWordmark } from "@/components/FooterWordmark";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,7 +20,6 @@ import {
   experience,
   petProjects,
   projects,
-  reviews,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -144,24 +142,12 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Featured reviews — numbered switcher + centered quote -->
+    <!-- Kind words band — square grid; rails + marks off (ReviewsStories lives on /components only).
+         Height = 10×56px cells (border-box). With bg-grid’s -1px Y offset and the
+         1px bottom border, the padding box is 559px so the last rule sits flush.
+         Band above keeps rails + bottom marks so the shared edge stays continuous. -->
     <Block
       id="reviews"
-      rails
-      marks
-      bottomBorder
-      class="scroll-mt-28 py-16 md:py-24"
-    >
-      <Container>
-        <ReviewsStories client:visible reviews={reviews} />
-      </Container>
-    </Block>
-
-    <!-- Kind words band — square grid; rails + marks off.
-         Height = 10×56px cells (border-box). With bg-grid’s -1px Y offset and the
-         1px bottom border, the padding box is 559px so the last rule sits flush. -->
-    <Block
-      id="thoughts"
       rails={false}
       marks={false}
       bottomBorder

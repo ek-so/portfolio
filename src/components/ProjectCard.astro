@@ -61,7 +61,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
 >
   {
     stacked && stack === "copy-first" && (
-      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 px-5 py-5 md:gap-3 md:px-6 md:py-6">
+      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 p-(--pet-cell-inset) md:gap-3">
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
@@ -76,7 +76,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
   {
     stacked ? (
-      <div class="relative min-h-0 flex-1 overflow-visible p-4 md:p-5">
+      <div class="relative min-h-0 flex-1 overflow-visible p-(--pet-cell-inset)">
         {/*
           Same media chrome as Work (8px pad + radius + border + shadow).
           The whole mini-card moves on hover so the outline stays even.
@@ -161,7 +161,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
   {
     stacked && stack === "media-first" && (
-      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 px-5 py-5 md:gap-3 md:px-6 md:py-6">
+      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 p-(--pet-cell-inset) md:gap-3">
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
@@ -272,13 +272,13 @@ const stacked = stack === "media-first" || stack === "copy-first";
      */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
-      transform: translate3d(0, -15px, 0) rotate(1deg);
+      transform: translate3d(0, -24px, 0) rotate(1deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="card"][data-stack="copy-first"]:hover
       .project-card-image {
-      transform: translate3d(0, 15px, 0) rotate(-1deg);
+      transform: translate3d(0, 24px, 0) rotate(-1deg);
       transition-delay: 220ms;
     }
   }

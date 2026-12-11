@@ -109,15 +109,17 @@ const firstPaneBorder = "border-b border-border";
         }
         {/*
           Shared image footprint: description under the image (z-0), image on
-          top (moves on hover to reveal ~56px). Media padding = --pet-inset.
+          top (moves --pet-shift on hover). Media padding = --pet-inset.
         */}
         <div class="relative size-full">
           {
             description && (
               <p
                 class={cn(
-                  "project-card-reveal pointer-events-none absolute inset-x-0 z-0 max-h-14 overflow-hidden text-xs leading-snug text-muted-foreground",
-                  stack === "media-first" ? "bottom-0" : "top-0",
+                  "project-card-reveal pointer-events-none absolute inset-x-0 z-0 text-sm leading-relaxed text-muted-foreground md:text-base",
+                  stack === "media-first"
+                    ? "bottom-0 pb-(--pet-inset)"
+                    : "top-0 pt-(--pet-inset)",
                 )}
               >
                 <span class="line-clamp-2">{description}</span>
@@ -326,17 +328,17 @@ const firstPaneBorder = "border-b border-border";
 
     /*
      * Pet: vertical shift only (no rotation). Top image → up; bottom image →
-     * down. Image overflows its box / grid lines on hover.
+     * down by --pet-shift so 2 description lines + inset are revealed.
      */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
-      transform: translate3d(0, -56px, 0) rotate(0deg);
+      transform: translate3d(0, calc(var(--pet-shift) * -1), 0) rotate(0deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="card"][data-stack="copy-first"]:hover
       .project-card-image {
-      transform: translate3d(0, 56px, 0) rotate(0deg);
+      transform: translate3d(0, var(--pet-shift), 0) rotate(0deg);
       transition-delay: 220ms;
     }
   }

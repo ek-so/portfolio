@@ -18,8 +18,8 @@ interface Props {
   /** Where the meta/title reveal sits. Alternates across the grid. */
   caption?: "top" | "bottom";
   /**
-   * Pet Projects: beige fills the outer grid cell; only the outlined image
-   * mini-card moves. Work stays on the default media hover.
+   * Pet Projects: beige fills the outer grid cell; only the bare image moves.
+   * Work stays on the default media hover.
    */
   hover?: "media" | "card";
   class?: string;
@@ -113,40 +113,28 @@ const firstPaneBorder = "border-b border-border";
           )
         }
         {/*
-          Same media chrome as Work (8px pad + radius + border + shadow).
-          The whole mini-card moves on hover so the outline stays even.
+          Pet: bare rounded image inside --pet-inset (no border / 8px rim / shadow).
+          This wrapper moves on hover.
         */}
-        <div
-          class={cn(
-            "project-card-image flex size-full min-h-0 flex-col",
-            mediaCardChrome,
-          )}
-        >
-          <div class="relative min-h-0 flex-1">
-            {
-              image ? (
-                <img
-                  src={image}
-                  alt={title}
-                  class={cn(
-                    "absolute inset-0 size-full object-cover",
-                    mediaRadius,
-                  )}
-                />
-              ) : (
-                <div
-                  class={cn("absolute inset-0 size-full bg-muted", mediaRadius)}
-                />
-              )
-            }
-            {
-              nda && (
-                <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
-                  NDA
-                </span>
-              )
-            }
-          </div>
+        <div class="project-card-image relative size-full overflow-hidden rounded-4xl">
+          {
+            image ? (
+              <img
+                src={image}
+                alt={title}
+                class="absolute inset-0 size-full object-cover"
+              />
+            ) : (
+              <div class="absolute inset-0 size-full bg-muted" />
+            )
+          }
+          {
+            nda && (
+              <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+                NDA
+              </span>
+            )
+          }
         </div>
       </div>
     ) : (
@@ -241,9 +229,9 @@ const firstPaneBorder = "border-b border-border";
   }
 
   /*
-   * Pet: beige fills the outer column box (this link). The outlined image
-   * mini-card (.project-card-image) keeps its own surface and only moves.
-   * Hover raises stacking so the tilted mini-card paints over neighbours + lines.
+   * Pet: beige fills the outer column box (this link). The bare rounded image
+   * (.project-card-image) only moves. Hover raises stacking so it paints over
+   * neighbours + lines.
    */
   .project-card[data-hover="card"] {
     position: relative;
@@ -312,17 +300,17 @@ const firstPaneBorder = "border-b border-border";
 
     /*
      * Pet: vertical shift only (no rotation). Top image → up; bottom image →
-     * down. Mini-card overflows its box / grid lines on hover.
+     * down. Image overflows its box / grid lines on hover.
      */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
-      transform: translate3d(0, -24px, 0) rotate(0deg);
+      transform: translate3d(0, -56px, 0) rotate(0deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="card"][data-stack="copy-first"]:hover
       .project-card-image {
-      transform: translate3d(0, 24px, 0) rotate(0deg);
+      transform: translate3d(0, 56px, 0) rotate(0deg);
       transition-delay: 220ms;
     }
   }

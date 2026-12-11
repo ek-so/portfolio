@@ -17,6 +17,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import {
   experience,
   faqs,
+  petProjects,
   projects,
   reviews,
 } from "@/data/home";
@@ -24,6 +25,16 @@ import { cn } from "@/lib/utils";
 
 const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
+
+/** 2×3 pet grid — images at (1,1), (1,3), (2,2); others empty. */
+const petGridCells = [
+  petProjects[0],
+  null,
+  petProjects[1],
+  null,
+  petProjects[2],
+  null,
+] as const;
 
 /**
  * Seven projects in 2 / 3 / 2 — uneven bento rhythm:
@@ -145,7 +156,7 @@ const projectLayouts = [
       <Experience client:visible items={experience} />
     </Section>
 
-    <!-- Pet projects — header + two edge-to-edge rows (cards TBD) -->
+    <!-- Pet projects — 2×3 equal cells, site border color -->
     <section
       id="pet-projects"
       class="scroll-mt-28 border-b border-border bg-surface py-16 md:py-24"
@@ -160,11 +171,39 @@ const projectLayouts = [
           <h2 class="text-title text-foreground">Things I build on the side.</h2>
         </div>
       </Container>
-      <div class="border-t border-border" aria-hidden="true">
-        <div class="min-h-32 md:min-h-40"></div>
-      </div>
-      <div class="border-t border-border" aria-hidden="true">
-        <div class="min-h-32 md:min-h-40"></div>
+      <div class="grid grid-cols-3 grid-rows-2 border-t border-border">
+        {
+          petGridCells.map((project, index) => {
+            const col = index % 3;
+            const row = Math.floor(index / 3);
+            return (
+              <div
+                class={cn(
+                  "relative min-h-40 overflow-hidden md:min-h-56 lg:min-h-64",
+                  col < 2 && "border-r border-border",
+                  row === 0 && "border-b border-border",
+                )}
+              >
+                {project && (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="absolute inset-0 block"
+                    aria-label={project.title}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      class="size-full object-cover"
+                      loading="lazy"
+                    />
+                  </a>
+                )}
+              </div>
+            );
+          })
+        }
       </div>
     </section>
 

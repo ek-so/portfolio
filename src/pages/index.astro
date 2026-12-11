@@ -27,13 +27,22 @@ const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
 
 /**
- * One stacked card per column (spans both 2×3 row cells):
- * col1 media→copy, col2 copy→media, col3 media→copy.
+ * 2×3 checkerboard:
+ * [img0] [text1] [img2]
+ * [text0] [img1] [text2]
+ * Text sits with its image (under / above / under).
  */
-const petColumns = [
-  { project: petProjects[0], stack: "media-first" as const },
-  { project: petProjects[1], stack: "copy-first" as const },
-  { project: petProjects[2], stack: "media-first" as const },
+type PetCell =
+  | { kind: "image"; project: (typeof petProjects)[number] }
+  | { kind: "text"; project: (typeof petProjects)[number] };
+
+const petGridCells: PetCell[] = [
+  { kind: "image", project: petProjects[0] },
+  { kind: "text", project: petProjects[1] },
+  { kind: "image", project: petProjects[2] },
+  { kind: "text", project: petProjects[0] },
+  { kind: "image", project: petProjects[1] },
+  { kind: "text", project: petProjects[2] },
 ];
 
 /** Intersection markers for a 2×3 grid: 4 vertical × 3 horizontal = 12. */
@@ -180,23 +189,49 @@ const projectLayouts = [
       <!-- Full page-width rule under the header (beyond the content frame). -->
       <div class="border-t border-border" aria-hidden="true"></div>
 
-      <Container pad={false} class="relative overflow-visible">
-        {/* 2×3 line grid (behind cards) — keeps squares + cell rules */}
-        <div
-          class="pointer-events-none absolute inset-0 z-10 grid grid-cols-3 grid-rows-2"
-          aria-hidden="true"
-        >
+      <Container pad={false} class="relative">
+        <div class="grid grid-cols-3 grid-rows-2">
           {
-            Array.from({ length: 6 }, (_, index) => {
+            petGridCells.map((cell, index) => {
               const col = index % 3;
               const row = Math.floor(index / 3);
               return (
                 <div
                   class={cn(
+                    "relative min-h-40 md:min-h-56 lg:min-h-64",
                     col < 2 && "border-r border-border",
                     row === 0 && "border-b border-border",
                   )}
-                />
+                >
+                  {cell.kind === "image" ? (
+                    <div class="absolute inset-0 p-4 md:p-5">
+                      <ProjectCard
+                        title={cell.project.title}
+                        meta={cell.project.meta}
+                        image={cell.project.image}
+                        href={cell.project.href}
+                        caption={row === 0 ? "bottom" : "top"}
+                        class="h-full"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      class={cn(
+                        "flex h-full flex-col justify-start gap-2 py-5 md:gap-3 md:py-6",
+                        col === 0 && "pl-(--content-px) pr-5 md:pr-6",
+                        col === 1 && "px-5 md:px-6",
+                        col === 2 && "pr-(--content-px) pl-5 md:pl-6",
+                      )}
+                    >
+                      <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
+                        {cell.project.title}
+                      </h3>
+                      <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
+                        {cell.project.description}
+                      </p>
+                    </div>
+                  )}
+                </div>
               );
             })
           }
@@ -206,31 +241,11 @@ const projectLayouts = [
           petGridMarks.map(({ row, col }) => (
             <span
               aria-hidden="true"
-              class="pointer-events-none absolute z-20 size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
+              class="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
               style={`left: ${(col / 3) * 100}%; top: ${(row / 2) * 100}%;`}
             />
           ))
         }
-
-        {/* One card per column, spanning both row cells */}
-        <div class="relative z-0 grid grid-cols-3 overflow-visible">
-          {
-            petColumns.map(({ project, stack }) => (
-              <div class="min-h-80 overflow-visible p-4 md:min-h-[28rem] md:p-5 lg:min-h-[32rem]">
-                <ProjectCard
-                  title={project.title}
-                  meta={project.meta}
-                  description={project.description}
-                  image={project.image}
-                  href={project.href}
-                  stack={stack}
-                  hover="card"
-                  class="h-full"
-                />
-              </div>
-            ))
-          }
-        </div>
       </Container>
     </section>
 

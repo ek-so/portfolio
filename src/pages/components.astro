@@ -17,6 +17,7 @@ import ServiceTags from "@/components/ServiceTags.astro";
 import HeroStack from "@/components/HeroStack.astro";
 import { Experience } from "@/components/Experience";
 import { ReviewsStories } from "@/components/ReviewsStories";
+import { ReviewPins } from "@/components/ReviewPins";
 import { ContactHeadline } from "@/components/ContactHeadline";
 import { FooterWordmark } from "@/components/FooterWordmark";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -42,8 +43,8 @@ const catalog = [
   { id: "buttons", label: "Buttons" },
   { id: "project-card", label: "ProjectCard" },
   { id: "pet-grid", label: "Pet projects grid" },
-  { id: "reviews", label: "Reviews" },
-  { id: "kind-words", label: "Kind words grid" },
+  { id: "reviews", label: "ReviewsStories" },
+  { id: "kind-words", label: "Kind words + ReviewPins" },
   { id: "experience", label: "Experience" },
   { id: "service-tags", label: "ServiceTags" },
   { id: "social-proof", label: "SocialProof" },
@@ -535,22 +536,22 @@ const petColumns = [
       </Block>
     </ComponentDemo>
 
-    <!-- Kind words -->
+    <!-- Kind words + pins -->
     <ComponentDemo
       id="kind-words"
-      name="Kind words grid block"
-      path="src/pages/index.astro (#reviews)"
-      props="Block h-[560px] (10×56 cells) · bg-grid · rails={false} · marks={false} · centered eyebrow + text-title — homepage; ReviewsStories carousel is demo-only below"
+      name="Kind words + ReviewPins"
+      path="src/pages/index.astro (#reviews) · src/components/ReviewPins.tsx"
+      props="Block h-[560px] · bg-grid · rails={false} · ReviewPins client:visible (slice first 5) · Esc/outside close · aria-expanded"
     >
       <Block
         rails={false}
         marks={false}
         bottomBorder
         background="bg-background bg-grid"
-        class="flex h-[560px] items-center justify-center"
+        class="relative flex h-[560px] items-center justify-center overflow-visible"
       >
-        <Container>
-          <div class="space-y-3 text-center">
+        <Container class="relative z-[1]">
+          <div class="pointer-events-none space-y-3 text-center">
             <p
               class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
             >
@@ -561,6 +562,7 @@ const petColumns = [
             </h2>
           </div>
         </Container>
+        <ReviewPins client:visible reviews={reviews} />
       </Block>
     </ComponentDemo>
 

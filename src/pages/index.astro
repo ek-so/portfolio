@@ -13,6 +13,7 @@ import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
 import { ContactHeadline } from "@/components/ContactHeadline";
 import { FooterWordmark } from "@/components/FooterWordmark";
+import { ReviewPins } from "@/components/ReviewPins";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
@@ -20,6 +21,7 @@ import {
   experience,
   petProjects,
   projects,
+  reviews,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -142,20 +144,26 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Kind words band — square grid; rails + marks off (ReviewsStories lives on /components only).
-         Height = 10×56px cells (border-box). With bg-grid’s -1px Y offset and the
-         1px bottom border, the padding box is 559px so the last rule sits flush.
-         Band above keeps rails + bottom marks so the shared edge stays continuous. -->
+    <!-- Experience — header tops align with first years; copy TBD -->
+    <Section id="experience">
+      <Experience client:visible items={experience} />
+    </Section>
+
+    <!-- Skills strip between Experience and Kind words (rails continuous). -->
+    <ServiceTags />
+
+    <!-- Kind words + Figma-style review pins. Rails/marks off; ServiceTags above
+         keeps rails + bottom marks on the shared edge. Height = 10×56px cells. -->
     <Block
       id="reviews"
       rails={false}
       marks={false}
       bottomBorder
       background="bg-background bg-grid"
-      class="flex h-[560px] scroll-mt-28 items-center justify-center"
+      class="relative flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
     >
-      <Container>
-        <div class="space-y-3 text-center">
+      <Container class="relative z-[1]">
+        <div class="pointer-events-none space-y-3 text-center">
           <p
             class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
           >
@@ -166,14 +174,8 @@ const projectLayouts = [
           </h2>
         </div>
       </Container>
+      <ReviewPins client:visible reviews={reviews} />
     </Block>
-
-    <ServiceTags />
-
-    <!-- Experience — header tops align with first years; copy TBD -->
-    <Section id="experience">
-      <Experience client:visible items={experience} />
-    </Section>
 
     <!-- Pet projects — grid flush to frame; L/R pad only on header + captions -->
     <Block

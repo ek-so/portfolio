@@ -10,6 +10,11 @@ interface Props {
   nda?: boolean;
   /** Where the meta/title reveal sits. Alternates across the grid. */
   caption?: "top" | "bottom";
+  /**
+   * Pet Projects: whole-card shift on hover (no inner media/caption motion),
+   * muted rest background. Work stays on the default media hover.
+   */
+  hover?: "media" | "card";
   class?: string;
 }
 
@@ -20,17 +25,21 @@ const {
   href = "#work",
   nda = false,
   caption = "bottom",
+  hover = "media",
   class: className,
 } = Astro.props;
 
 const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
+const cardHover = hover === "card";
 ---
 
 <a
   href={href}
   data-caption={caption}
+  data-hover={hover}
   class={cn(
-    "project-card group flex min-h-0 min-w-0 flex-col overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+    "project-card group flex min-h-0 min-w-0 flex-col overflow-hidden rounded-4xl border border-border/70 p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+    cardHover ? "bg-surface-muted" : "bg-surface",
     className,
   )}
 >
@@ -80,7 +89,8 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
 
 <style>
   .project-card {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform-origin: center center;
     transition:
       transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
@@ -88,11 +98,20 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
       opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
   }
 
+  /* Shared chrome polish; motion differs by data-hover. */
   .project-card:hover {
-    transform: translateY(-0.25rem);
     border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     box-shadow: var(--shadow-pill);
     transition-delay: 220ms;
+  }
+
+  /* Work default: slight lift (Pet overrides at md+). */
+  .project-card[data-hover="media"]:hover {
+    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
+  }
+
+  .project-card[data-hover="card"]:hover {
+    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
   }
 
   /* The photo itself — rounded rect that tilts as a unit inside the card. */
@@ -112,34 +131,51 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
   }
 
   @media (min-width: 768px) {
-    .project-card-caption {
+    .project-card[data-hover="media"] .project-card-caption {
       opacity: 0;
       pointer-events: none;
     }
 
-    .project-card[data-caption="bottom"] .project-card-caption {
+    .project-card[data-hover="media"][data-caption="bottom"]
+      .project-card-caption {
       transform: translate3d(0, 0.5rem, 0);
     }
 
-    .project-card[data-caption="top"] .project-card-caption {
+    .project-card[data-hover="media"][data-caption="top"]
+      .project-card-caption {
       transform: translate3d(0, -0.5rem, 0);
     }
 
-    .project-card:hover .project-card-caption {
+    .project-card[data-hover="media"]:hover .project-card-caption {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       transition-delay: 220ms;
     }
 
     /* Both axes in rem so wide and tall cards shift the same absolute amount. */
-    .project-card[data-caption="bottom"]:hover .project-card-image {
+    .project-card[data-hover="media"][data-caption="bottom"]:hover
+      .project-card-image {
       transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);
       transition-delay: 220ms;
     }
 
-    .project-card[data-caption="top"]:hover .project-card-image {
+    .project-card[data-hover="media"][data-caption="top"]:hover
+      .project-card-image {
       transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
       transition-delay: 220ms;
+    }
+
+    /* Pet: former image shift applied to the whole card; no inner motion. */
+    .project-card[data-hover="card"]:hover {
+      z-index: 1;
+    }
+
+    .project-card[data-hover="card"][data-caption="bottom"]:hover {
+      transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);
+    }
+
+    .project-card[data-hover="card"][data-caption="top"]:hover {
+      transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
     }
   }
 

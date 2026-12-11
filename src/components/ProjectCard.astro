@@ -142,21 +142,18 @@ const stacked = stack === "media-first" || stack === "copy-first";
       opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
   }
 
-  /* Shared chrome polish; motion / fill differ by data-hover. */
-  .project-card:hover {
+  /* Work: lift + edge polish. Pet keeps the rest edge; hover is fill + image only. */
+  .project-card[data-hover="media"]:hover {
+    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
     border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     box-shadow: var(--shadow-pill);
     transition-delay: 220ms;
   }
 
-  /* Work default: slight lift. */
-  .project-card[data-hover="media"]:hover {
-    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
-  }
-
-  /* Pet: white at rest; beige fill on hover; card chrome stays put. */
+  /* Pet: white at rest; beige fill on hover; no border/shadow/ring change. */
   .project-card[data-hover="card"]:hover {
     background-color: var(--surface-muted);
+    transition-delay: 220ms;
   }
 
   /* The photo itself — rounded rect that tilts as a unit inside the card. */

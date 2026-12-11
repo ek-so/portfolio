@@ -106,6 +106,18 @@ export const reviews = [
     avatar:
       "https://framerusercontent.com/images/I9DEuJNtFdAeMx0mV51PqW4fYM.jpeg?width=100&height=100",
   },
+  {
+    body: "Kate brings calm clarity to messy product problems. She partners closely with engineering, asks the right questions early, and ships interfaces that feel obvious once you see them. A rare mix of craft and product sense.",
+    role: "Engineering Manager",
+    company: "Elastic",
+    avatar: "/placeholders/avatar-1.jpg",
+  },
+  {
+    body: "I’ve worked with many designers; Kate stands out for how quickly she turns research into decisive UI. Stakeholders trusted her judgment, and the team moved faster because of it.",
+    role: "Product Lead",
+    company: "Redmadrobot",
+    avatar: "/placeholders/avatar-2.jpg",
+  },
 ] as const;
 
 /** Same “More on Linkedin” target as ekso.framer.website testimonials. */

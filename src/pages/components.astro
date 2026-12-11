@@ -551,9 +551,9 @@ const petColumns = [
         background="bg-background bg-grid"
         class="relative flex h-[560px] items-center justify-center overflow-visible"
       >
-        <Container class="relative z-[1]">
+        <Container class="relative z-0">
           <div class="flex flex-col items-center gap-6 text-center">
-            <div class="pointer-events-none space-y-3">
+            <div class="space-y-3">
               <p
                 class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
               >
@@ -567,10 +567,7 @@ const petColumns = [
               href={reviewsMoreHref}
               target="_blank"
               rel="noreferrer"
-              class={cn(
-                buttonVariants({ variant: "outline", size: "default" }),
-                "pointer-events-auto relative z-[2]",
-              )}
+              class={cn(buttonVariants({ variant: "outline", size: "default" }))}
             >
               More on LinkedIn
               <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />

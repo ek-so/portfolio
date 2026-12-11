@@ -9,20 +9,17 @@ const MAX_PINS = 5;
 type CardPlace = "right" | "left" | "bottom" | "top";
 
 /**
- * Percent positions snapped toward 56px-grid intersections around the
- * centered title. Lower pins open upward so the full card stays on-screen.
- */
-/**
- * Keep pins off the centered heading + “More on LinkedIn” CTA (~mid column).
- * Corners only; lower pins open upward so cards stay in the grid.
+ * Five slots clustered near the heading/CTA — irregular, not a ring.
+ * Percents land near 56px grid steps (h: 10% = 1 cell). Card side opens
+ * inward so open threads stay on-screen; section stays overflow-visible.
  */
 const PIN_SLOTS: ReadonlyArray<{ left: string; top: string; card: CardPlace }> =
   [
-    { left: "12%", top: "16%", card: "right" },
-    { left: "88%", top: "20%", card: "left" },
-    { left: "10%", top: "80%", card: "top" },
-    { left: "90%", top: "78%", card: "top" },
-    { left: "22%", top: "42%", card: "right" },
+    { left: "32%", top: "30%", card: "right" },
+    { left: "61%", top: "22%", card: "left" },
+    { left: "44%", top: "58%", card: "top" },
+    { left: "69%", top: "48%", card: "left" },
+    { left: "51%", top: "40%", card: "right" },
   ];
 
 const RELATIVE_DATES = [
@@ -157,7 +154,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 role="dialog"
                 aria-label={`Comment from ${name}`}
                 className={cn(
-                  "absolute z-30 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-border/70 bg-surface p-3.5 shadow-float",
+                  "absolute z-40 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-border/70 bg-surface p-3.5 shadow-float",
                   PLACE_CLASS[slot.card],
                 )}
                 onPointerDown={(event) => event.stopPropagation()}

@@ -19,6 +19,7 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
   Header stays outside #page-elastic so overscroll only moves content below.
 -->
 <div
+  id="top"
   class={cn("relative min-h-dvh w-full bg-background", className)}
   style={`--frame-max: ${frameMax}`}
 >

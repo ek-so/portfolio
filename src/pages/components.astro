@@ -27,6 +27,7 @@ import {
   petProjects,
   projects,
   reviews,
+  reviewsMoreHref,
 } from "@/data/home";
 import { ArrowUpRightIcon } from "lucide-react";
 
@@ -320,6 +321,17 @@ const petColumns = [
           <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
         </a>
       </Band>
+      <Band contentClass="flex justify-center">
+        <a
+          href={reviewsMoreHref}
+          target="_blank"
+          rel="noreferrer"
+          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+        >
+          More on LinkedIn
+          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+        </a>
+      </Band>
       <Band marks={false} contentClass="flex justify-center">
         <span class="text-sm text-muted-foreground"
           >marks=false (rails stay; used above the dark footer)</span
@@ -541,7 +553,7 @@ const petColumns = [
       id="kind-words"
       name="Kind words + ReviewPins"
       path="src/pages/index.astro (#reviews) · src/components/ReviewPins.tsx"
-      props="Block h-[560px] · bg-grid · rails={false} · ReviewPins client:visible (slice first 5) · Esc/outside close · aria-expanded"
+      props="Block h-[560px] · bg-grid · rails={false} · ReviewPins · Band “More on LinkedIn” (reviewsMoreHref) under the grid"
     >
       <Block
         rails={false}
@@ -564,6 +576,17 @@ const petColumns = [
         </Container>
         <ReviewPins client:visible reviews={reviews} />
       </Block>
+      <Band contentClass="flex justify-center">
+        <a
+          href={reviewsMoreHref}
+          target="_blank"
+          rel="noreferrer"
+          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+        >
+          More on LinkedIn
+          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+        </a>
+      </Band>
     </ComponentDemo>
 
     <!-- Experience -->

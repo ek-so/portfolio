@@ -5,6 +5,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { DownloadIcon } from "lucide-react";
+
+/** Same in-page hash style as site.nav on home; absolute /#top from other routes. */
+const onHome =
+  Astro.url.pathname === "/" || Astro.url.pathname === "";
+const logoHref = onHome ? "#top" : "/#top";
 ---
 
 <Block
@@ -19,12 +24,8 @@ import { DownloadIcon } from "lucide-react";
     pad="narrow"
     class="relative flex w-full items-center justify-between gap-4 py-6"
   >
-    {/*
-      Same hash + css scroll-behavior as Works / Experience. /#top so /components
-      (and other pages) still land on the homepage top.
-    */}
     <a
-      href="/#top"
+      href={logoHref}
       class="relative z-10 flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
     >
       <span

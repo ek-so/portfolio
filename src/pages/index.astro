@@ -22,6 +22,7 @@ import {
   petProjects,
   projects,
   reviews,
+  reviewsMoreHref,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -176,6 +177,18 @@ const projectLayouts = [
       </Container>
       <ReviewPins client:visible reviews={reviews} />
     </Block>
+
+    <Band contentClass="flex justify-center">
+      <a
+        href={reviewsMoreHref}
+        target="_blank"
+        rel="noreferrer"
+        class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+      >
+        More on LinkedIn
+        <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+      </a>
+    </Band>
 
     <!-- Pet projects — grid flush to frame; L/R pad only on header + captions -->
     <Block

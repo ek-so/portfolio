@@ -9,17 +9,17 @@ const MAX_PINS = 5;
 type CardPlace = "right" | "left" | "bottom" | "top";
 
 /**
- * Five slots clustered near the heading/CTA — irregular, not a ring.
- * Percents land near 56px grid steps (h: 10% = 1 cell). Card side opens
- * inward so open threads stay on-screen; section stays overflow-visible.
+ * Loose irregular ring around the centered heading + LinkedIn CTA — clear of
+ * the text cluster and of the block edges. Card side opens inward so open
+ * threads stay on-screen; section stays overflow-visible.
  */
 const PIN_SLOTS: ReadonlyArray<{ left: string; top: string; card: CardPlace }> =
   [
-    { left: "32%", top: "30%", card: "right" },
-    { left: "61%", top: "22%", card: "left" },
-    { left: "44%", top: "58%", card: "top" },
-    { left: "69%", top: "48%", card: "left" },
-    { left: "51%", top: "40%", card: "right" },
+    { left: "24%", top: "24%", card: "right" },
+    { left: "72%", top: "20%", card: "left" },
+    { left: "20%", top: "58%", card: "right" },
+    { left: "78%", top: "50%", card: "left" },
+    { left: "54%", top: "78%", card: "top" },
   ];
 
 const RELATIVE_DATES = [
@@ -100,7 +100,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
     <div
       ref={rootRef}
       className={cn(
-        "pointer-events-none absolute inset-0 z-30 overflow-visible",
+        "pointer-events-none absolute inset-0 z-[1] overflow-visible",
         className,
       )}
       data-review-pins=""

@@ -286,7 +286,7 @@ const petColumns = [
     >
       <Section
         eyebrow="Example"
-        title="Section with rails + header."
+        title="Section with rails + header"
         rails
         marks
         contentClass="text-sm text-muted-foreground"
@@ -295,7 +295,7 @@ const petColumns = [
       </Section>
       <Section
         eyebrow="Grid"
-        title="Section with soft graph paper."
+        title="Section with soft graph paper"
         grid
         rails={false}
         marks={false}
@@ -551,8 +551,8 @@ const petColumns = [
         background="bg-background bg-grid"
         class="relative flex h-[560px] items-center justify-center overflow-visible"
       >
-        <Container class="relative z-0">
-          <div class="flex flex-col items-center gap-6 text-center">
+        <Container class="relative z-[2]">
+          <div class="pointer-events-none flex flex-col items-center gap-6 text-center">
             <div class="space-y-3">
               <p
                 class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
@@ -567,7 +567,10 @@ const petColumns = [
               href={reviewsMoreHref}
               target="_blank"
               rel="noreferrer"
-              class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+              class={cn(
+                buttonVariants({ variant: "outline", size: "default" }),
+                "pointer-events-auto",
+              )}
             >
               More on LinkedIn
               <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />

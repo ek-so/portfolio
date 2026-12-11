@@ -163,9 +163,9 @@ const projectLayouts = [
       background="bg-background bg-grid"
       class="relative flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
     >
-      {/* Copy under pins (z-0); ReviewPins z-30 may sit on top of text/CTA. */}
-      <Container class="relative z-0">
-        <div class="flex flex-col items-center gap-6 text-center">
+      {/* Copy above the pin layer so heading/CTA stay clear and clickable. */}
+      <Container class="relative z-[2]">
+        <div class="pointer-events-none flex flex-col items-center gap-6 text-center">
           <div class="space-y-3">
             <p
               class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
@@ -180,7 +180,10 @@ const projectLayouts = [
             href={reviewsMoreHref}
             target="_blank"
             rel="noreferrer"
-            class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+            class={cn(
+              buttonVariants({ variant: "outline", size: "default" }),
+              "pointer-events-auto",
+            )}
           >
             More on LinkedIn
             <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
@@ -209,7 +212,7 @@ const projectLayouts = [
             Pet projects
           </p>
           <h2 class="text-display text-foreground text-pretty">
-            Things I build on the side.
+            Things I build on the side
           </h2>
         </div>
       </Container>
@@ -246,8 +249,7 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    <!-- Marks off: dark footer owns the shared top-edge GridSquares. Rails stay on. -->
-    <Band marks={false} contentClass="flex justify-center">
+    <Band contentClass="flex justify-center">
       <a
         href="#pet-projects"
         class={cn(buttonVariants({ variant: "outline", size: "default" }))}
@@ -256,6 +258,20 @@ const projectLayouts = [
         <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
       </a>
     </Band>
+
+    {/*
+      Placeholder until content is ready — replace eyebrow/title and fill the slot.
+      Marks off on the bottom edge so the dark footer owns the shared GridSquares.
+    */}
+    <Section
+      id="coming-soon"
+      eyebrow="Section"
+      title="Coming soon"
+      marks={false}
+      class="min-h-[32rem] md:min-h-[40rem]"
+    >
+      {/* Content TBD */}
+    </Section>
 
     <!-- Contact + footer: dark band; rails + top/bottom marks (dark corners on shared top edge).
          Overflow clip stays on the inner shell so GridSquares can sit on the top rule. -->
@@ -270,17 +286,25 @@ const projectLayouts = [
       background="bg-background"
       class="dark scroll-mt-28 text-foreground"
     >
+      <Container class="flex flex-col pt-16 md:pt-24">
+        <ContactHeadline client:visible />
+        <p
+          class="mt-6 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8 md:text-sm"
+        >
+          ❤️ Made with love in 2027 by me and agents
+        </p>
+      </Container>
+      {/* Full-bleed rule + rail marks; space above ≈ prior mt-24 + 16–24px */}
+      <div
+        class="relative mt-28 border-t border-border md:mt-[7.5rem]"
+        aria-hidden="true"
+      >
+        <FrameEdgeMarks edge="top" />
+      </div>
+      {/* Overflow clip only around the wordmark so the divider marks stay visible */}
       <div class="overflow-hidden">
-        <Container class="flex flex-col pt-16 md:pt-24">
-          <ContactHeadline client:visible />
-          <p
-            class="mt-6 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8 md:text-sm"
-          >
-            ❤️ Made with love in 2027 by Kate and agents
-          </p>
-          <div class="mt-24">
-            <FooterWordmark client:visible />
-          </div>
+        <Container>
+          <FooterWordmark client:visible />
         </Container>
       </div>
     </Block>

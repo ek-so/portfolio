@@ -103,10 +103,12 @@
   /* Pet column: shared inset from grid lines to image mini-card and text */
   --pet-inset: 40px;
   /*
-   * Pet image hover Y shift: 2 lines of md text-base + leading-relaxed
-   * (2 × 1.625 × 1rem) + --pet-inset below/above + 1.25rem slack ≈ 112px.
+   * Pet image hover Y shift: md title (text-xl ≈ 1.75lh) + gap-2 + 2 desc
+   * lines (text-base × leading-relaxed) + --pet-inset + slack ≈ 155px.
    */
-  --pet-shift: calc(2 * 1.625 * 1rem + var(--pet-inset) + 1.25rem);
+  --pet-shift: calc(
+    1.75 * 1.25rem + 0.5rem + 2 * 1.625 * 1rem + var(--pet-inset) + 1.25rem
+  );
   /* SiteHeader: py-6 + h-10 control + border-b — keep in sync with SiteHeader.astro */
   --site-header-height: calc(3rem + 2.5rem + 1px);
   --sticky-gap-below-menu: 48px;

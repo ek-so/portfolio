@@ -6,19 +6,19 @@ interface Props {
   meta: string;
   image?: string;
   href?: string;
-  /** Optional body copy for stacked pet-project cards. */
+  /** Body copy revealed under the Pet image on hover. */
   description?: string;
   /**
-   * Stacked layout spanning a column: media then copy, or copy then media.
-   * Title stays in the copy pane; description sits under the image and reveals on hover.
+   * Pet square card: media-first → image shifts up / copy reveals at bottom;
+   * copy-first → image shifts down / copy reveals at top (checkerboard).
    */
   stack?: "media-first" | "copy-first";
   /** Show a small NDA badge on the media (from ekso). */
   nda?: boolean;
-  /** Where the meta/title reveal sits. Alternates across the grid. */
+  /** Where the meta/title reveal sits. Alternates across the Work grid. */
   caption?: "top" | "bottom";
   /**
-   * Pet Projects: beige fills the media cell on hover; only the bare image moves.
+   * Pet Projects: beige fills the square cell on hover; bare image moves.
    * Work stays on the default media hover.
    */
   hover?: "media" | "card";
@@ -41,13 +41,12 @@ const {
 /** Same radius Work uses for the photo inside the 8px chrome. */
 const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
 /**
- * Pet image mini-card chrome — same border / radius / shadow / 8px pad as Work.
+ * Work media chrome — border / radius / shadow / 8px pad.
  */
 const mediaCardChrome =
   "overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]";
 const stacked = stack === "media-first" || stack === "copy-first";
-/** Mid divider sits under the first pane so each column's break is independent. */
-const firstPaneBorder = "border-b border-border";
+const revealAtBottom = stack === "media-first";
 ---
 
 <a
@@ -62,70 +61,30 @@ const firstPaneBorder = "border-b border-border";
   )}
 >
   {
-    stacked && stack === "copy-first" && (
-      <div
-        class={cn(
-          "project-card-copy relative flex w-full shrink-0 flex-col justify-start p-(--pet-inset)",
-          firstPaneBorder,
-        )}
-      >
-        {/* Mid-line intersection marks at this column's divider */}
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute bottom-0 left-0 z-[2] size-1.5 -translate-x-1/2 translate-y-1/2 bg-border"
-        />
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute right-0 bottom-0 z-[2] size-1.5 translate-x-1/2 translate-y-1/2 bg-border"
-        />
-        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
-          {title}
-        </h3>
-      </div>
-    )
-  }
-
-  {
     stacked ? (
-      <div
-        class={cn(
-          "project-card-media relative aspect-square w-full shrink-0 overflow-visible p-(--pet-inset)",
-          stack === "media-first" && firstPaneBorder,
-        )}
-      >
-        {
-          stack === "media-first" && (
-            <>
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute bottom-0 left-0 z-[2] size-1.5 -translate-x-1/2 translate-y-1/2 bg-border"
-              />
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute right-0 bottom-0 z-[2] size-1.5 translate-x-1/2 translate-y-1/2 bg-border"
-              />
-            </>
-          )
-        }
+      <div class="project-card-media relative aspect-square w-full overflow-visible p-(--pet-inset)">
         {/*
-          Shared image footprint: description under the image (z-0), image on
-          top (moves --pet-shift on hover). Media padding = --pet-inset.
+          Square cell: title + description under the image (z-0); image on top
+          moves --pet-shift on hover to reveal them.
         */}
         <div class="relative size-full">
-          {
-            description && (
-              <p
-                class={cn(
-                  "project-card-reveal pointer-events-none absolute inset-x-0 z-0 text-sm leading-relaxed text-muted-foreground md:text-base",
-                  stack === "media-first"
-                    ? "bottom-0 pb-(--pet-inset)"
-                    : "top-0 pt-(--pet-inset)",
-                )}
-              >
+          <div
+            class={cn(
+              "project-card-reveal pointer-events-none absolute inset-x-0 z-0 flex flex-col gap-2",
+              revealAtBottom
+                ? "bottom-0 pb-(--pet-inset)"
+                : "top-0 pt-(--pet-inset)",
+            )}
+          >
+            <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
+              {title}
+            </h3>
+            {description && (
+              <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
                 <span class="line-clamp-2">{description}</span>
               </p>
-            )
-          }
+            )}
+          </div>
           <div class="project-card-image relative z-[1] size-full overflow-hidden rounded-4xl bg-surface">
             {
               image ? (
@@ -192,16 +151,6 @@ const firstPaneBorder = "border-b border-border";
       </div>
     )
   }
-
-  {
-    stacked && stack === "media-first" && (
-      <div class="project-card-copy flex w-full shrink-0 flex-col justify-start p-(--pet-inset)">
-        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
-          {title}
-        </h3>
-      </div>
-    )
-  }
 </a>
 
 <style>
@@ -235,9 +184,8 @@ const firstPaneBorder = "border-b border-border";
   }
 
   /*
-   * Pet: beige fills only the square media cell on hover; text stays white.
-   * The bare rounded image (.project-card-image) moves. Hover raises stacking
-   * so it paints over neighbours + lines.
+   * Pet: beige fills the square cell on hover. Bare image moves and stacks
+   * above neighbours + lines.
    */
   .project-card[data-hover="card"] {
     position: relative;
@@ -278,7 +226,6 @@ const firstPaneBorder = "border-b border-border";
   .project-card[data-hover="card"]:hover .project-card-image {
     position: relative;
     z-index: 41;
-    /* Same border tint as Work hover; soft shadow (pre-bare chrome). */
     border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
     transition-delay: 220ms;
@@ -327,8 +274,8 @@ const firstPaneBorder = "border-b border-border";
     }
 
     /*
-     * Pet: vertical shift only (no rotation). Top image → up; bottom image →
-     * down by --pet-shift so 2 description lines + inset are revealed.
+     * Pet: vertical shift only. media-first → up (reveal bottom);
+     * copy-first → down (reveal top). Distance = --pet-shift.
      */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {

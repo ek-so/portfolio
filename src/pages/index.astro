@@ -27,8 +27,8 @@ const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
 
 /**
- * Independent column cards (checkerboard): col1/3 media→copy, col2 copy→media.
- * Mid dividers sit per column (staggered); no continuous middle horizontal.
+ * Square Pet columns (checkerboard hover): col1/3 shift up + reveal bottom,
+ * col2 shift down + reveal top. No mid horizontal / text cell.
  */
 const petColumns = [
   { project: petProjects[0], stack: "media-first" as const },
@@ -36,7 +36,7 @@ const petColumns = [
   { project: petProjects[2], stack: "media-first" as const },
 ];
 
-/** Outer-box intersection marks only (top + bottom × 4 verticals). Mid marks live on each card. */
+/** Outer-box intersection marks (top + bottom × 4 verticals). */
 const petOuterMarks = [0, 1].flatMap((row) =>
   [0, 1, 2, 3].map((col) => ({ row, col })),
 );
@@ -181,7 +181,7 @@ const projectLayouts = [
       <div class="border-t border-border" aria-hidden="true"></div>
 
       <Container pad={false} class="relative overflow-visible">
-        {/* Outer top/bottom intersection marks; mid marks sit on each card divider */}
+        {/* Outer top/bottom intersection marks */}
         {
           petOuterMarks.map(({ row, col }) => (
             <span
@@ -192,7 +192,7 @@ const projectLayouts = [
           ))
         }
 
-        {/* Independent columns: vertical rules only; mid divider is per-card */}
+        {/* Equal square columns; vertical rules only */}
         <div class="relative z-0 grid grid-cols-3 items-stretch overflow-visible">
           {
             petColumns.map(({ project, stack }, index) => (
@@ -210,7 +210,6 @@ const projectLayouts = [
                   href={project.href}
                   stack={stack}
                   hover="card"
-                  class="h-full"
                 />
               </div>
             ))

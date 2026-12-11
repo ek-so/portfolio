@@ -17,13 +17,11 @@ import { FooterWordmark } from "@/components/FooterWordmark";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
-import BlogCard from "@/components/BlogCard.astro";
 import {
   experience,
   petProjects,
   projects,
   reviews,
-  thoughts,
 } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -159,26 +157,24 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    <!-- Thoughts — square grid; rails + marks off (mid-page: rail gap until ServiceTags). -->
+    <!-- Kind words band — square grid; rails + marks off (mid-page: rail gap until ServiceTags). -->
     <Section
       id="thoughts"
-      eyebrow="Thoughts"
-      title="Notes from the desk."
       grid
       rails={false}
       marks={false}
-      contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
+      contentClass="flex min-h-[18rem] items-center justify-center md:min-h-[21rem]"
     >
-      {
-        thoughts.map((post) => (
-          <BlogCard
-            title={post.title}
-            date={post.date}
-            excerpt={post.excerpt}
-            href="#thoughts"
-          />
-        ))
-      }
+      <div class="space-y-3 text-center">
+        <p
+          class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+        >
+          Reviews
+        </p>
+        <h2 class="text-title text-foreground">
+          Kind words from my colleagues
+        </h2>
+      </div>
     </Section>
 
     <ServiceTags />
@@ -253,7 +249,8 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Contact + footer: dark band; rails + top/bottom marks (dark corners on shared top edge). -->
+    <!-- Contact + footer: dark band; rails + top/bottom marks (dark corners on shared top edge).
+         Overflow clip stays on the inner shell so GridSquares can sit on the top rule. -->
     <Block
       as="footer"
       id="contact"
@@ -263,19 +260,21 @@ const projectLayouts = [
       bottomBorder
       railTone="dark"
       background="bg-background"
-      class="dark scroll-mt-28 overflow-hidden text-foreground"
+      class="dark scroll-mt-28 text-foreground"
     >
-      <Container class="flex flex-col pt-16 md:pt-24">
-        <ContactHeadline client:visible />
-        <p
-          class="mt-6 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8 md:text-sm"
-        >
-          ❤️ Made with love in 2027 by Kate and agents
-        </p>
-        <div class="mt-24">
-          <FooterWordmark client:visible />
-        </div>
-      </Container>
+      <div class="overflow-hidden">
+        <Container class="flex flex-col pt-16 md:pt-24">
+          <ContactHeadline client:visible />
+          <p
+            class="mt-6 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8 md:text-sm"
+          >
+            ❤️ Made with love in 2027 by Kate and agents
+          </p>
+          <div class="mt-24">
+            <FooterWordmark client:visible />
+          </div>
+        </Container>
+      </div>
     </Block>
   </main>
 </BaseLayout>

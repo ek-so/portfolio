@@ -65,7 +65,7 @@ const firstPaneBorder = "border-b border-border";
     stacked && stack === "copy-first" && (
       <div
         class={cn(
-          "project-card-copy relative flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-text-inset) md:gap-3",
+          "project-card-copy relative flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-inset) md:gap-3",
           firstPaneBorder,
         )}
       >
@@ -94,7 +94,7 @@ const firstPaneBorder = "border-b border-border";
     stacked ? (
       <div
         class={cn(
-          "project-card-media relative aspect-square w-full shrink-0 overflow-visible p-(--pet-cell-inset)",
+          "project-card-media relative aspect-square w-full shrink-0 overflow-visible p-(--pet-inset)",
           stack === "media-first" && firstPaneBorder,
         )}
       >
@@ -196,7 +196,7 @@ const firstPaneBorder = "border-b border-border";
 
   {
     stacked && stack === "media-first" && (
-      <div class="project-card-copy flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-text-inset) md:gap-3">
+      <div class="project-card-copy flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-inset) md:gap-3">
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
@@ -311,18 +311,18 @@ const firstPaneBorder = "border-b border-border";
     }
 
     /*
-     * Pet: image at top → up + slight clockwise; image at bottom → down +
-     * slight counter-clockwise. Mini-card stays above neighbours/lines.
+     * Pet: vertical shift only (no rotation). Top image → up; bottom image →
+     * down. Mini-card overflows its box / grid lines on hover.
      */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
-      transform: translate3d(0, -24px, 0) rotate(3.5deg);
+      transform: translate3d(0, -24px, 0) rotate(0deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="card"][data-stack="copy-first"]:hover
       .project-card-image {
-      transform: translate3d(0, 24px, 0) rotate(-3.5deg);
+      transform: translate3d(0, 24px, 0) rotate(0deg);
       transition-delay: 220ms;
     }
   }

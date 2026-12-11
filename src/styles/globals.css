@@ -100,10 +100,8 @@
   --content-px-narrow: 24px;
   /* White rim between project-card chrome and its image (matches former p-2) */
   --card-media-inset: 8px;
-  /* Pet column: inset from grid lines to the image mini-card */
-  --pet-cell-inset: 20px;
-  /* Pet column: inset from grid lines to text (separate from image) */
-  --pet-text-inset: 32px;
+  /* Pet column: shared inset from grid lines to image mini-card and text */
+  --pet-inset: 40px;
   /* SiteHeader: py-6 + h-10 control + border-b — keep in sync with SiteHeader.astro */
   --site-header-height: calc(3rem + 2.5rem + 1px);
   --sticky-gap-below-menu: 48px;

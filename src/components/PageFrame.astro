@@ -22,9 +22,9 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
   style={`--frame-max: ${frameMax}`}
 >
   <!--
-    Under page content (no z-index) so opaque `.dark` bands cover the light
-    rails; DarkFrameRails redraws subtle dark-token lines inside those bands.
-    Sticky header (z-50) still paints above. pointer-events-none keeps nav clickable.
+    Under page content (no z-index) so opaque section/footer fills can cover the
+    rails (Thoughts + dark footer hide them). Sticky header (z-50) stays above.
+    pointer-events-none keeps nav clickable.
   -->
   <div
     aria-hidden="true"

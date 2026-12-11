@@ -13,6 +13,8 @@ interface Props {
   grid?: boolean;
   /** Skip the bottom rail (last section). */
   last?: boolean;
+  /** Frame-edge intersection marks on the bottom rule (default on). */
+  marks?: boolean;
   /** Extra frame crossings (0–1) besides left/right rails. */
   markStops?: number[];
   class?: string;
@@ -27,6 +29,7 @@ const {
   actionLabel,
   grid = false,
   last = false,
+  marks = true,
   markStops,
   class: className,
   contentClass,
@@ -38,11 +41,12 @@ const {
   class={cn(
     "relative scroll-mt-28 py-16 md:py-24",
     !last && "border-b border-border",
-    grid && "bg-grid",
+    // Opaque paper so continuous PageFrame rails don’t show through a grid-only fill.
+    grid && "bg-background bg-grid",
     className,
   )}
 >
-  {!last && <FrameEdgeMarks edge="bottom" stops={markStops} />}
+  {!last && marks && <FrameEdgeMarks edge="bottom" stops={markStops} />}
   <Container>
     {
       (eyebrow || title || actionLabel) && (

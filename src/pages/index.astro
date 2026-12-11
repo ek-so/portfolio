@@ -11,9 +11,7 @@ import { Experience } from "@/components/Experience";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
 import { ReviewsStories } from "@/components/ReviewsStories";
-import { Faq } from "@/components/Faq";
 import { ContactHeadline } from "@/components/ContactHeadline";
-import DarkFrameRails from "@/components/DarkFrameRails.astro";
 import { FooterWordmark } from "@/components/FooterWordmark";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -21,7 +19,6 @@ import { ArrowUpRightIcon } from "lucide-react";
 import BlogCard from "@/components/BlogCard.astro";
 import {
   experience,
-  faqs,
   petProjects,
   projects,
   reviews,
@@ -227,22 +224,14 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- FAQ -->
-    <Section
-      id="faq"
-      eyebrow="FAQ"
-      title="Your questions answered."
-      contentClass="max-w-3xl"
-    >
-      <Faq client:visible items={faqs} />
-    </Section>
-
-    <!-- Thoughts — last light section before the dark footer; soft square grid -->
+    <!-- Thoughts — last light section before the dark footer; soft square grid.
+         No frame rails / edge marks here (or on the footer); rails stay above. -->
     <Section
       id="thoughts"
       eyebrow="Thoughts"
       title="Notes from the desk."
       grid
+      marks={false}
       contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
     >
       {
@@ -257,15 +246,12 @@ const projectLayouts = [
       }
     </Section>
 
-    <!-- Contact + footer: one tall dark band, soft rails, progressive KATE -->
-    <!-- overflow-hidden: only this dark block may crop the wordmark (bottom).
-         Sides/top of the mark keep a halo inside the pad; do not clip elsewhere. -->
+    <!-- Contact + footer: dark band, no frame rails / marks -->
+    <!-- overflow-hidden: only this dark block may crop the wordmark (bottom). -->
     <footer
       id="contact"
       class="dark relative scroll-mt-28 overflow-hidden border-b border-border bg-background text-foreground"
     >
-      <DarkFrameRails />
-      <FrameEdgeMarks edge="bottom" />
       <Container class="flex flex-col pt-16 md:pt-24">
         <ContactHeadline client:visible />
         <p

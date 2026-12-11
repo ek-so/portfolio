@@ -253,31 +253,4 @@ export const thoughts = [
   },
 ] as const;
 
-export const faqs = [
-  {
-    question: "How long does a typical project take to complete?",
-    answer:
-      "Project timelines vary based on complexity. A simple project might take 2–3 weeks, while more comprehensive designs can take 1–2 months. I will provide a specific estimate after our initial consultation.",
-  },
-  {
-    question: "Can you work with my existing brand and designs?",
-    answer:
-      "Absolutely. I'm experienced in working with established brands. I will ensure all new designs align with your existing identity and style.",
-  },
-  {
-    question: "What makes your design process unique?",
-    answer:
-      "My process stands out due to a collaborative approach. I involve you at every stage, ensuring the final product reflects your vision while benefiting from my expertise.",
-  },
-  {
-    question: "Do you offer ongoing support after the project is completed?",
-    answer:
-      "Yes. This includes minor adjustments and answering questions about your new designs for up to 30 days after delivery. Longer support can be discussed as a retainer.",
-  },
-  {
-    question: "How do you handle confidentiality and intellectual property rights?",
-    answer:
-      "All client information and project details are kept confidential. Upon project completion, you own full intellectual property rights to the final designs.",
-  },
-] as const;
 

@@ -307,7 +307,7 @@
 }
 
 /* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`.
-   Thin border-token lines, ~48px square cells, centered on the content frame. */
+   Thin border-token lines, ~56px square cells (~17% over 48), centered on the frame. */
 @utility bg-grid {
   background-image:
     linear-gradient(
@@ -320,6 +320,6 @@
       color-mix(in oklab, var(--border) 70%, transparent) 1px,
       transparent 1px
     );
-  background-size: 48px 48px;
+  background-size: 56px 56px;
   background-position: center top;
 }

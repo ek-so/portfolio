@@ -52,13 +52,11 @@ Compose pages from these instead of one-off markup:
 | WorkHistory | `WorkHistory.astro` | Role list card |
 | Experience | `Experience.tsx` | 12-col scroll-fill timeline: header 5 / entries 7 (`client:visible`) |
 | PricingCard | `PricingCard.astro` | Pricing plan |
-| BlogCard | `BlogCard.astro` | Blog / insight teaser |
+| BlogCard | `BlogCard.astro` | Thoughts / writing teaser |
 | PillInput | `PillInput.tsx` | Reusable pill input shell (Ask AI look, no agent behavior) |
 | ScatterWorks | `ScatterWorks.tsx` | Hero scatter → scroll-settle work cards (`client:load`) |
 | ElasticPage | `ElasticPage.tsx` | Top overscroll rubber-bands `#page-elastic` (`client:load`) |
-| Faq | `Faq.tsx` | Accordion list (`client:visible`) |
 | ContactHeadline | `ContactHeadline.tsx` | Contact CTA with rotating verb (`client:visible`) |
-| DarkFrameRails | `DarkFrameRails.astro` | Soft dark-token vertical rails inside `.dark` bands |
 | FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (`client:visible`) |
 | Button / Card | `components/ui/` | shadcn primitives, pill + soft-shadow styled |
 | Icons | `lucide-react` | Lucide only — use `*Icon` exports |

@@ -10,7 +10,7 @@ interface Props {
   description?: string;
   /**
    * Stacked layout spanning a column: media then copy, or copy then media.
-   * When set, title/description render in the copy pane (not as a hover overlay).
+   * Title stays in the copy pane; description sits under the image and reveals on hover.
    */
   stack?: "media-first" | "copy-first";
   /** Show a small NDA badge on the media (from ekso). */
@@ -65,7 +65,7 @@ const firstPaneBorder = "border-b border-border";
     stacked && stack === "copy-first" && (
       <div
         class={cn(
-          "project-card-copy relative flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-inset) md:gap-3",
+          "project-card-copy relative flex w-full shrink-0 flex-col justify-start p-(--pet-inset)",
           firstPaneBorder,
         )}
       >
@@ -81,11 +81,6 @@ const firstPaneBorder = "border-b border-border";
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
-        {description && (
-          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
-            {description}
-          </p>
-        )}
       </div>
     )
   }
@@ -113,28 +108,42 @@ const firstPaneBorder = "border-b border-border";
           )
         }
         {/*
-          Pet: bare rounded image inside --pet-inset (no border / 8px rim / shadow).
-          This wrapper moves on hover.
+          Shared image footprint: description under the image (z-0), image on
+          top (moves on hover to reveal ~56px). Media padding = --pet-inset.
         */}
-        <div class="project-card-image relative size-full overflow-hidden rounded-4xl">
+        <div class="relative size-full">
           {
-            image ? (
-              <img
-                src={image}
-                alt={title}
-                class="absolute inset-0 size-full object-cover"
-              />
-            ) : (
-              <div class="absolute inset-0 size-full bg-muted" />
+            description && (
+              <p
+                class={cn(
+                  "project-card-reveal pointer-events-none absolute inset-x-0 z-0 max-h-14 overflow-hidden text-xs leading-snug text-muted-foreground",
+                  stack === "media-first" ? "bottom-0" : "top-0",
+                )}
+              >
+                <span class="line-clamp-2">{description}</span>
+              </p>
             )
           }
-          {
-            nda && (
-              <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
-                NDA
-              </span>
-            )
-          }
+          <div class="project-card-image relative z-[1] size-full overflow-hidden rounded-4xl bg-surface">
+            {
+              image ? (
+                <img
+                  src={image}
+                  alt={title}
+                  class="absolute inset-0 size-full object-cover"
+                />
+              ) : (
+                <div class="absolute inset-0 size-full bg-muted" />
+              )
+            }
+            {
+              nda && (
+                <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+                  NDA
+                </span>
+              )
+            }
+          </div>
         </div>
       </div>
     ) : (
@@ -184,15 +193,10 @@ const firstPaneBorder = "border-b border-border";
 
   {
     stacked && stack === "media-first" && (
-      <div class="project-card-copy flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-inset) md:gap-3">
+      <div class="project-card-copy flex w-full shrink-0 flex-col justify-start p-(--pet-inset)">
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
-        {description && (
-          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
-            {description}
-          </p>
-        )}
       </div>
     )
   }

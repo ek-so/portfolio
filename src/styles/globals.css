@@ -321,5 +321,6 @@
       transparent 1px
     );
   background-size: 56px 56px;
-  background-position: center top;
+  /* Nudge 1px up so the first grid rule doesn’t sit on the block’s top border. */
+  background-position: center -1px;
 }

@@ -42,8 +42,10 @@ const showBottomMarks =
   marks &&
   bottomBorder &&
   (markEdge === "bottom" || markEdge === "both");
+// Top marks may sit on the previous block’s bottom rule (no local topBorder),
+// e.g. dark footer corners on the shared Pet-band / footer edge.
 const showTopMarks =
-  marks && topBorder && (markEdge === "top" || markEdge === "both");
+  marks && (markEdge === "top" || markEdge === "both");
 
 // railTone kept for the public API; token already flips under `.dark`.
 void railTone;

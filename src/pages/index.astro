@@ -159,6 +159,28 @@ const projectLayouts = [
       </Container>
     </Block>
 
+    <!-- Thoughts — square grid; rails + marks off (mid-page: rail gap until ServiceTags). -->
+    <Section
+      id="thoughts"
+      eyebrow="Thoughts"
+      title="Notes from the desk."
+      grid
+      rails={false}
+      marks={false}
+      contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
+    >
+      {
+        thoughts.map((post) => (
+          <BlogCard
+            title={post.title}
+            date={post.date}
+            excerpt={post.excerpt}
+            href="#thoughts"
+          />
+        ))
+      }
+    </Section>
+
     <ServiceTags />
 
     <!-- Experience — header tops align with first years; copy TBD -->
@@ -220,7 +242,8 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    <Band contentClass="flex justify-center">
+    <!-- Marks off: dark footer owns the shared top-edge GridSquares. Rails stay on. -->
+    <Band marks={false} contentClass="flex justify-center">
       <a
         href="#pet-projects"
         class={cn(buttonVariants({ variant: "outline", size: "default" }))}
@@ -230,34 +253,13 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Thoughts — square grid; rails + marks off (last light block). -->
-    <Section
-      id="thoughts"
-      eyebrow="Thoughts"
-      title="Notes from the desk."
-      grid
-      rails={false}
-      marks={false}
-      contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
-    >
-      {
-        thoughts.map((post) => (
-          <BlogCard
-            title={post.title}
-            date={post.date}
-            excerpt={post.excerpt}
-            href="#thoughts"
-          />
-        ))
-      }
-    </Section>
-
-    <!-- Contact + footer: dark band; rails + marks on (Thoughts stays off). -->
+    <!-- Contact + footer: dark band; rails + top/bottom marks (dark corners on shared top edge). -->
     <Block
       as="footer"
       id="contact"
       rails
       marks
+      markEdge="both"
       bottomBorder
       railTone="dark"
       background="bg-background"

@@ -1,0 +1,29 @@
+---
+/**
+ * Oversized footer name: heavy caps, progressive vertical blur
+ * (sharp at the top → heavily blurred toward the cropped bottom).
+ * Left-aligned with the contact headline; slight optical pull for K bearing.
+ */
+const layers = [
+  { blur: 0, mask: "linear-gradient(to bottom, #000 0%, #000 28%, transparent 55%)" },
+  { blur: 4, mask: "linear-gradient(to bottom, transparent 18%, #000 40%, #000 58%, transparent 78%)" },
+  { blur: 12, mask: "linear-gradient(to bottom, transparent 40%, #000 62%, #000 82%, transparent 100%)" },
+  { blur: 28, mask: "linear-gradient(to bottom, transparent 58%, #000 78%, #000 100%)" },
+] as const;
+---
+
+<div
+  class="relative min-h-[clamp(7rem,24vw,15rem)] overflow-hidden"
+  aria-hidden="true"
+>
+  {
+    layers.map(({ blur, mask }) => (
+      <p
+        class="pointer-events-none absolute bottom-0 left-0 translate-y-[38%] select-none text-left font-display text-[clamp(5.5rem,26vw,20rem)] leading-none font-bold tracking-[-0.06em] text-foreground/85 uppercase"
+        style={`filter: blur(${blur}px); -webkit-mask-image: ${mask}; mask-image: ${mask};`}
+      >
+        KATE
+      </p>
+    ))
+  }
+</div>

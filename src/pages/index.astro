@@ -12,6 +12,9 @@ import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
 import { ReviewsStories } from "@/components/ReviewsStories";
 import { Faq } from "@/components/Faq";
+import { ContactHeadline } from "@/components/ContactHeadline";
+import DarkFrameRails from "@/components/DarkFrameRails.astro";
+import FooterWordmark from "@/components/FooterWordmark.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
@@ -232,30 +235,19 @@ const projectLayouts = [
       <Faq client:visible items={faqs} />
     </Section>
 
-    <!-- Contacts + footer share a dark theme band -->
-    <Section
+    <!-- Contact + footer: one tall dark band, soft rails, progressive KATE -->
+    <footer
       id="contact"
-      last
-      class="dark bg-background text-foreground"
+      class="dark relative scroll-mt-28 overflow-hidden border-b border-border bg-background text-foreground"
     >
-      <h2 class="text-display text-balance text-foreground">
-        Let's build something incredible together
-      </h2>
-    </Section>
-
-    <Band
-      as="footer"
-      border="top"
-      class="dark bg-background text-foreground"
-      contentClass="flex flex-col gap-3 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"
-    >
-      <p>{site.author}</p>
-      <a
-        href={`mailto:${site.email}`}
-        class="hover:text-foreground hover:underline"
-      >
-        {site.email}
-      </a>
-    </Band>
+      <DarkFrameRails />
+      <FrameEdgeMarks edge="bottom" />
+      <Container class="flex min-h-[min(70vh,40rem)] flex-col pt-20 md:min-h-[36rem] md:pt-28">
+        <ContactHeadline client:visible />
+        <div class="mt-auto">
+          <FooterWordmark />
+        </div>
+      </Container>
+    </footer>
   </main>
 </BaseLayout>

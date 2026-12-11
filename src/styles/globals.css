@@ -178,7 +178,11 @@
   --accent: oklch(0.28 0.045 250);
   --accent-foreground: oklch(0.86 0.05 250);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  /*
+    Subtle line on dark paper (~0.30 L): a bit more prominent than a hairline
+    against --background 0.16, never near-white.
+  */
+  --border: oklch(0.30 0 0);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
   --status: oklch(0.72 0.19 142);
@@ -197,7 +201,7 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.30 0 0);
   --sidebar-ring: oklch(0.556 0 0);
 }
 
@@ -238,6 +242,41 @@
 
 @utility animate-marquee {
   animation: marquee 32s linear infinite;
+}
+
+/* Contact headline rotating word — blur + slide */
+@keyframes contact-word-out {
+  from {
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-55%);
+    filter: blur(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes contact-word-in {
+  from {
+    transform: translateY(55%);
+    filter: blur(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@utility contact-word-out {
+  animation: contact-word-out 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@utility contact-word-in {
+  animation: contact-word-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /*

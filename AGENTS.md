@@ -57,6 +57,9 @@ Compose pages from these instead of one-off markup:
 | ScatterWorks | `ScatterWorks.tsx` | Hero scatter → scroll-settle work cards (`client:load`) |
 | ElasticPage | `ElasticPage.tsx` | Top overscroll rubber-bands `#page-elastic` (`client:load`) |
 | Faq | `Faq.tsx` | Accordion list (`client:visible`) |
+| ContactHeadline | `ContactHeadline.tsx` | Contact CTA with rotating verb (`client:visible`) |
+| DarkFrameRails | `DarkFrameRails.astro` | Soft dark-token vertical rails inside `.dark` bands |
+| FooterWordmark | `FooterWordmark.astro` | Oversized progressive-blur “KATE” caps mark |
 | Button / Card | `components/ui/` | shadcn primitives, pill + soft-shadow styled |
 | Icons | `lucide-react` | Lucide only — use `*Icon` exports |
 

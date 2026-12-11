@@ -204,20 +204,16 @@ const projectLayouts = [
                   )}
                 >
                   {cell.kind === "image" ? (
-                    <a
-                      href={cell.project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      class="absolute inset-0 block overflow-hidden"
-                      aria-label={cell.project.title}
-                    >
-                      <img
-                        src={cell.project.image}
-                        alt={cell.project.title}
-                        class="size-full object-cover"
-                        loading="lazy"
+                    <div class="absolute inset-0 p-4 md:p-5">
+                      <ProjectCard
+                        title={cell.project.title}
+                        meta={cell.project.meta}
+                        image={cell.project.image}
+                        href={cell.project.href}
+                        caption={row === 0 ? "bottom" : "top"}
+                        class="h-full"
                       />
-                    </a>
+                    </div>
                   ) : (
                     <div
                       class={cn(

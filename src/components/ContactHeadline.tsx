@@ -1,7 +1,17 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const WORDS = ["build", "design", "create", "ship"] as const;
+const WORDS = [
+  "design",
+  "craft",
+  "build",
+  "plan",
+  "ship",
+  "shape",
+  "launch",
+] as const;
+/** Prefer visually widest for strut when lengths tie. */
+const STRUT_WORD = "launch";
 const INTERVAL_MS = 2500;
 const TRANSITION_MS = 700;
 
@@ -73,8 +83,6 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
 
   const current = WORDS[index];
   const outgoing = prevIndex !== null ? WORDS[prevIndex] : null;
-  /** Longest label — strut width + baseline height stay stable. */
-  const strut = WORDS.reduce((a, b) => (a.length >= b.length ? a : b));
 
   return (
     <h2 className={cn("text-display", className)}>
@@ -88,7 +96,7 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
         >
           {/* In-flow strut: same grid cell → identical baseline/metrics */}
           <span className="invisible col-start-1 row-start-1" aria-hidden="true">
-            {strut}
+            {STRUT_WORD}
           </span>
 
           {outgoing && animating && !reduceMotion && (
@@ -112,17 +120,17 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
         incredible things together
       </span>
 
-      {/* Width probe only — outside the live slot */}
+      {/* Width probe — off-flow, not clipped to zero so offsetWidth is real */}
       <span
         ref={measureRef}
         aria-hidden="true"
-        className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
+        className="pointer-events-none absolute top-0 left-0 -z-10 text-display opacity-0"
       >
         {WORDS.map((word) => (
           <span
             key={word}
             data-measure
-            className="text-display whitespace-nowrap"
+            className="absolute top-0 left-0 whitespace-nowrap"
           >
             {word}
           </span>

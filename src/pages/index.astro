@@ -14,7 +14,7 @@ import { ReviewsStories } from "@/components/ReviewsStories";
 import { Faq } from "@/components/Faq";
 import { ContactHeadline } from "@/components/ContactHeadline";
 import DarkFrameRails from "@/components/DarkFrameRails.astro";
-import FooterWordmark from "@/components/FooterWordmark.astro";
+import { FooterWordmark } from "@/components/FooterWordmark";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
@@ -245,7 +245,7 @@ const projectLayouts = [
       <Container class="flex min-h-[min(70vh,40rem)] flex-col pt-20 md:min-h-[36rem] md:pt-28">
         <ContactHeadline client:visible />
         <div class="mt-auto">
-          <FooterWordmark />
+          <FooterWordmark client:visible />
         </div>
       </Container>
     </footer>

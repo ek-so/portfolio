@@ -265,16 +265,20 @@ const stacked = stack === "media-first" || stack === "copy-first";
       transition-delay: 220ms;
     }
 
-    /* Pet: modest image mini-card motion only (~1deg, a few px). */
+    /*
+     * Pet: image at top → up + slight clockwise; image at bottom → down +
+     * slight counter-clockwise. ~15px so the outline crosses the grid line
+     * (cell pad + 8px rim); ~1deg tilt. Mini-card stays above neighbours/lines.
+     */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
-      transform: translate3d(8px, -12px, 0) rotate(1deg);
+      transform: translate3d(0, -15px, 0) rotate(1deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="card"][data-stack="copy-first"]:hover
       .project-card-image {
-      transform: translate3d(-8px, 12px, 0) rotate(-1deg);
+      transform: translate3d(0, 15px, 0) rotate(-1deg);
       transition-delay: 220ms;
     }
   }

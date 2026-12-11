@@ -38,7 +38,13 @@ const {
   class: className,
 } = Astro.props;
 
+/** Same radius Work uses for the photo inside the 8px chrome. */
 const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
+/**
+ * Pet image mini-card chrome — same border / radius / shadow / 8px pad as Work.
+ */
+const mediaCardChrome =
+  "overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]";
 const stacked = stack === "media-first" || stack === "copy-first";
 ---
 
@@ -49,9 +55,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
   data-hover={hover}
   class={cn(
     "project-card group flex min-h-0 min-w-0 flex-col bg-surface",
-    stacked
-      ? "overflow-hidden"
-      : "overflow-hidden rounded-4xl border border-border/70 p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+    stacked ? "overflow-visible" : cn("overflow-hidden", mediaCardChrome),
     className,
   )}
 >
@@ -72,35 +76,42 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
   {
     stacked ? (
-      <div class="relative min-h-0 flex-1 overflow-hidden p-4 md:p-5">
-        {/* Outlined image mini-card — keeps surface; only this moves on hover */}
-        <div class="project-card-image relative size-full overflow-hidden rounded-4xl border border-border/70 bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.03)]">
-          {
-            image ? (
-              <img
-                src={image}
-                alt={title}
-                class={cn(
-                  "absolute inset-(--card-media-inset) object-cover",
-                  mediaRadius,
-                )}
-              />
-            ) : (
-              <div
-                class={cn(
-                  "absolute inset-(--card-media-inset) bg-muted",
-                  mediaRadius,
-                )}
-              />
-            )
-          }
-          {
-            nda && (
-              <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
-                NDA
-              </span>
-            )
-          }
+      <div class="relative min-h-0 flex-1 overflow-visible p-4 md:p-5">
+        {/*
+          Same media chrome as Work (8px pad + radius + border + shadow).
+          The whole mini-card moves on hover so the outline stays even.
+        */}
+        <div
+          class={cn(
+            "project-card-image flex size-full min-h-0 flex-col",
+            mediaCardChrome,
+          )}
+        >
+          <div class="relative min-h-0 flex-1">
+            {
+              image ? (
+                <img
+                  src={image}
+                  alt={title}
+                  class={cn(
+                    "absolute inset-0 size-full object-cover",
+                    mediaRadius,
+                  )}
+                />
+              ) : (
+                <div
+                  class={cn("absolute inset-0 size-full bg-muted", mediaRadius)}
+                />
+              )
+            }
+            {
+              nda && (
+                <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+                  NDA
+                </span>
+              )
+            }
+          </div>
         </div>
       </div>
     ) : (
@@ -187,8 +198,15 @@ const stacked = stack === "media-first" || stack === "copy-first";
   /*
    * Pet: beige fills the outer grid-cell box (this link). The outlined image
    * mini-card (.project-card-image) keeps its own surface and only moves.
+   * Hover raises stacking so the tilted mini-card paints over neighbours + lines.
    */
+  .project-card[data-hover="card"] {
+    position: relative;
+    z-index: 0;
+  }
+
   .project-card[data-hover="card"]:hover {
+    z-index: 40;
     background-color: var(--surface-muted);
     transition-delay: 220ms;
   }
@@ -198,6 +216,11 @@ const stacked = stack === "media-first" || stack === "copy-first";
     transform-origin: center center;
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
     will-change: transform;
+  }
+
+  .project-card[data-hover="card"]:hover .project-card-image {
+    position: relative;
+    z-index: 41;
   }
 
   .project-card-caption {
@@ -242,16 +265,16 @@ const stacked = stack === "media-first" || stack === "copy-first";
       transition-delay: 220ms;
     }
 
-    /* Pet: only the outlined image mini-card moves. */
+    /* Pet: modest image mini-card motion only (~1deg, a few px). */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
-      transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);
+      transform: translate3d(8px, -12px, 0) rotate(1deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="card"][data-stack="copy-first"]:hover
       .project-card-image {
-      transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
+      transform: translate3d(-8px, 12px, 0) rotate(-1deg);
       transition-delay: 220ms;
     }
   }

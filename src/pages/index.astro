@@ -164,7 +164,7 @@ const projectLayouts = [
     <!-- Pet projects — grid flush to frame; L/R pad only on header + captions -->
     <section
       id="pet-projects"
-      class="scroll-mt-28 border-b border-border bg-surface pt-16 md:pt-24"
+      class="scroll-mt-28 overflow-visible border-b border-border bg-surface pt-16 md:pt-24"
     >
       <Container>
         <div class="mb-10 max-w-2xl space-y-3 md:mb-14">
@@ -180,10 +180,10 @@ const projectLayouts = [
       <!-- Full page-width rule under the header (beyond the content frame). -->
       <div class="border-t border-border" aria-hidden="true"></div>
 
-      <Container pad={false} class="relative">
-        {/* 2×3 line grid over the cards — mid rule splits each spanning card */}
+      <Container pad={false} class="relative overflow-visible">
+        {/* 2×3 line grid — below hovered image so tilt can paint over lines */}
         <div
-          class="pointer-events-none absolute inset-0 z-10 grid grid-cols-3 grid-rows-2"
+          class="pointer-events-none absolute inset-0 z-[1] grid grid-cols-3 grid-rows-2 overflow-visible"
           aria-hidden="true"
         >
           {
@@ -206,17 +206,17 @@ const projectLayouts = [
           petGridMarks.map(({ row, col }) => (
             <span
               aria-hidden="true"
-              class="pointer-events-none absolute z-20 size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
+              class="pointer-events-none absolute z-[2] size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
               style={`left: ${(col / 3) * 100}%; top: ${(row / 2) * 100}%;`}
             />
           ))
         }
 
-        {/* One flush column block per project — grid lines are the outer box */}
-        <div class="relative z-0 grid grid-cols-3">
+        {/* One flush column block per project — overflow visible for image tilt */}
+        <div class="relative z-0 grid grid-cols-3 overflow-visible">
           {
             petColumns.map(({ project, stack }) => (
-              <div class="min-h-80 md:min-h-[28rem] lg:min-h-[32rem]">
+              <div class="relative min-h-80 overflow-visible md:min-h-[28rem] lg:min-h-[32rem]">
                 <ProjectCard
                   title={project.title}
                   meta={project.meta}

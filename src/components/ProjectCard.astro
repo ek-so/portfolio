@@ -6,6 +6,13 @@ interface Props {
   meta: string;
   image?: string;
   href?: string;
+  /** Optional body copy for stacked pet-project cards. */
+  description?: string;
+  /**
+   * Stacked layout spanning a column: media then copy, or copy then media.
+   * When set, title/description render in the copy pane (not as a hover overlay).
+   */
+  stack?: "media-first" | "copy-first";
   /** Show a small NDA badge on the media (from ekso). */
   nda?: boolean;
   /** Where the meta/title reveal sits. Alternates across the grid. */
@@ -18,24 +25,43 @@ const {
   meta,
   image,
   href = "#work",
+  description,
+  stack,
   nda = false,
   caption = "bottom",
   class: className,
 } = Astro.props;
 
 const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
+const stacked = stack === "media-first" || stack === "copy-first";
 ---
 
 <a
   href={href}
-  data-caption={caption}
+  data-caption={stacked ? undefined : caption}
+  data-stack={stack}
   class={cn(
-    "project-card group flex min-h-0 min-w-0 flex-col overflow-hidden rounded-4xl border border-border/70 bg-surface p-2 shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+    "project-card group flex min-h-0 min-w-0 flex-col overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
     className,
   )}
 >
+  {
+    stacked && stack === "copy-first" && (
+      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 px-4 py-5 md:gap-3 md:px-5 md:py-6">
+        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
+          {title}
+        </h3>
+        {description && (
+          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
+            {description}
+          </p>
+        )}
+      </div>
+    )
+  }
+
   {/* No inner overflow — the card’s outer radius clips the shifted photo. */}
-  <div class="relative min-h-0 flex-1">
+  <div class={cn("relative min-h-0", stacked ? "flex-1" : "flex-1")}>
     {
       image ? (
         <img
@@ -64,18 +90,37 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
       )
     }
 
-    <div
-      class={cn(
-        "project-card-caption absolute inset-x-0 z-10 px-5 py-4",
-        caption === "top" ? "top-0" : "bottom-0",
-      )}
-    >
-      <p class="text-sm text-muted-foreground">{meta}</p>
-      <h3 class="font-display text-base font-medium tracking-tight text-foreground md:text-lg">
-        {title}
-      </h3>
-    </div>
+    {
+      !stacked && (
+        <div
+          class={cn(
+            "project-card-caption absolute inset-x-0 z-10 px-5 py-4",
+            caption === "top" ? "top-0" : "bottom-0",
+          )}
+        >
+          <p class="text-sm text-muted-foreground">{meta}</p>
+          <h3 class="font-display text-base font-medium tracking-tight text-foreground md:text-lg">
+            {title}
+          </h3>
+        </div>
+      )
+    }
   </div>
+
+  {
+    stacked && stack === "media-first" && (
+      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 px-4 py-5 md:gap-3 md:px-5 md:py-6">
+        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
+          {title}
+        </h3>
+        {description && (
+          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
+            {description}
+          </p>
+        )}
+      </div>
+    )
+  }
 </a>
 
 <style>
@@ -112,7 +157,7 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
   }
 
   @media (min-width: 768px) {
-    .project-card-caption {
+    .project-card:not([data-stack]) .project-card-caption {
       opacity: 0;
       pointer-events: none;
     }
@@ -125,7 +170,7 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
       transform: translate3d(0, -0.5rem, 0);
     }
 
-    .project-card:hover .project-card-caption {
+    .project-card:not([data-stack]):hover .project-card-caption {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       transition-delay: 220ms;
@@ -139,6 +184,12 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
 
     .project-card[data-caption="top"]:hover .project-card-image {
       transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
+      transition-delay: 220ms;
+    }
+
+    /* Stacked cards: milder tilt so the media pane stays readable. */
+    .project-card[data-stack]:hover .project-card-image {
+      transform: translate3d(0.75rem, -0.75rem, 0) rotate(2deg);
       transition-delay: 220ms;
     }
   }

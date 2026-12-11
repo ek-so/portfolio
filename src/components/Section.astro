@@ -1,5 +1,6 @@
 ---
 import Container from "@/components/Container.astro";
+import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   grid?: boolean;
   /** Skip the bottom rail (last section). */
   last?: boolean;
+  /** Extra frame crossings (0–1) besides left/right rails. */
+  markStops?: number[];
   class?: string;
   contentClass?: string;
 }
@@ -24,6 +27,7 @@ const {
   actionLabel,
   grid = false,
   last = false,
+  markStops,
   class: className,
   contentClass,
 } = Astro.props;
@@ -32,12 +36,13 @@ const {
 <section
   id={id}
   class={cn(
-    "scroll-mt-28 py-16 md:py-24",
+    "relative scroll-mt-28 py-16 md:py-24",
     !last && "border-b border-border",
     grid && "bg-grid",
     className,
   )}
 >
+  {!last && <FrameEdgeMarks edge="bottom" stops={markStops} />}
   <Container>
     {
       (eyebrow || title || actionLabel) && (

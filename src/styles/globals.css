@@ -100,14 +100,16 @@
   --content-px-narrow: 24px;
   /* White rim between project-card chrome and its image (matches former p-2) */
   --card-media-inset: 8px;
-  /* Pet column: shared inset from grid lines to image mini-card and text */
+  /* Pet column: shared inset from grid lines to image mini-card (~40px to text) */
   --pet-inset: 40px;
+  /* Clearance between revealed description and the image frame on hover */
+  --pet-reveal-gap: 20px;
   /*
-   * Pet image hover Y shift: md title (text-xl ≈ 1.75lh) + gap-2 + 2 desc
-   * lines (text-base × leading-relaxed) + --pet-inset + slack ≈ 155px.
+   * Pet image Y shift = title + gap-2 + 2 desc lines + gap to frame.
+   * Cell-edge inset comes from --pet-inset on the media cell (not extra pad).
    */
   --pet-shift: calc(
-    1.75 * 1.25rem + 0.5rem + 2 * 1.625 * 1rem + var(--pet-inset) + 1.25rem
+    1.75 * 1.25rem + 0.5rem + 2 * 1.625 * 1rem + var(--pet-reveal-gap)
   );
   /* SiteHeader: py-6 + h-10 control + border-b — keep in sync with SiteHeader.astro */
   --site-header-height: calc(3rem + 2.5rem + 1px);

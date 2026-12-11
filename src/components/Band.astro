@@ -1,5 +1,6 @@
 ---
 import Container from "@/components/Container.astro";
+import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -24,7 +25,9 @@ const borders = {
 } as const;
 ---
 
-<Tag class={cn(borders[border], className)}>
+<Tag class={cn("relative", borders[border], className)}>
+  {border === "bottom" && <FrameEdgeMarks edge="bottom" />}
+  {border === "top" && <FrameEdgeMarks edge="top" />}
   <Container pad="narrow" class={cn("py-8", contentClass)}>
     <slot />
   </Container>

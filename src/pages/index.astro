@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/Container.astro";
 import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
+import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
@@ -27,19 +28,17 @@ const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
 
 /**
- * Square Pet columns (checkerboard hover): col1/3 shift up + reveal bottom,
- * col2 shift down + reveal top. No mid horizontal / text cell.
+ * Square Pet columns (checkerboard hover): col1/3 shift down + reveal top,
+ * col2 shift up + reveal bottom. Same projects L→R.
  */
 const petColumns = [
-  { project: petProjects[0], stack: "media-first" as const },
-  { project: petProjects[1], stack: "copy-first" as const },
-  { project: petProjects[2], stack: "media-first" as const },
+  { project: petProjects[0], stack: "copy-first" as const },
+  { project: petProjects[1], stack: "media-first" as const },
+  { project: petProjects[2], stack: "copy-first" as const },
 ];
 
-/** Outer-box intersection marks (top + bottom × 4 verticals). */
-const petOuterMarks = [0, 1].flatMap((row) =>
-  [0, 1, 2, 3].map((col) => ({ row, col })),
-);
+/** Pet column verticals as frame fractions (plus rails via FrameEdgeMarks). */
+const petColumnStops = [1 / 3, 2 / 3];
 
 /**
  * Seven projects in 2 / 3 / 2 — uneven bento rhythm:
@@ -59,7 +58,8 @@ const projectLayouts = [
 <BaseLayout title={site.title} description={site.description} width="landing">
   <main>
     <!-- Hero -->
-    <section class="border-b border-border py-20 md:py-28">
+    <section class="relative border-b border-border py-20 md:py-28">
+      <FrameEdgeMarks edge="bottom" />
       <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
         <div class="relative z-20 w-full space-y-6">
           <h1 class="text-display text-balance">
@@ -147,8 +147,9 @@ const projectLayouts = [
     <!-- Featured reviews — numbered switcher + centered quote -->
     <section
       id="reviews"
-      class="scroll-mt-28 border-b border-border py-16 md:py-24"
+      class="relative scroll-mt-28 border-b border-border py-16 md:py-24"
     >
+      <FrameEdgeMarks edge="bottom" />
       <Container>
         <ReviewsStories client:visible reviews={reviews} />
       </Container>
@@ -164,8 +165,9 @@ const projectLayouts = [
     <!-- Pet projects — grid flush to frame; L/R pad only on header + captions -->
     <section
       id="pet-projects"
-      class="scroll-mt-28 overflow-visible border-b border-border bg-surface pt-16 md:pt-24"
+      class="relative scroll-mt-28 overflow-visible border-b border-border bg-surface pt-16 md:pt-24"
     >
+      <FrameEdgeMarks edge="bottom" stops={petColumnStops} />
       <Container>
         <div class="mb-10 max-w-2xl space-y-3 md:mb-14">
           <p
@@ -178,20 +180,11 @@ const projectLayouts = [
       </Container>
 
       <!-- Full page-width rule under the header (beyond the content frame). -->
-      <div class="border-t border-border" aria-hidden="true"></div>
+      <div class="relative border-t border-border" aria-hidden="true">
+        <FrameEdgeMarks edge="top" stops={petColumnStops} />
+      </div>
 
       <Container pad={false} class="relative overflow-visible">
-        {/* Outer top/bottom intersection marks */}
-        {
-          petOuterMarks.map(({ row, col }) => (
-            <span
-              aria-hidden="true"
-              class="pointer-events-none absolute z-[2] size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
-              style={`left: ${(col / 3) * 100}%; top: ${row === 0 ? "0%" : "100%"};`}
-            />
-          ))
-        }
-
         {/* Equal square columns; vertical rules only */}
         <div class="relative z-0 grid grid-cols-3 items-stretch overflow-visible">
           {
@@ -217,6 +210,16 @@ const projectLayouts = [
         </div>
       </Container>
     </section>
+
+    <Band contentClass="flex justify-center">
+      <a
+        href="#pet-projects"
+        class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+      >
+        More pet projects
+        <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+      </a>
+    </Band>
 
     <!-- FAQ -->
     <Section

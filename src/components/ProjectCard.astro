@@ -68,20 +68,23 @@ const revealAtBottom = stack === "media-first";
           moves --pet-shift on hover to reveal them.
         */}
         <div class="relative size-full">
+          {/*
+            Text hugs title + 2-line desc. Media --pet-inset ≈ 40px from cell
+            edge; --pet-shift includes --pet-reveal-gap so the frame clears
+            the desc with no overlap.
+          */}
           <div
             class={cn(
               "project-card-reveal pointer-events-none absolute inset-x-0 z-0 flex flex-col gap-2",
-              revealAtBottom
-                ? "bottom-0 pb-(--pet-inset)"
-                : "top-0 pt-(--pet-inset)",
+              revealAtBottom ? "bottom-0" : "top-0",
             )}
           >
             <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
               {title}
             </h3>
             {description && (
-              <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
-                <span class="line-clamp-2">{description}</span>
+              <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+                {description}
               </p>
             )}
           </div>

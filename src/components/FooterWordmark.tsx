@@ -56,7 +56,8 @@ export function FooterWordmark() {
   return (
     <div
       ref={rootRef}
-      className="relative w-full overflow-hidden"
+      // Span from the headline’s left inset out to the right frame rail.
+      className="relative w-[calc(100%+var(--content-px))] overflow-hidden"
       style={{
         height: fontSize
           ? `${fontSize * VISIBLE}px`

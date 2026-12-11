@@ -1,0 +1,644 @@
+---
+/**
+ * Temporary component library for local/debug review of live variants.
+ * Linked from SiteHeader as a muted “Components” debug item — remove both later.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ComponentDemo from "@/components/dev/ComponentDemo.astro";
+import Block from "@/components/Block.astro";
+import Band from "@/components/Band.astro";
+import Section from "@/components/Section.astro";
+import Container from "@/components/Container.astro";
+import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
+import GridSquare from "@/components/GridSquare.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import SocialProof from "@/components/SocialProof.astro";
+import ServiceTags from "@/components/ServiceTags.astro";
+import HeroStack from "@/components/HeroStack.astro";
+import { Experience } from "@/components/Experience";
+import { ReviewsStories } from "@/components/ReviewsStories";
+import { ContactHeadline } from "@/components/ContactHeadline";
+import { FooterWordmark } from "@/components/FooterWordmark";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  experience,
+  petProjects,
+  projects,
+  reviews,
+} from "@/data/home";
+import { ArrowUpRightIcon } from "lucide-react";
+
+const catalog = [
+  { id: "tokens-color", label: "Color tokens" },
+  { id: "tokens-type", label: "Type & eyebrow" },
+  { id: "tokens-space", label: "Spacing tokens" },
+  { id: "block", label: "Block" },
+  { id: "section", label: "Section" },
+  { id: "band", label: "Band" },
+  { id: "marks", label: "GridSquare / FrameEdgeMarks" },
+  { id: "site-header", label: "SiteHeader" },
+  { id: "hero", label: "Hero" },
+  { id: "buttons", label: "Buttons" },
+  { id: "project-card", label: "ProjectCard" },
+  { id: "pet-grid", label: "Pet projects grid" },
+  { id: "reviews", label: "Reviews" },
+  { id: "kind-words", label: "Kind words grid" },
+  { id: "experience", label: "Experience" },
+  { id: "service-tags", label: "ServiceTags" },
+  { id: "social-proof", label: "SocialProof" },
+  { id: "contact-headline", label: "ContactHeadline" },
+  { id: "footer-wordmark", label: "FooterWordmark" },
+] as const;
+
+const workSample = projects[0];
+const petSample = petProjects;
+
+const colorTokens = [
+  "background",
+  "foreground",
+  "surface",
+  "surface-muted",
+  "muted",
+  "muted-foreground",
+  "border",
+  "primary",
+  "primary-foreground",
+  "secondary",
+  "accent",
+  "ink-subtle",
+  "status",
+  "destructive",
+] as const;
+
+const petColumns = [
+  { project: petSample[0], stack: "copy-first" as const },
+  { project: petSample[1], stack: "media-first" as const },
+  { project: petSample[2], stack: "copy-first" as const },
+];
+---
+
+<BaseLayout
+  title="Components · Kate Sosedova"
+  description="Temporary live component library for this portfolio."
+  width="landing"
+>
+  <main>
+    <Block rails marks bottomBorder class="py-12 md:py-16">
+      <Container class="space-y-6">
+        <div class="space-y-3">
+          <p
+            class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+          >
+            Debug
+          </p>
+          <h1 class="text-display text-balance text-foreground">
+            Component library
+          </h1>
+          <p class="max-w-2xl text-lg text-muted-foreground">
+            Live renders of the pieces used on the homepage today. Each block
+            lists its file path and key props. The header “Components” link is
+            temporary — remove it with this page when done.
+          </p>
+        </div>
+
+        <nav
+          aria-label="Component index"
+          class="flex flex-wrap gap-2 border-t border-border pt-6"
+        >
+          {
+            catalog.map((item) => (
+              <a
+                href={`#${item.id}`}
+                class={cn(
+                  buttonVariants({ variant: "soft", size: "sm" }),
+                  "font-mono text-[11px]",
+                )}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </Container>
+    </Block>
+
+    <!-- Color tokens -->
+    <ComponentDemo
+      id="tokens-color"
+      name="Color tokens"
+      path="src/styles/globals.css"
+      props=":root + .dark → @theme inline (--color-*). Swatch rows below show light (default) and dark (.dark)."
+    >
+      <Container class="space-y-8 py-10">
+        <div class="space-y-3">
+          <p class="font-mono text-xs text-muted-foreground uppercase">Light</p>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-7">
+            {
+              colorTokens.map((token) => (
+                <div class="space-y-2">
+                  <div
+                    class="aspect-[4/3] rounded-2xl border border-border shadow-soft"
+                    style={`background: var(--${token})`}
+                  />
+                  <p class="font-mono text-[10px] text-muted-foreground">
+                    --{token}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="dark space-y-3 rounded-2xl border border-border bg-background p-4 text-foreground">
+          <p class="font-mono text-xs text-muted-foreground uppercase">Dark</p>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-7">
+            {
+              colorTokens.map((token) => (
+                <div class="space-y-2">
+                  <div
+                    class="aspect-[4/3] rounded-2xl border border-border shadow-soft"
+                    style={`background: var(--${token})`}
+                  />
+                  <p class="font-mono text-[10px] text-muted-foreground">
+                    --{token}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </Container>
+    </ComponentDemo>
+
+    <!-- Type -->
+    <ComponentDemo
+      id="tokens-type"
+      name="Eyebrow, headings & type scale"
+      path="src/styles/globals.css (+ Section eyebrow markup)"
+      props="text-display / text-title / text-lead / body; eyebrow = font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground"
+    >
+      <Container class="space-y-8 py-10">
+        <div class="space-y-3">
+          <p
+            class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+          >
+            Reviews
+          </p>
+          <h2 class="text-title text-foreground">Section title (text-title)</h2>
+        </div>
+        <h1 class="text-display text-foreground">Display (text-display)</h1>
+        <p class="text-lead text-muted-foreground">
+          Lead copy uses text-lead — supporting sentence under a title.
+        </p>
+        <p class="text-base text-foreground">
+          Body text — default size, foreground on background.
+        </p>
+        <p class="text-sm text-muted-foreground">
+          Small / muted — captions and meta.
+        </p>
+        <p class="font-mono text-xs text-ink-subtle">
+          Mono label — Geist Mono for technical asides.
+        </p>
+      </Container>
+    </ComponentDemo>
+
+    <!-- Spacing -->
+    <ComponentDemo
+      id="tokens-space"
+      name="Spacing tokens"
+      path="src/styles/globals.css"
+      props="--content-px 80 · --content-px-narrow 24 · --frame-max · Band py-8 · Section py-16/md:py-24 · --site-header-height · --sticky-gap-below-menu"
+    >
+      <Container class="space-y-6 py-10">
+        {
+          [
+            { label: "--content-px", varName: "--content-px" },
+            { label: "--content-px-narrow", varName: "--content-px-narrow" },
+            { label: "Band py-8 (32px)", px: "32px" },
+            { label: "Section py-16 (64px)", px: "64px" },
+            { label: "Section md:py-24 (96px)", px: "96px" },
+          ].map((row) => (
+            <div class="flex items-center gap-4">
+              <div
+                class="h-4 bg-primary/80"
+                style={`width: ${"px" in row ? row.px : `var(${row.varName})`}`}
+              />
+              <p class="font-mono text-xs text-muted-foreground">{row.label}</p>
+            </div>
+          ))
+        }
+      </Container>
+    </ComponentDemo>
+
+    <!-- Block -->
+    <ComponentDemo
+      id="block"
+      name="Block"
+      path="src/components/Block.astro"
+      props="rails · marks · markEdge top|bottom|both · markStops · topBorder · bottomBorder · railTone light|dark · background. Note: bleed was reverted — not a current prop."
+    >
+      <div class="space-y-0">
+        <Block rails marks bottomBorder class="py-8">
+          <Container>
+            <p class="text-sm text-foreground">
+              rails + marks + bottomBorder (light)
+            </p>
+          </Container>
+        </Block>
+        <Block rails={false} marks={false} bottomBorder class="py-8">
+          <Container>
+            <p class="text-sm text-foreground">rails off · marks off</p>
+          </Container>
+        </Block>
+        <Block
+          rails
+          marks
+          markEdge="both"
+          bottomBorder
+          railTone="dark"
+          background="bg-background"
+          class="dark py-8 text-foreground"
+        >
+          <Container>
+            <p class="text-sm">
+              dark band · rails · markEdge=&quot;both&quot; (top + bottom squares)
+            </p>
+          </Container>
+        </Block>
+        <Block rails marks bottomBorder background="bg-surface" class="py-16">
+          <Container>
+            <p class="text-sm text-foreground">
+              background=&quot;bg-surface&quot; · py-16 padding
+            </p>
+          </Container>
+        </Block>
+      </div>
+    </ComponentDemo>
+
+    <!-- Section -->
+    <ComponentDemo
+      id="section"
+      name="Section"
+      path="src/components/Section.astro"
+      props="eyebrow · title · actionHref/actionLabel · grid · rails · marks · last · contentClass — wraps Block + Container"
+    >
+      <Section
+        eyebrow="Example"
+        title="Section with rails + header."
+        rails
+        marks
+        contentClass="text-sm text-muted-foreground"
+      >
+        Default rails/marks; py-16 md:py-24 from Section.
+      </Section>
+      <Section
+        eyebrow="Grid"
+        title="Section with soft graph paper."
+        grid
+        rails={false}
+        marks={false}
+        contentClass="text-sm text-muted-foreground"
+      >
+        grid · rails off · marks off (Kind words pattern).
+      </Section>
+    </ComponentDemo>
+
+    <!-- Band -->
+    <ComponentDemo
+      id="band"
+      name="Band"
+      path="src/components/Band.astro"
+      props="border bottom|top|none · rails · marks · contentClass — always py-8, Container pad=narrow"
+    >
+      <Band contentClass="flex justify-center">
+        <a
+          href="#band"
+          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
+        >
+          Default band (rails + bottom marks)
+          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+        </a>
+      </Band>
+      <Band marks={false} contentClass="flex justify-center">
+        <span class="text-sm text-muted-foreground"
+          >marks=false (rails stay; used above the dark footer)</span
+        >
+      </Band>
+    </ComponentDemo>
+
+    <!-- Marks -->
+    <ComponentDemo
+      id="marks"
+      name="GridSquare / FrameEdgeMarks"
+      path="src/components/GridSquare.astro · FrameEdgeMarks.astro"
+      props="FrameEdgeMarks: edge top|bottom · stops number[] (0 and 1 always). GridSquare: absolute size-1.5 bg-border centered on a crossing."
+    >
+      <div class="relative h-24 border-y border-border">
+        <FrameEdgeMarks edge="top" stops={[1 / 3, 2 / 3]} />
+        <FrameEdgeMarks edge="bottom" />
+        <Container class="flex h-full items-center">
+          <p class="text-sm text-muted-foreground">
+            Top marks at 0, ⅓, ⅔, 1 · bottom marks at frame edges only
+          </p>
+        </Container>
+        <div class="pointer-events-none absolute top-1/2 left-1/2">
+          <GridSquare />
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <!-- SiteHeader note — live header is already on the page -->
+    <ComponentDemo
+      id="site-header"
+      name="SiteHeader"
+      path="src/components/SiteHeader.astro"
+      props="Sticky Block: rails · marks · bottomBorder · bg-background/90 backdrop-blur. Nav from site.nav + CV outline button. Temporary Components debug link lives here."
+    >
+      <Container class="py-8">
+        <p class="text-sm text-muted-foreground">
+          The live sticky header at the top of this page is the real
+          <code class="font-mono text-xs">SiteHeader</code>. Scroll to pin it;
+          the muted “Components” item is the temporary debug link.
+        </p>
+      </Container>
+    </ComponentDemo>
+
+    <!-- Hero -->
+    <ComponentDemo
+      id="hero"
+      name="Hero (homepage composition + HeroStack)"
+      path="src/pages/index.astro (hero Block) · src/components/HeroStack.astro"
+      props="Homepage hero is inline Block markup (display + lead). HeroStack = stacked project images (poses). ScatterWorks is the interactive settle — not duplicated here."
+    >
+      <Block rails marks bottomBorder class="py-16">
+        <Container class="grid items-center gap-10 md:grid-cols-2">
+          <div class="space-y-4">
+            <h2 class="text-display text-balance">
+              <span class="block text-muted-foreground">Hey there, I&apos;m Kate 👋🏻</span>
+              <span class="block text-foreground">Product designer for 12+ years</span>
+            </h2>
+            <p class="text-lg text-muted-foreground">
+              Compact hero sample — same type roles as the homepage opener.
+            </p>
+          </div>
+          <HeroStack />
+        </Container>
+      </Block>
+    </ComponentDemo>
+
+    <!-- Buttons -->
+    <ComponentDemo
+      id="buttons"
+      name="Button"
+      path="src/components/ui/button.tsx"
+      props="variant: default|outline|secondary|ghost|soft|menu|link · size: default|sm|lg|icon. Prefer buttonVariants() on <a> for SSR links."
+    >
+      <Container class="flex flex-wrap items-center gap-3 py-10">
+        <Button>Primary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="soft">Soft</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="menu">Menu</Button>
+        <Button variant="link">Link</Button>
+        <Button size="sm" variant="outline">Small</Button>
+        <Button size="lg">Large</Button>
+        <a href="#buttons" class={buttonVariants({ variant: "outline" })}>
+          Anchor + outline
+          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+        </a>
+      </Container>
+    </ComponentDemo>
+
+    <!-- ProjectCard -->
+    <ComponentDemo
+      id="project-card"
+      name="ProjectCard"
+      path="src/components/ProjectCard.astro"
+      props="caption top|bottom (work) · stack copy-first|media-first (pet) · hover media|card · nda · description"
+    >
+      <Container class="grid gap-6 py-10 md:grid-cols-2">
+        <div class="space-y-2">
+          <p class="font-mono text-[11px] text-muted-foreground">
+            work · caption=&quot;bottom&quot;
+          </p>
+          <ProjectCard
+            title={workSample.title}
+            meta={workSample.meta}
+            image={workSample.image}
+            nda={workSample.nda}
+            caption="bottom"
+            class="min-h-[280px]"
+          />
+        </div>
+        <div class="space-y-2">
+          <p class="font-mono text-[11px] text-muted-foreground">
+            work · caption=&quot;top&quot;
+          </p>
+          <ProjectCard
+            title={projects[1].title}
+            meta={projects[1].meta}
+            image={projects[1].image}
+            nda={projects[1].nda}
+            caption="top"
+            class="min-h-[280px]"
+          />
+        </div>
+        <div class="space-y-2">
+          <p class="font-mono text-[11px] text-muted-foreground">
+            pet · stack=&quot;copy-first&quot; · hover=&quot;card&quot;
+          </p>
+          <div class="aspect-square max-w-sm">
+            <ProjectCard
+              title={petSample[0].title}
+              meta={petSample[0].meta}
+              description={petSample[0].description}
+              image={petSample[0].image}
+              href={petSample[0].href}
+              stack="copy-first"
+              hover="card"
+            />
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p class="font-mono text-[11px] text-muted-foreground">
+            pet · stack=&quot;media-first&quot; · hover=&quot;card&quot;
+          </p>
+          <div class="aspect-square max-w-sm">
+            <ProjectCard
+              title={petSample[1].title}
+              meta={petSample[1].meta}
+              description={petSample[1].description}
+              image={petSample[1].image}
+              href={petSample[1].href}
+              stack="media-first"
+              hover="card"
+            />
+          </div>
+        </div>
+      </Container>
+    </ComponentDemo>
+
+    <!-- Pet grid -->
+    <ComponentDemo
+      id="pet-grid"
+      name="Pet projects grid"
+      path="src/pages/index.astro (#pet-projects Block)"
+      props="3-col grid · border-r between cells · markStops [1/3,2/3] · ProjectCard stack checkerboard"
+    >
+      <Block
+        rails
+        marks
+        bottomBorder
+        markStops={[1 / 3, 2 / 3]}
+        background="bg-surface"
+        class="overflow-visible pt-10"
+      >
+        <Container pad={false}>
+          <div class="relative z-0 grid grid-cols-3 items-stretch overflow-visible">
+            {
+              petColumns.map(({ project, stack }, index) => (
+                <div
+                  class={cn(
+                    "relative min-h-0 overflow-visible",
+                    index < petColumns.length - 1 && "border-r border-border",
+                  )}
+                >
+                  <ProjectCard
+                    title={project.title}
+                    meta={project.meta}
+                    description={project.description}
+                    image={project.image}
+                    href={project.href}
+                    stack={stack}
+                    hover="card"
+                  />
+                </div>
+              ))
+            }
+          </div>
+        </Container>
+      </Block>
+    </ComponentDemo>
+
+    <!-- Reviews -->
+    <ComponentDemo
+      id="reviews"
+      name="Reviews (ReviewsStories)"
+      path="src/components/ReviewsStories.tsx"
+      props="reviews[] · client:visible — numbered switcher + centered quote"
+    >
+      <Block rails marks bottomBorder class="py-16">
+        <Container>
+          <ReviewsStories client:visible reviews={reviews} />
+        </Container>
+      </Block>
+    </ComponentDemo>
+
+    <!-- Kind words -->
+    <ComponentDemo
+      id="kind-words"
+      name="Kind words grid block"
+      path="src/pages/index.astro (#thoughts)"
+      props="Block h-[560px] (10×56 cells) · bg-grid · rails={false} · marks={false} · centered eyebrow + text-title"
+    >
+      <Block
+        rails={false}
+        marks={false}
+        bottomBorder
+        background="bg-background bg-grid"
+        class="flex h-[560px] items-center justify-center"
+      >
+        <Container>
+          <div class="space-y-3 text-center">
+            <p
+              class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+            >
+              Reviews
+            </p>
+            <h2 class="text-title text-foreground">
+              Kind words from my colleagues
+            </h2>
+          </div>
+        </Container>
+      </Block>
+    </ComponentDemo>
+
+    <!-- Experience -->
+    <ComponentDemo
+      id="experience"
+      name="Experience timeline"
+      path="src/components/Experience.tsx"
+      props="items · eyebrow · title · client:visible — 12-col scroll-fill (header 5 / entries 7)"
+    >
+      <Section id="experience-demo" rails marks>
+        <Experience client:visible items={experience} />
+      </Section>
+    </ComponentDemo>
+
+    <!-- ServiceTags -->
+    <ComponentDemo
+      id="service-tags"
+      name="ServiceTags"
+      path="src/components/ServiceTags.astro"
+      props="Block rails+marks · bg-surface · marquee of services from home.ts"
+    >
+      <ServiceTags />
+    </ComponentDemo>
+
+    <!-- SocialProof -->
+    <ComponentDemo
+      id="social-proof"
+      name="SocialProof"
+      path="src/components/SocialProof.astro"
+      props="Band with avatars + logo strip · site.clientsLabel"
+    >
+      <SocialProof />
+    </ComponentDemo>
+
+    <!-- ContactHeadline -->
+    <ComponentDemo
+      id="contact-headline"
+      name="ContactHeadline (rotating word)"
+      path="src/components/ContactHeadline.tsx"
+      props="client:visible · WORDS rotation · strut imagine · className"
+    >
+      <Block
+        rails
+        marks
+        bottomBorder
+        railTone="dark"
+        background="bg-background"
+        class="dark py-16 text-foreground"
+      >
+        <Container>
+          <ContactHeadline client:visible />
+        </Container>
+      </Block>
+    </ComponentDemo>
+
+    <!-- FooterWordmark -->
+    <ComponentDemo
+      id="footer-wordmark"
+      name="FooterWordmark"
+      path="src/components/FooterWordmark.tsx"
+      props="client:visible · ink-fit · TEXT_FADE · blur overlays · CROP_NUDGE — needs dark footer + overflow clip"
+    >
+      <Block
+        rails
+        marks
+        markEdge="both"
+        bottomBorder
+        railTone="dark"
+        background="bg-background"
+        class="dark text-foreground"
+      >
+        <div class="overflow-hidden">
+          <Container class="pt-10">
+            <FooterWordmark client:visible />
+          </Container>
+        </div>
+      </Block>
+    </ComponentDemo>
+  </main>
+</BaseLayout>

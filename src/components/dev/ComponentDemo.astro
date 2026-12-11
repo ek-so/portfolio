@@ -1,0 +1,38 @@
+---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  id: string;
+  name: string;
+  path: string;
+  /** Short key-props blurb shown under the path. */
+  props?: string;
+  class?: string;
+}
+
+const { id, name, path, props: propsNote, class: className } = Astro.props;
+---
+
+<section
+  id={id}
+  class={cn("scroll-mt-28 border-b border-border", className)}
+>
+  <div
+    class="border-b border-border bg-surface-muted/60 px-(--content-px-narrow) py-4 md:px-(--content-px)"
+  >
+    <h2 class="font-display text-lg font-medium tracking-tight text-foreground">
+      {name}
+    </h2>
+    <p class="mt-1 font-mono text-xs text-muted-foreground">{path}</p>
+    {
+      propsNote && (
+        <p class="mt-1 font-mono text-[11px] leading-relaxed text-ink-subtle">
+          {propsNote}
+        </p>
+      )
+    }
+  </div>
+  <div class="bg-background bg-grid">
+    <slot />
+  </div>
+</section>

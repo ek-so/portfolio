@@ -19,8 +19,12 @@ import { DownloadIcon } from "lucide-react";
     pad="narrow"
     class="relative flex w-full items-center justify-between gap-4 py-6"
   >
+    {/*
+      Same hash + css scroll-behavior as Works / Experience. /#top so /components
+      (and other pages) still land on the homepage top.
+    */}
     <a
-      href="/"
+      href="/#top"
       class="relative z-10 flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
     >
       <span

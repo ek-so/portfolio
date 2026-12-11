@@ -18,8 +18,8 @@ interface Props {
   /** Where the meta/title reveal sits. Alternates across the grid. */
   caption?: "top" | "bottom";
   /**
-   * Pet Projects: beige fill on hover; image shifts inside a fixed card.
-   * Work stays on the default media hover (inner image + caption).
+   * Pet Projects: slight card lift + mild image tilt; no caption overlay,
+   * no border/shadow change. Work uses default media hover.
    */
   hover?: "media" | "card";
   class?: string;
@@ -138,11 +138,10 @@ const stacked = stack === "media-first" || stack === "copy-first";
       transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
-      background-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
   }
 
-  /* Work: lift + edge polish. Pet keeps the rest edge; hover is fill + image only. */
+  /* Work: lift + edge polish. */
   .project-card[data-hover="media"]:hover {
     transform: translate3d(0, -0.25rem, 0) rotate(0deg);
     border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
@@ -150,9 +149,9 @@ const stacked = stack === "media-first" || stack === "copy-first";
     transition-delay: 220ms;
   }
 
-  /* Pet: white at rest; beige fill on hover; no border/shadow/ring change. */
+  /* Pet (pre-beige): slight lift only — no border/shadow/bg change. */
   .project-card[data-hover="card"]:hover {
-    background-color: var(--surface-muted);
+    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
     transition-delay: 220ms;
   }
 
@@ -207,16 +206,9 @@ const stacked = stack === "media-first" || stack === "copy-first";
       transition-delay: 220ms;
     }
 
-    /* Pet: only the image shifts; copy pane stays put. */
-    .project-card[data-hover="card"][data-stack="media-first"]:hover
-      .project-card-image {
-      transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);
-      transition-delay: 220ms;
-    }
-
-    .project-card[data-hover="card"][data-stack="copy-first"]:hover
-      .project-card-image {
-      transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
+    /* Pet stacked: milder image tilt (pre-beige); copy stays readable. */
+    .project-card[data-hover="card"]:hover .project-card-image {
+      transform: translate3d(0.75rem, -0.75rem, 0) rotate(2deg);
       transition-delay: 220ms;
     }
   }

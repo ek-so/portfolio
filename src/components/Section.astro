@@ -19,6 +19,8 @@ interface Props {
   marks?: boolean;
   /** Extra frame crossings (0–1) besides left/right rails. */
   markStops?: number[];
+  /** Full-bleed background; content stays in Container. */
+  bleed?: boolean;
   class?: string;
   contentClass?: string;
 }
@@ -34,6 +36,7 @@ const {
   rails = true,
   marks = true,
   markStops,
+  bleed = false,
   class: className,
   contentClass,
 } = Astro.props;
@@ -45,6 +48,7 @@ const {
   marks={!last && marks}
   bottomBorder={!last}
   markStops={markStops}
+  bleed={bleed}
   background={grid ? "bg-background bg-grid" : undefined}
   class={cn("scroll-mt-28 py-16 md:py-24", className)}
 >

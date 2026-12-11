@@ -28,7 +28,7 @@ type ExperienceProps = {
 export function Experience({
   items,
   eyebrow = "Experience",
-  title = "Where I've worked",
+  title = "Where I worked",
   className,
 }: ExperienceProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -139,7 +139,7 @@ export function Experience({
         >
           {eyebrow}
         </p>
-        {title && <h2 className="text-title text-foreground">{title}</h2>}
+        {title && <h2 className="text-display text-foreground">{title}</h2>}
       </div>
 
       {/* Line between 5 | 7: first square → last */}

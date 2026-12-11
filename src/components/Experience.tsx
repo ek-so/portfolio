@@ -186,7 +186,7 @@ export function Experience({
               >
                 {item.dates}
               </p>
-              <h3 className="mt-2 font-display text-xl font-medium tracking-[-0.03em] text-foreground md:text-2xl">
+              <h3 className="mt-2 font-display text-xl font-medium tracking-tight text-foreground md:text-2xl">
                 <a
                   href={item.href}
                   {...(item.href !== "#"

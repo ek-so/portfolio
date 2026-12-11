@@ -63,8 +63,6 @@ All tokens live in `src/styles/globals.css`:
 
 Change a value there and every component follows. Add a new token in both places to get a utility for it.
 
-**Type:** body, nav, and UI use Geist (`@fontsource-variable/geist`). Headings / display (`font-display`, `text-display`, `text-title`) use [Switzer](https://www.fontshare.com/fonts/switzer) Medium (500) self-hosted at `public/fonts/Switzer-Medium.woff2`, with ≈ `-0.03em` tracking. Mono labels use Geist Mono.
-
 ## Adding a case study
 
 ```

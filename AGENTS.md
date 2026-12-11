@@ -30,7 +30,6 @@ Use pnpm only. Don't add npm or yarn lockfiles.
 | Site metadata | `src/config/site.ts` |
 | Homepage content | `src/data/home.ts` (not in components) |
 | Design tokens | `src/styles/globals.css` only |
-| Heading font | Switzer Medium self-hosted in `public/fonts/` (body/nav stay Geist) |
 | Case studies | `src/content/case-studies/<slug>/index.mdx`, images in the same folder |
 | Content schemas | `src/content.config.ts` |
 

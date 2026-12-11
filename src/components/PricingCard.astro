@@ -33,7 +33,7 @@ const {
 >
   <div class="space-y-3">
     <div class="flex items-center justify-between gap-3">
-      <h3 class="font-display text-xl font-medium tracking-[-0.03em]">{name}</h3>
+      <h3 class="font-display text-xl font-semibold tracking-tight">{name}</h3>
       {
         featured && (
           <span class="rounded-pill bg-primary-foreground/10 px-3 py-1 text-xs font-medium">
@@ -48,7 +48,7 @@ const {
   </div>
 
   <div class="flex items-end gap-1">
-    <p class="font-display text-4xl font-medium tracking-[-0.03em] md:text-5xl">{price}</p>
+    <p class="font-display text-4xl tracking-tight md:text-5xl">{price}</p>
     {
       period && (
         <p class={cn("pb-1 text-sm", featured ? "text-primary-foreground/70" : "text-muted-foreground")}>

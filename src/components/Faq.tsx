@@ -23,7 +23,7 @@ export function Faq({ items }: FaqProps) {
     >
       {items.map((item, index) => (
         <AccordionItem key={item.question} value={`item-${index}`}>
-          <AccordionTrigger className="py-5 text-left font-display text-base font-medium tracking-[-0.03em] hover:no-underline md:text-lg">
+          <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight hover:no-underline md:text-lg">
             <span className="flex items-start gap-4">
               <span className="font-mono text-xs text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}

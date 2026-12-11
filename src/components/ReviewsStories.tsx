@@ -155,7 +155,7 @@ export function ReviewsStories({
           style={{ transitionDuration: `${FADE_MS}ms` }}
           aria-live="polite"
         >
-          <blockquote className="font-display text-xl leading-snug tracking-[-0.03em] text-foreground md:text-2xl">
+          <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
             {active.body}
           </blockquote>
           <figcaption className="flex items-center gap-3 text-left">

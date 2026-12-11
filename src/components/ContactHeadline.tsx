@@ -10,9 +10,10 @@ type ContactHeadlineProps = {
 };
 
 /**
- * Contact CTA: “Let's {word} incredible things together”
- * with a blur/slide word swap. Width reserved for the widest word;
- * a shared grid cell keeps the slot on the same baseline as neighbors.
+ * Contact CTA — two forced lines:
+ *   1. “Let's {word}” (white)
+ *   2. “incredible things together” (muted grey)
+ * Rotating verb with blur/slide; width reserved for the widest word.
  */
 export function ContactHeadline({ className }: ContactHeadlineProps) {
   const [index, setIndex] = React.useState(0);
@@ -76,37 +77,38 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
   const strut = WORDS.reduce((a, b) => (a.length >= b.length ? a : b));
 
   return (
-    <h2 className={cn("text-display text-balance", className)}>
-      <span className="text-foreground">Let&apos;s </span>
-      <span
-        className="relative inline-grid align-baseline overflow-hidden whitespace-nowrap text-foreground"
-        style={slotWidth ? { width: slotWidth } : undefined}
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {/* In-flow strut: same grid cell → identical baseline/metrics */}
-        <span className="invisible col-start-1 row-start-1" aria-hidden="true">
-          {strut}
-        </span>
-
-        {outgoing && animating && !reduceMotion && (
-          <span className="contact-word-out col-start-1 row-start-1">
-            {outgoing}
-          </span>
-        )}
+    <h2 className={cn("text-display", className)}>
+      <span className="block text-foreground">
+        Let&apos;s{" "}
         <span
-          key={current}
-          className={cn(
-            "col-start-1 row-start-1",
-            !reduceMotion && animating && "contact-word-in",
-          )}
+          className="relative inline-grid align-baseline overflow-hidden whitespace-nowrap"
+          style={slotWidth ? { width: slotWidth } : undefined}
+          aria-live="polite"
+          aria-atomic="true"
         >
-          {current}
+          {/* In-flow strut: same grid cell → identical baseline/metrics */}
+          <span className="invisible col-start-1 row-start-1" aria-hidden="true">
+            {strut}
+          </span>
+
+          {outgoing && animating && !reduceMotion && (
+            <span className="contact-word-out col-start-1 row-start-1">
+              {outgoing}
+            </span>
+          )}
+          <span
+            key={current}
+            className={cn(
+              "col-start-1 row-start-1",
+              !reduceMotion && animating && "contact-word-in",
+            )}
+          >
+            {current}
+          </span>
         </span>
       </span>
       {/* ~58% L muted grey on dark — mix keeps it on tokens, not a raw hex */}
-      <span className="text-[color-mix(in_oklab,var(--foreground)_58%,var(--background))]">
-        {" "}
+      <span className="block text-[color-mix(in_oklab,var(--foreground)_58%,var(--background))]">
         incredible things together
       </span>
 

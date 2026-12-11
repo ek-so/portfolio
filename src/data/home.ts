@@ -205,6 +205,8 @@ export const petProjects = [
   {
     title: "AI sketch companion",
     meta: "Side project · Prototype",
+    description:
+      "A lightweight prototype for turning rough sketches into structured UI flows with AI.",
     image:
       "https://framerusercontent.com/images/cQfA33T7as5MqfqhBJPY4aeDKA.png?width=1800&height=1140",
     href: "https://github.com/ek-so",
@@ -212,6 +214,8 @@ export const petProjects = [
   {
     title: "Weekend UI experiments",
     meta: "Figma · Exploration",
+    description:
+      "Small Figma explorations testing layout systems, motion, and interaction patterns.",
     image:
       "https://framerusercontent.com/images/Hqc0p0fEZXsJq84tNdbjqxVrs.png?width=1800&height=1140",
     href: "https://www.figma.com/@ekso",
@@ -219,6 +223,8 @@ export const petProjects = [
   {
     title: "Craft & motion studies",
     meta: "Personal · Motion",
+    description:
+      "Personal motion and craft studies — short loops exploring timing, weight, and detail.",
     image:
       "https://framerusercontent.com/images/IFxv0AG0C9jWa09RtK6KNPAKc30.png?width=1800&height=1140",
     href: "https://dribbble.com/ekso",

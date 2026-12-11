@@ -26,15 +26,29 @@ import { cn } from "@/lib/utils";
 const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
 
-/** 2×3 pet grid — images at (1,1), (1,3), (2,2); others empty. */
-const petGridCells = [
-  petProjects[0],
-  null,
-  petProjects[1],
-  null,
-  petProjects[2],
-  null,
-] as const;
+/**
+ * 2×3 checkerboard:
+ * [img0] [text1] [img2]
+ * [text0] [img1] [text2]
+ * Text sits with its image (under / above / under).
+ */
+type PetCell =
+  | { kind: "image"; project: (typeof petProjects)[number] }
+  | { kind: "text"; project: (typeof petProjects)[number]; align: "start" | "end" };
+
+const petGridCells: PetCell[] = [
+  { kind: "image", project: petProjects[0] },
+  { kind: "text", project: petProjects[1], align: "end" },
+  { kind: "image", project: petProjects[2] },
+  { kind: "text", project: petProjects[0], align: "start" },
+  { kind: "image", project: petProjects[1] },
+  { kind: "text", project: petProjects[2], align: "start" },
+];
+
+/** Intersection markers for a 2×3 grid: 4 vertical × 3 horizontal = 12. */
+const petGridMarks = Array.from({ length: 3 }, (_, row) =>
+  Array.from({ length: 4 }, (_, col) => ({ row, col })),
+).flat();
 
 /**
  * Seven projects in 2 / 3 / 2 — uneven bento rhythm:
@@ -156,7 +170,7 @@ const projectLayouts = [
       <Experience client:visible items={experience} />
     </Section>
 
-    <!-- Pet projects — 2×3 equal cells, site border color -->
+    <!-- Pet projects — inset 2×3 grid, corner markers, checkerboard image/text -->
     <section
       id="pet-projects"
       class="scroll-mt-28 border-b border-border bg-surface py-16 md:py-24"
@@ -170,41 +184,70 @@ const projectLayouts = [
           </p>
           <h2 class="text-title text-foreground">Things I build on the side.</h2>
         </div>
-      </Container>
-      <div class="grid grid-cols-3 grid-rows-2 border-t border-border">
-        {
-          petGridCells.map((project, index) => {
-            const col = index % 3;
-            const row = Math.floor(index / 3);
-            return (
-              <div
-                class={cn(
-                  "relative min-h-40 overflow-hidden md:min-h-56 lg:min-h-64",
-                  col < 2 && "border-r border-border",
-                  row === 0 && "border-b border-border",
-                )}
-              >
-                {project && (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="absolute inset-0 block"
-                    aria-label={project.title}
+
+        <div class="relative">
+          <div class="grid grid-cols-3 grid-rows-2 border border-border">
+            {
+              petGridCells.map((cell, index) => {
+                const col = index % 3;
+                const row = Math.floor(index / 3);
+                return (
+                  <div
+                    class={cn(
+                      "relative min-h-40 md:min-h-56 lg:min-h-64",
+                      col < 2 && "border-r border-border",
+                      row === 0 && "border-b border-border",
+                    )}
                   >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      class="size-full object-cover"
-                      loading="lazy"
-                    />
-                  </a>
-                )}
-              </div>
-            );
-          })
-        }
-      </div>
+                    {cell.kind === "image" ? (
+                      <a
+                        href={cell.project.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="absolute inset-0 block overflow-hidden"
+                        aria-label={cell.project.title}
+                      >
+                        <img
+                          src={cell.project.image}
+                          alt={cell.project.title}
+                          class="size-full object-cover"
+                          loading="lazy"
+                        />
+                      </a>
+                    ) : (
+                      <div
+                        class={cn(
+                          "flex h-full flex-col gap-2 p-5 md:gap-3 md:p-6",
+                          cell.align === "end"
+                            ? "justify-end"
+                            : "justify-start",
+                        )}
+                      >
+                        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
+                          {cell.project.title}
+                        </h3>
+                        <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
+                          {cell.project.description}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            }
+          </div>
+
+          {
+            petGridMarks.map(({ row, col }) => (
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
+                style={`left: ${(col / 3) * 100}%; top: ${(row / 2) * 100}%;`}
+              />
+            ))
+          }
+        </div>
+      </Container>
     </section>
 
     <!-- FAQ -->

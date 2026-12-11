@@ -142,7 +142,7 @@ export function Experience({
         {title && <h2 className="text-title text-foreground">{title}</h2>}
       </div>
 
-      {/* Line between 5 | 7: first circle → last */}
+      {/* Line between 5 | 7: first square → last */}
       <div
         ref={trackRef}
         className="pointer-events-none absolute left-4 w-[1.5px] bg-border md:left-[calc(5/12*100%)] md:-translate-x-1/2"
@@ -169,7 +169,7 @@ export function Experience({
                   nodeRefs.current[i] = el;
                 }}
                 className={cn(
-                  "absolute top-[0.2rem] left-4 size-2.5 -translate-x-1/2 rounded-full border-[1.5px] transition-colors duration-300 md:left-0 md:-translate-x-1/2",
+                  "absolute top-[0.2rem] left-4 size-2.5 -translate-x-1/2 rounded-none border-[1.5px] transition-colors duration-300 md:left-0 md:-translate-x-1/2",
                   active
                     ? "border-foreground bg-foreground"
                     : "border-border bg-background",

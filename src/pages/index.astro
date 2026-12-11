@@ -252,12 +252,12 @@ const projectLayouts = [
       }
     </Section>
 
-    <!-- Contact + footer: dark band; rails + marks off. -->
+    <!-- Contact + footer: dark band; rails + marks on (Thoughts stays off). -->
     <Block
       as="footer"
       id="contact"
-      rails={false}
-      marks={false}
+      rails
+      marks
       bottomBorder
       railTone="dark"
       background="bg-background"
@@ -268,7 +268,7 @@ const projectLayouts = [
         <p
           class="mt-6 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8 md:text-sm"
         >
-          🤍 Made with love in 2027 by Kate and agents
+          ❤️ Made with love in 2027 by Kate and agents
         </p>
         <div class="mt-24">
           <FooterWordmark client:visible />

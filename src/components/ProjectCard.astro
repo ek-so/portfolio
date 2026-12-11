@@ -18,8 +18,8 @@ interface Props {
   /** Where the meta/title reveal sits. Alternates across the grid. */
   caption?: "top" | "bottom";
   /**
-   * Pet Projects: beige fill on hover; image shifts inside a fixed card.
-   * Work stays on the default media hover (inner image + caption).
+   * Pet Projects: beige fills the outer grid cell; only the outlined image
+   * mini-card moves. Work stays on the default media hover.
    */
   hover?: "media" | "card";
   class?: string;
@@ -48,10 +48,10 @@ const stacked = stack === "media-first" || stack === "copy-first";
   data-stack={stack}
   data-hover={hover}
   class={cn(
-    "project-card group flex min-h-0 min-w-0 flex-col overflow-hidden rounded-4xl border border-border/70 bg-surface",
+    "project-card group flex min-h-0 min-w-0 flex-col bg-surface",
     stacked
-      ? null
-      : "p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+      ? "overflow-hidden"
+      : "overflow-hidden rounded-4xl border border-border/70 p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
     className,
   )}
 >
@@ -70,43 +70,69 @@ const stacked = stack === "media-first" || stack === "copy-first";
     )
   }
 
-  <div class="relative min-h-0 flex-1 overflow-hidden">
-    {
-      image ? (
-        <img
-          src={image}
-          alt={title}
-          class={cn(
-            "project-card-image absolute object-cover",
-            mediaRadius,
-            stacked
-              ? "inset-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]"
-              : "inset-0 size-full",
-          )}
-        />
-      ) : (
-        <div
-          class={cn(
-            "project-card-image absolute bg-muted",
-            mediaRadius,
-            stacked
-              ? "inset-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]"
-              : "inset-0 size-full",
-          )}
-        />
-      )
-    }
+  {
+    stacked ? (
+      <div class="relative min-h-0 flex-1 overflow-hidden p-4 md:p-5">
+        {/* Outlined image mini-card — keeps surface; only this moves on hover */}
+        <div class="project-card-image relative size-full overflow-hidden rounded-4xl border border-border/70 bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.03)]">
+          {
+            image ? (
+              <img
+                src={image}
+                alt={title}
+                class={cn(
+                  "absolute inset-(--card-media-inset) object-cover",
+                  mediaRadius,
+                )}
+              />
+            ) : (
+              <div
+                class={cn(
+                  "absolute inset-(--card-media-inset) bg-muted",
+                  mediaRadius,
+                )}
+              />
+            )
+          }
+          {
+            nda && (
+              <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+                NDA
+              </span>
+            )
+          }
+        </div>
+      </div>
+    ) : (
+      <div class="relative min-h-0 flex-1">
+        {
+          image ? (
+            <img
+              src={image}
+              alt={title}
+              class={cn(
+                "project-card-image absolute inset-0 size-full object-cover",
+                mediaRadius,
+              )}
+            />
+          ) : (
+            <div
+              class={cn(
+                "project-card-image absolute inset-0 bg-muted",
+                mediaRadius,
+              )}
+            />
+          )
+        }
 
-    {
-      nda && (
-        <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
-          NDA
-        </span>
-      )
-    }
+        {
+          nda && (
+            <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+              NDA
+            </span>
+          )
+        }
 
-    {
-      !stacked && (
         <div
           class={cn(
             "project-card-caption absolute inset-x-0 z-10 px-5 py-4",
@@ -118,9 +144,9 @@ const stacked = stack === "media-first" || stack === "copy-first";
             {title}
           </h3>
         </div>
-      )
-    }
-  </div>
+      </div>
+    )
+  }
 
   {
     stacked && stack === "media-first" && (
@@ -158,7 +184,10 @@ const stacked = stack === "media-first" || stack === "copy-first";
     transition-delay: 220ms;
   }
 
-  /* Pet: white at rest; beige fill on hover; card chrome stays put. */
+  /*
+   * Pet: beige fills the outer grid-cell box (this link). The outlined image
+   * mini-card (.project-card-image) keeps its own surface and only moves.
+   */
   .project-card[data-hover="card"]:hover {
     background-color: var(--surface-muted);
     transition-delay: 220ms;
@@ -213,7 +242,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
       transition-delay: 220ms;
     }
 
-    /* Pet: only the image shifts; text + card stay put. */
+    /* Pet: only the outlined image mini-card moves. */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {
       transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);

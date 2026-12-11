@@ -212,11 +212,11 @@ const projectLayouts = [
           ))
         }
 
-        {/* One card per column, spanning both row cells */}
+        {/* One flush column block per project — grid lines are the outer box */}
         <div class="relative z-0 grid grid-cols-3">
           {
             petColumns.map(({ project, stack }) => (
-              <div class="min-h-80 p-4 md:min-h-[28rem] md:p-5 lg:min-h-[32rem]">
+              <div class="min-h-80 md:min-h-[28rem] lg:min-h-[32rem]">
                 <ProjectCard
                   title={project.title}
                   meta={project.meta}

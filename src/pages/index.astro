@@ -236,6 +236,8 @@ const projectLayouts = [
     </Section>
 
     <!-- Contact + footer: one tall dark band, soft rails, progressive KATE -->
+    <!-- overflow-hidden: only this dark block may crop the wordmark (bottom).
+         Sides/top of the mark keep a halo inside the pad; do not clip elsewhere. -->
     <footer
       id="contact"
       class="dark relative scroll-mt-28 overflow-hidden border-b border-border bg-background text-foreground"
@@ -245,6 +247,11 @@ const projectLayouts = [
       <Container class="flex min-h-[min(70vh,40rem)] flex-col pt-20 md:min-h-[36rem] md:pt-28">
         <ContactHeadline client:visible />
         <div class="mt-auto">
+          <p
+            class="mb-5 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mb-6 md:text-sm"
+          >
+            © Made with love in 2027
+          </p>
           <FooterWordmark client:visible />
         </div>
       </Container>

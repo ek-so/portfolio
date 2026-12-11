@@ -21,14 +21,14 @@ type ExperienceProps = {
 };
 
 /**
- * 12-col layout: header 5 cols, entries/timeline 7 cols.
- * Line sits between columns and fills on scroll from the first circle.
+ * 12-col layout: header left half (6), entries right half (6).
+ * Timeline + squares sit on the horizontal center; fills on scroll.
  * “Experience” eyebrow top aligns with the first years label.
  */
 export function Experience({
   items,
   eyebrow = "Experience",
-  title = "Where I've worked",
+  title = "Where I worked",
   className,
 }: ExperienceProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -131,21 +131,23 @@ export function Experience({
         className,
       )}
     >
-      {/* Left — 5 of 12; sticky within this section only (not viewport-fixed) */}
-      <div className="max-w-md space-y-3 md:sticky md:top-[calc(var(--site-header-height)+var(--sticky-gap-below-menu))] md:col-span-5 md:self-start md:pr-10">
+      {/* Left half — sticky within this section only (not viewport-fixed) */}
+      <div className="min-w-0 space-y-3 md:sticky md:top-[calc(var(--site-header-height)+var(--sticky-gap-below-menu))] md:col-span-6 md:self-start md:pr-10">
         <p
           ref={eyebrowRef}
           className="font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase"
         >
           {eyebrow}
         </p>
-        {title && <h2 className="text-title text-foreground">{title}</h2>}
+        {title && (
+          <h2 className="text-display text-pretty text-foreground">{title}</h2>
+        )}
       </div>
 
-      {/* Line between 5 | 7: first square → last */}
+      {/* Center line: first square → last */}
       <div
         ref={trackRef}
-        className="pointer-events-none absolute left-4 w-[1.5px] bg-border md:left-[calc(5/12*100%)] md:-translate-x-1/2"
+        className="pointer-events-none absolute left-4 w-[1.5px] bg-border md:left-1/2 md:-translate-x-1/2"
         style={{ top: trackBox.top, height: trackBox.height }}
         aria-hidden="true"
       >
@@ -155,8 +157,8 @@ export function Experience({
         />
       </div>
 
-      {/* Right — 7 of 12 */}
-      <ol className="relative flex flex-col gap-12 md:col-span-7 md:gap-16">
+      {/* Right half — entries start just right of the center line */}
+      <ol className="relative flex flex-col gap-12 md:col-span-6 md:gap-16">
         {items.map((item, i) => {
           const active = i < activeCount;
           return (

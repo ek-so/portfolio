@@ -106,6 +106,18 @@ export const reviews = [
     avatar:
       "https://framerusercontent.com/images/I9DEuJNtFdAeMx0mV51PqW4fYM.jpeg?width=100&height=100",
   },
+  {
+    body: "Kate brings calm clarity to messy product problems. She partners closely with engineering, asks the right questions early, and ships interfaces that feel obvious once you see them. A rare mix of craft and product sense.",
+    role: "Engineering Manager",
+    company: "Elastic",
+    avatar: "/placeholders/avatar-1.jpg",
+  },
+  {
+    body: "I’ve worked with many designers; Kate stands out for how quickly she turns research into decisive UI. Stakeholders trusted her judgment, and the team moved faster because of it.",
+    role: "Product Lead",
+    company: "Redmadrobot",
+    avatar: "/placeholders/avatar-2.jpg",
+  },
 ] as const;
 
 /** Same “More on Linkedin” target as ekso.framer.website testimonials. */
@@ -231,31 +243,26 @@ export const petProjects = [
   },
 ] as const;
 
-export const faqs = [
+/** Placeholder writing / notes for the Thoughts section. */
+export const thoughts = [
   {
-    question: "How long does a typical project take to complete?",
-    answer:
-      "Project timelines vary based on complexity. A simple project might take 2–3 weeks, while more comprehensive designs can take 1–2 months. I will provide a specific estimate after our initial consultation.",
+    title: "Designing with agents in the loop",
+    date: "Dec 2026",
+    excerpt:
+      "Notes on pairing with AI on real product work — where it helps, where it gets in the way, and how to keep craft in the process.",
   },
   {
-    question: "Can you work with my existing brand and designs?",
-    answer:
-      "Absolutely. I'm experienced in working with established brands. I will ensure all new designs align with your existing identity and style.",
+    title: "Small systems that scale",
+    date: "Nov 2026",
+    excerpt:
+      "Why tight tokens, boring components, and a clear content model beat one-off hero layouts when a portfolio has to grow.",
   },
   {
-    question: "What makes your design process unique?",
-    answer:
-      "My process stands out due to a collaborative approach. I involve you at every stage, ensuring the final product reflects your vision while benefiting from my expertise.",
-  },
-  {
-    question: "Do you offer ongoing support after the project is completed?",
-    answer:
-      "Yes. This includes minor adjustments and answering questions about your new designs for up to 30 days after delivery. Longer support can be discussed as a retainer.",
-  },
-  {
-    question: "How do you handle confidentiality and intellectual property rights?",
-    answer:
-      "All client information and project details are kept confidential. Upon project completion, you own full intellectual property rights to the final designs.",
+    title: "Motion as hierarchy",
+    date: "Oct 2026",
+    excerpt:
+      "A few rules for scroll and hover that create presence without noise — and when to leave the page still.",
   },
 ] as const;
+
 

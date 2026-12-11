@@ -1,0 +1,34 @@
+---
+import GridSquare from "@/components/GridSquare.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Which edge of the parent holds the horizontal rule. */
+  edge: "top" | "bottom";
+  /**
+   * Extra crossings as 0–1 fractions between the frame edges
+   * (e.g. Pet column lines at 1/3 and 2/3). Frame edges (0 and 1) always included.
+   */
+  stops?: number[];
+  class?: string;
+}
+
+const { edge, stops = [], class: className } = Astro.props;
+
+const xs = [...new Set([0, ...stops, 1])].sort((a, b) => a - b);
+---
+
+<div
+  aria-hidden="true"
+  class={cn(
+    "pointer-events-none absolute inset-x-0 z-[2] mx-auto h-0 w-full max-w-(--frame-max)",
+    edge === "top" ? "top-0" : "bottom-0",
+    className,
+  )}
+>
+  {
+    xs.map((x) => (
+      <GridSquare style={`left: ${x * 100}%; top: 0;`} />
+    ))
+  }
+</div>

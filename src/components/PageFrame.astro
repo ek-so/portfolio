@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils";
 
 interface Props {
-  /** `landing` = 1400px. `reading` = 1000px. Sets content width + vertical notebook rails. */
+  /** `landing` = 1400px. `reading` = 1000px. Sets content width via `--frame-max`. */
   width?: "landing" | "reading";
   class?: string;
 }
@@ -14,30 +14,19 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
 
 <!--
   Notebook page: one continuous paper colour.
-  Header stays outside #page-elastic so overscroll rubber-banding
-  only moves the content (+ scatter cards) below.
+  Vertical rails are owned by each Block (not drawn globally), so Thoughts /
+  footer can turn them off without covering a page-wide line.
+  Header stays outside #page-elastic so overscroll only moves content below.
 -->
 <div
+  id="top"
   class={cn("relative min-h-dvh w-full bg-background", className)}
   style={`--frame-max: ${frameMax}`}
 >
-  <!--
-    Above the sticky header (z-50) so the notebook rails run continuous
-    full height and cross the menu; pointer-events-none keeps nav clickable.
-  -->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-y-0 left-1/2 z-60 w-full max-w-(--frame-max) -translate-x-1/2 border-x border-border"
-  >
-  </div>
-
   <!-- Sticky needs a tall ancestor — keep header a direct child of this frame. -->
   <slot name="header" />
 
-  <div
-    id="page-elastic"
-    class="relative z-0 will-change-transform"
-  >
+  <div id="page-elastic" class="relative will-change-transform">
     <slot />
   </div>
 </div>

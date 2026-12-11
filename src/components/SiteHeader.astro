@@ -1,20 +1,31 @@
 ---
+import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { DownloadIcon } from "lucide-react";
+
+/** Same in-page hash style as site.nav on home; absolute /#top from other routes. */
+const onHome =
+  Astro.url.pathname === "/" || Astro.url.pathname === "";
+const logoHref = onHome ? "#top" : "/#top";
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md"
+<Block
+  as="header"
+  rails
+  marks
+  bottomBorder
+  background="bg-background/90"
+  class="sticky top-0 z-50 backdrop-blur-md"
 >
   <Container
     pad="narrow"
     class="relative flex w-full items-center justify-between gap-4 py-6"
   >
     <a
-      href="/"
+      href={logoHref}
       class="relative z-10 flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
     >
       <span
@@ -40,6 +51,16 @@ import { DownloadIcon } from "lucide-react";
             </a>
           ))
         }
+        {/* TEMPORARY debug link — remove with /components when the library is done. */}
+        <a
+          href="/components"
+          class={cn(
+            buttonVariants({ variant: "menu", size: "sm" }),
+            "text-muted-foreground/70",
+          )}
+        >
+          Components
+        </a>
       </nav>
 
       <a
@@ -52,4 +73,4 @@ import { DownloadIcon } from "lucide-react";
       </a>
     </div>
   </Container>
-</header>
+</Block>

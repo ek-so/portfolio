@@ -1,0 +1,23 @@
+---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className, style } = Astro.props;
+---
+
+<!--
+  Shared notebook intersection mark: sits on a horizontal × vertical crossing.
+  Parent positions with left/top; this centers on that point.
+-->
+<span
+  aria-hidden="true"
+  class={cn(
+    "pointer-events-none absolute z-[2] size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border",
+    className,
+  )}
+  style={style}
+></span>

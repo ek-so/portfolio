@@ -6,17 +6,22 @@ interface Props {
   meta: string;
   image?: string;
   href?: string;
-  /** Optional body copy for stacked pet-project cards. */
+  /** Body copy revealed under the Pet image on hover. */
   description?: string;
   /**
-   * Stacked layout spanning a column: media then copy, or copy then media.
-   * When set, title/description render in the copy pane (not as a hover overlay).
+   * Pet square card: media-first → image shifts up / copy reveals at bottom;
+   * copy-first → image shifts down / copy reveals at top (checkerboard).
    */
   stack?: "media-first" | "copy-first";
   /** Show a small NDA badge on the media (from ekso). */
   nda?: boolean;
-  /** Where the meta/title reveal sits. Alternates across the grid. */
+  /** Where the meta/title reveal sits. Alternates across the Work grid. */
   caption?: "top" | "bottom";
+  /**
+   * Pet Projects: beige fills the square cell on hover; outlined image frame moves.
+   * Work stays on the default media hover.
+   */
+  hover?: "media" | "card";
   class?: string;
 }
 
@@ -29,69 +34,131 @@ const {
   stack,
   nda = false,
   caption = "bottom",
+  hover = "media",
   class: className,
 } = Astro.props;
 
+/** Same radius Work uses for the photo inside the 8px chrome. */
 const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
+/**
+ * Work media chrome — border / radius / shadow / 8px pad.
+ */
+const mediaCardChrome =
+  "overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]";
 const stacked = stack === "media-first" || stack === "copy-first";
+const revealAtBottom = stack === "media-first";
 ---
 
 <a
   href={href}
   data-caption={stacked ? undefined : caption}
   data-stack={stack}
+  data-hover={hover}
   class={cn(
-    "project-card group flex min-h-0 min-w-0 flex-col overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]",
+    "project-card group flex min-h-0 min-w-0 flex-col bg-surface",
+    stacked ? "overflow-visible" : cn("overflow-hidden", mediaCardChrome),
     className,
   )}
 >
   {
-    stacked && stack === "copy-first" && (
-      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 px-4 py-5 md:gap-3 md:px-5 md:py-6">
-        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
-          {title}
-        </h3>
-        {description && (
-          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
-            {description}
-          </p>
-        )}
+    stacked ? (
+      <div class="project-card-media relative aspect-square w-full overflow-visible p-(--pet-inset)">
+        {/*
+          Square cell: title + description under the image (z-0); image on top
+          moves --pet-shift on hover to reveal them.
+        */}
+        <div class="relative size-full">
+          {/*
+            Text hugs title + 2-line desc. Media --pet-inset ≈ 40px from cell
+            edge; --pet-shift includes --pet-reveal-gap so the frame clears
+            the desc with no overlap.
+          */}
+          <div
+            class={cn(
+              "project-card-reveal pointer-events-none absolute inset-x-0 z-0 flex flex-col gap-2 p-(--pet-reveal-pad)",
+              revealAtBottom ? "bottom-0" : "top-0",
+            )}
+          >
+            <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
+              {title}
+            </h3>
+            {description && (
+              <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+                {description}
+              </p>
+            )}
+          </div>
+          {/*
+            Same outlined frame as Work (mediaCardChrome). Whole frame moves on
+            hover; no caption overlay inside.
+          */}
+          <div
+            class={cn(
+              "project-card-image relative z-[1] flex size-full min-h-0 flex-col",
+              mediaCardChrome,
+            )}
+          >
+            <div class="relative min-h-0 flex-1">
+              {
+                image ? (
+                  <img
+                    src={image}
+                    alt={title}
+                    class={cn(
+                      "absolute inset-0 size-full object-cover",
+                      mediaRadius,
+                    )}
+                  />
+                ) : (
+                  <div
+                    class={cn(
+                      "absolute inset-0 size-full bg-muted",
+                      mediaRadius,
+                    )}
+                  />
+                )
+              }
+              {
+                nda && (
+                  <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+                    NDA
+                  </span>
+                )
+              }
+            </div>
+          </div>
+        </div>
       </div>
-    )
-  }
+    ) : (
+      <div class="relative min-h-0 flex-1">
+        {
+          image ? (
+            <img
+              src={image}
+              alt={title}
+              class={cn(
+                "project-card-image absolute inset-0 size-full object-cover",
+                mediaRadius,
+              )}
+            />
+          ) : (
+            <div
+              class={cn(
+                "project-card-image absolute inset-0 bg-muted",
+                mediaRadius,
+              )}
+            />
+          )
+        }
 
-  {/* No inner overflow — the card’s outer radius clips the shifted photo. */}
-  <div class={cn("relative min-h-0", stacked ? "flex-1" : "flex-1")}>
-    {
-      image ? (
-        <img
-          src={image}
-          alt={title}
-          class={cn(
-            "project-card-image absolute inset-0 size-full object-cover",
-            mediaRadius,
-          )}
-        />
-      ) : (
-        <div
-          class={cn(
-            "project-card-image absolute inset-0 bg-muted",
-            mediaRadius,
-          )}
-        />
-      )
-    }
+        {
+          nda && (
+            <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
+              NDA
+            </span>
+          )
+        }
 
-    {
-      nda && (
-        <span class="pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase backdrop-blur-sm">
-          NDA
-        </span>
-      )
-    }
-
-    {
-      !stacked && (
         <div
           class={cn(
             "project-card-caption absolute inset-x-0 z-10 px-5 py-4",
@@ -103,21 +170,6 @@ const stacked = stack === "media-first" || stack === "copy-first";
             {title}
           </h3>
         </div>
-      )
-    }
-  </div>
-
-  {
-    stacked && stack === "media-first" && (
-      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 px-4 py-5 md:gap-3 md:px-5 md:py-6">
-        <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
-          {title}
-        </h3>
-        {description && (
-          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
-            {description}
-          </p>
-        )}
       </div>
     )
   }
@@ -125,27 +177,75 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
 <style>
   .project-card {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform-origin: center center;
     transition:
       transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+      background-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
   }
 
-  .project-card:hover {
-    transform: translateY(-0.25rem);
+  /*
+   * Work: edge polish + modest whole-card shift opposite the image's Y move.
+   * caption=bottom → image goes up → card shifts down; caption=top → reverse.
+   */
+  .project-card[data-hover="media"]:hover {
     border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     box-shadow: var(--shadow-pill);
     transition-delay: 220ms;
   }
 
-  /* The photo itself — rounded rect that tilts as a unit inside the card. */
+  .project-card[data-hover="media"][data-caption="bottom"]:hover {
+    transform: translate3d(0, 0.25rem, 0) rotate(0deg);
+  }
+
+  .project-card[data-hover="media"][data-caption="top"]:hover {
+    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
+  }
+
+  /*
+   * Pet hover (besides image Y shift): beige media cell + darker frame border.
+   * No card lift, no shadow change, no rotation.
+   */
+  .project-card[data-hover="card"] {
+    position: relative;
+    z-index: 0;
+  }
+
+  .project-card[data-hover="card"] .project-card-media {
+    transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+
+  .project-card[data-hover="card"]:hover {
+    z-index: 40;
+    transition-delay: 220ms;
+  }
+
+  .project-card[data-hover="card"]:hover .project-card-media {
+    background-color: var(--surface-muted);
+    transition-delay: 220ms;
+  }
+
   .project-card-image {
     transform: translate3d(0, 0, 0) rotate(0deg);
     transform-origin: center center;
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
     will-change: transform;
+  }
+
+  .project-card[data-hover="card"] .project-card-image {
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+      border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+
+  .project-card[data-hover="card"]:hover .project-card-image {
+    position: relative;
+    z-index: 41;
+    border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    transition-delay: 220ms;
   }
 
   .project-card-caption {
@@ -157,39 +257,52 @@ const stacked = stack === "media-first" || stack === "copy-first";
   }
 
   @media (min-width: 768px) {
-    .project-card:not([data-stack]) .project-card-caption {
+    .project-card[data-hover="media"] .project-card-caption {
       opacity: 0;
       pointer-events: none;
     }
 
-    .project-card[data-caption="bottom"] .project-card-caption {
+    .project-card[data-hover="media"][data-caption="bottom"]
+      .project-card-caption {
       transform: translate3d(0, 0.5rem, 0);
     }
 
-    .project-card[data-caption="top"] .project-card-caption {
+    .project-card[data-hover="media"][data-caption="top"]
+      .project-card-caption {
       transform: translate3d(0, -0.5rem, 0);
     }
 
-    .project-card:not([data-stack]):hover .project-card-caption {
+    .project-card[data-hover="media"]:hover .project-card-caption {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       transition-delay: 220ms;
     }
 
-    /* Both axes in rem so wide and tall cards shift the same absolute amount. */
-    .project-card[data-caption="bottom"]:hover .project-card-image {
+    .project-card[data-hover="media"][data-caption="bottom"]:hover
+      .project-card-image {
       transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);
       transition-delay: 220ms;
     }
 
-    .project-card[data-caption="top"]:hover .project-card-image {
+    .project-card[data-hover="media"][data-caption="top"]:hover
+      .project-card-image {
       transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
       transition-delay: 220ms;
     }
 
-    /* Stacked cards: milder tilt so the media pane stays readable. */
-    .project-card[data-stack]:hover .project-card-image {
-      transform: translate3d(0.75rem, -0.75rem, 0) rotate(2deg);
+    /*
+     * Pet: vertical shift only. media-first → up (reveal bottom);
+     * copy-first → down (reveal top). Distance = --pet-shift.
+     */
+    .project-card[data-hover="card"][data-stack="media-first"]:hover
+      .project-card-image {
+      transform: translate3d(0, calc(var(--pet-shift) * -1), 0) rotate(0deg);
+      transition-delay: 220ms;
+    }
+
+    .project-card[data-hover="card"][data-stack="copy-first"]:hover
+      .project-card-image {
+      transform: translate3d(0, var(--pet-shift), 0) rotate(0deg);
       transition-delay: 220ms;
     }
   }

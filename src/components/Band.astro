@@ -1,4 +1,5 @@
 ---
+import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,8 @@ interface Props {
   contentClass?: string;
   as?: "section" | "footer" | "div";
   border?: "bottom" | "top" | "none";
+  rails?: boolean;
+  marks?: boolean;
 }
 
 const {
@@ -15,17 +18,21 @@ const {
   contentClass,
   as: Tag = "section",
   border = "bottom",
+  rails = true,
+  marks = true,
 } = Astro.props;
-
-const borders = {
-  bottom: "border-b border-border",
-  top: "border-t border-border",
-  none: "",
-} as const;
 ---
 
-<Tag class={cn(borders[border], className)}>
+<Block
+  as={Tag}
+  rails={rails}
+  marks={border !== "none" && marks}
+  bottomBorder={border === "bottom"}
+  topBorder={border === "top"}
+  markEdge={border === "top" ? "top" : "bottom"}
+  class={className}
+>
   <Container pad="narrow" class={cn("py-8", contentClass)}>
     <slot />
   </Container>
-</Tag>
+</Block>

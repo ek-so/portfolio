@@ -98,8 +98,19 @@
   /* Horizontal inset inside the frame — wide sections vs narrow bands/menu */
   --content-px: 80px;
   --content-px-narrow: 24px;
-  /* White rim between project-card chrome and its image (was 8px / p-2) */
-  --card-media-inset: 4px;
+  /* White rim between project-card chrome and its image (matches former p-2) */
+  --card-media-inset: 8px;
+  /* Pet column: shared inset from grid lines to image mini-card (~40px to text) */
+  --pet-inset: 40px;
+  /* Clearance between revealed description and the image frame on hover */
+  --pet-reveal-gap: 20px;
+  /* Inner pad on the title+description reveal box */
+  --pet-reveal-pad: 8px;
+  /*
+   * Pet image Y shift — ~110–115px (was ~131 via calc). Pad unchanged;
+   * smaller shift only.
+   */
+  --pet-shift: 114px;
   /* SiteHeader: py-6 + h-10 control + border-b — keep in sync with SiteHeader.astro */
   --site-header-height: calc(3rem + 2.5rem + 1px);
   --sticky-gap-below-menu: 48px;
@@ -164,7 +175,11 @@
   --accent: oklch(0.28 0.045 250);
   --accent-foreground: oklch(0.86 0.05 250);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  /*
+    Subtle line on dark paper (~0.30 L): a bit more prominent than a hairline
+    against --background 0.16, never near-white.
+  */
+  --border: oklch(0.30 0 0);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
   --status: oklch(0.72 0.19 142);
@@ -183,7 +198,7 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.30 0 0);
   --sidebar-ring: oklch(0.556 0 0);
 }
 
@@ -226,6 +241,41 @@
   animation: marquee 32s linear infinite;
 }
 
+/* Contact headline rotating word — blur + slide */
+@keyframes contact-word-out {
+  from {
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-55%);
+    filter: blur(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes contact-word-in {
+  from {
+    transform: translateY(55%);
+    filter: blur(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@utility contact-word-out {
+  animation: contact-word-out 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@utility contact-word-in {
+  animation: contact-word-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /*
   Soft left/right fade aligned to the content frame rails (`--frame-max`).
   Marquee can still travel full-bleed; badges disappear around the vertical guides.
@@ -253,7 +303,8 @@
   );
 }
 
-/* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`. */
+/* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`.
+   Thin border-token lines, ~56px square cells (~17% over 48), centered on the frame. */
 @utility bg-grid {
   background-image:
     linear-gradient(
@@ -266,6 +317,7 @@
       color-mix(in oklab, var(--border) 70%, transparent) 1px,
       transparent 1px
     );
-  background-size: 72px 72px;
-  background-position: center top;
+  background-size: 56px 56px;
+  /* Nudge 1px up so the first grid rule doesn’t sit on the block’s top border. */
+  background-position: center -1px;
 }

@@ -1,6 +1,6 @@
 ---
+import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
-import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -11,8 +11,10 @@ interface Props {
   actionLabel?: string;
   /** Soft grid background for this block only. */
   grid?: boolean;
-  /** Skip the bottom rail (last section). */
+  /** Skip the bottom border (last section). */
   last?: boolean;
+  /** Left/right frame rails (default on). */
+  rails?: boolean;
   /** Frame-edge intersection marks on the bottom rule (default on). */
   marks?: boolean;
   /** Extra frame crossings (0–1) besides left/right rails. */
@@ -29,6 +31,7 @@ const {
   actionLabel,
   grid = false,
   last = false,
+  rails = true,
   marks = true,
   markStops,
   class: className,
@@ -36,17 +39,15 @@ const {
 } = Astro.props;
 ---
 
-<section
+<Block
   id={id}
-  class={cn(
-    "relative scroll-mt-28 py-16 md:py-24",
-    !last && "border-b border-border",
-    // Opaque paper so continuous PageFrame rails don’t show through a grid-only fill.
-    grid && "bg-background bg-grid",
-    className,
-  )}
+  rails={rails}
+  marks={!last && marks}
+  bottomBorder={!last}
+  markStops={markStops}
+  background={grid ? "bg-background bg-grid" : undefined}
+  class={cn("scroll-mt-28 py-16 md:py-24", className)}
 >
-  {!last && marks && <FrameEdgeMarks edge="bottom" stops={markStops} />}
   <Container>
     {
       (eyebrow || title || actionLabel) && (
@@ -74,4 +75,4 @@ const {
       <slot />
     </div>
   </Container>
-</section>
+</Block>

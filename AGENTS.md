@@ -39,12 +39,13 @@ Compose pages from these instead of one-off markup:
 
 | Chunk | File | Role |
 |---|---|---|
-| PageFrame | `PageFrame.astro` | Vertical rails + page width (`landing` 1400 / `reading` 1000) |
-| SiteHeader | `SiteHeader.astro` | Sticky pill navigation inside the frame |
+| PageFrame | `PageFrame.astro` | Page width (`landing` 1400 / `reading` 1000) via `--frame-max` — no global rails |
+| Block | `Block.astro` | Per-block rails / marks / borders / background; stack these for the notebook |
+| SiteHeader | `SiteHeader.astro` | Sticky pill navigation (Block: rails on) |
 | Container | `Container.astro` | Centers to `--frame-max` + horizontal pad. `pad="wide"` 80px (default, sections); `pad="narrow"` 24px (menu, bands); `pad={false}` to opt out. |
-| Band | `Band.astro` | Narrow full-bleed row; always `py-8` (32px) top + bottom |
+| Band | `Band.astro` | Narrow full-bleed row; always `py-8` (32px) top + bottom (Block) |
 | Pill | `Pill.astro` | Status / meta badges |
-| Section | `Section.astro` | Tall content block with bottom rail; optional `grid` |
+| Section | `Section.astro` | Tall content Block with header; optional `grid`, `rails`, `marks` |
 | SocialProof | `SocialProof.astro` | Client avatars + logo strip |
 | ProjectCard | `ProjectCard.astro` | Work item |
 | Quote | `Quote.astro` | Testimonial (`featured` for big centered quote) |
@@ -63,7 +64,8 @@ Compose pages from these instead of one-off markup:
 
 Page layout (notebook):
 - One continuous slightly grey page (`bg-background`). Cards/pills can use white `bg-surface`.
-- `PageFrame` draws the vertical rails only (overlay at `landing` / `reading` width via `--frame-max`).
+- Each `Block` (via Section / Band / header / footer) owns its own vertical rails at `--frame-max`. Turn rails off on Thoughts + footer only.
+- Adjacent blocks with rails on meet flush so the side lines read continuous (no gap, no double stroke).
 - Each `Section` / `Band` / header draws a **full-bleed** horizontal rule edge to edge across the viewport.
 - Narrow rows (header, social proof, link bars, footer) use `Band` or the same `py-8` (32px) — never mix with taller Section padding.
 - `Container` is the single source for content width (`--frame-max`) and horizontal padding (`--content-px` 80 wide / `--content-px-narrow` 24). Section/hero/reviews use wide; SiteHeader + Band use narrow. Do not re-apply those pads on children. Do not put the horizontal rules on the Container.

@@ -1,12 +1,11 @@
 ---
-import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
+import Block from "@/components/Block.astro";
 import { services } from "@/data/home";
 
 const loop = [...services, ...services];
 ---
 
-<section class="relative border-b border-border bg-surface py-8">
-  <FrameEdgeMarks edge="bottom" />
+<Block rails marks bottomBorder background="bg-surface" class="py-8">
   <div
     class="mask-fade-x w-full overflow-hidden"
     aria-label="Skills and tools"
@@ -21,4 +20,4 @@ const loop = [...services, ...services];
       }
     </div>
   </div>
-</section>
+</Block>

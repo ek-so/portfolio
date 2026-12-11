@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
 import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
@@ -60,8 +61,7 @@ const projectLayouts = [
 <BaseLayout title={site.title} description={site.description} width="landing">
   <main>
     <!-- Hero -->
-    <section class="relative border-b border-border py-20 md:py-28">
-      <FrameEdgeMarks edge="bottom" />
+    <Block rails marks bottomBorder class="py-20 md:py-28">
       <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
         <div class="relative z-20 w-full space-y-6">
           <h1 class="text-display text-balance">
@@ -91,7 +91,7 @@ const projectLayouts = [
         >
         </div>
       </Container>
-    </section>
+    </Block>
 
     <SocialProof />
 
@@ -147,15 +147,17 @@ const projectLayouts = [
     </Band>
 
     <!-- Featured reviews — numbered switcher + centered quote -->
-    <section
+    <Block
       id="reviews"
-      class="relative scroll-mt-28 border-b border-border py-16 md:py-24"
+      rails
+      marks
+      bottomBorder
+      class="scroll-mt-28 py-16 md:py-24"
     >
-      <FrameEdgeMarks edge="bottom" />
       <Container>
         <ReviewsStories client:visible reviews={reviews} />
       </Container>
-    </section>
+    </Block>
 
     <ServiceTags />
 
@@ -165,11 +167,15 @@ const projectLayouts = [
     </Section>
 
     <!-- Pet projects — grid flush to frame; L/R pad only on header + captions -->
-    <section
+    <Block
       id="pet-projects"
-      class="relative scroll-mt-28 overflow-visible border-b border-border bg-surface pt-16 md:pt-24"
+      rails
+      marks
+      bottomBorder
+      markStops={petColumnStops}
+      background="bg-surface"
+      class="scroll-mt-28 overflow-visible pt-16 md:pt-24"
     >
-      <FrameEdgeMarks edge="bottom" stops={petColumnStops} />
       <Container>
         {/* mb matches section pt so space under title = space above eyebrow */}
         <div class="mb-16 max-w-2xl space-y-3 md:mb-24">
@@ -212,7 +218,7 @@ const projectLayouts = [
           }
         </div>
       </Container>
-    </section>
+    </Block>
 
     <Band contentClass="flex justify-center">
       <a
@@ -224,13 +230,13 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Thoughts — last light section before the dark footer; soft square grid.
-         No frame rails / edge marks here (or on the footer); rails stay above. -->
+    <!-- Thoughts — square grid; rails + marks off (last light block). -->
     <Section
       id="thoughts"
       eyebrow="Thoughts"
       title="Notes from the desk."
       grid
+      rails={false}
       marks={false}
       contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
     >
@@ -246,24 +252,28 @@ const projectLayouts = [
       }
     </Section>
 
-    <!-- Contact + footer: dark band, no frame rails / marks -->
-    <!-- overflow-hidden: only this dark block may crop the wordmark (bottom). -->
-    <footer
+    <!-- Contact + footer: dark band; rails + marks off. -->
+    <Block
+      as="footer"
       id="contact"
-      class="dark relative scroll-mt-28 overflow-hidden border-b border-border bg-background text-foreground"
+      rails={false}
+      marks={false}
+      bottomBorder
+      railTone="dark"
+      background="bg-background"
+      class="dark scroll-mt-28 overflow-hidden text-foreground"
     >
       <Container class="flex flex-col pt-16 md:pt-24">
         <ContactHeadline client:visible />
         <p
           class="mt-6 text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8 md:text-sm"
         >
-            🤍 Made with love in 2027 by Kate and agents
+          🤍 Made with love in 2027 by Kate and agents
         </p>
-        <!-- ~96px between headline group and wordmark; mark sits on the block bottom. -->
         <div class="mt-24">
           <FooterWordmark client:visible />
         </div>
       </Container>
-    </footer>
+    </Block>
   </main>
 </BaseLayout>

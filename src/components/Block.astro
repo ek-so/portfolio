@@ -1,0 +1,80 @@
+---
+import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  as?: "section" | "div" | "footer" | "header";
+  id?: string;
+  /**
+   * Left/right frame rails for this block only.
+   * Adjacent blocks with rails on meet flush so the line reads continuous.
+   */
+  rails?: boolean;
+  /** Reserved for light vs dark bands; both use the border token (`.dark` retints). */
+  railTone?: "light" | "dark";
+  /** Intersection squares on the bordered edge(s). */
+  marks?: boolean;
+  markEdge?: "bottom" | "top" | "both" | "none";
+  /** Extra crossings as 0–1 fractions (frame edges always included). */
+  markStops?: number[];
+  bottomBorder?: boolean;
+  topBorder?: boolean;
+  /** Background utilities, e.g. `bg-surface`, `bg-background bg-grid`. */
+  background?: string;
+  class?: string;
+}
+
+const {
+  as: Tag = "section",
+  id,
+  rails = true,
+  railTone = "light",
+  marks = true,
+  markEdge = "bottom",
+  markStops,
+  bottomBorder = true,
+  topBorder = false,
+  background,
+  class: className,
+} = Astro.props;
+
+const showBottomMarks =
+  marks &&
+  bottomBorder &&
+  (markEdge === "bottom" || markEdge === "both");
+const showTopMarks =
+  marks && topBorder && (markEdge === "top" || markEdge === "both");
+
+// railTone kept for the public API; token already flips under `.dark`.
+void railTone;
+---
+
+<Tag
+  id={id}
+  class={cn(
+    "relative",
+    bottomBorder && "border-b border-border",
+    topBorder && "border-t border-border",
+    background,
+    className,
+  )}
+>
+  {
+    rails && (
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 left-1/2 z-[1] w-full max-w-(--frame-max) -translate-x-1/2"
+      >
+        {/*
+          One 1px line per side, full block height. Stacked blocks abut so the
+          rail reads as one continuous notebook line (no gap, no double stroke).
+        */}
+        <span class="absolute inset-y-0 left-0 w-px bg-border"></span>
+        <span class="absolute inset-y-0 right-0 w-px bg-border"></span>
+      </div>
+    )
+  }
+  {showBottomMarks && <FrameEdgeMarks edge="bottom" stops={markStops} />}
+  {showTopMarks && <FrameEdgeMarks edge="top" stops={markStops} />}
+  <slot />
+</Tag>

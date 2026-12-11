@@ -251,9 +251,23 @@ const firstPaneBorder = "border-b border-border";
     will-change: transform;
   }
 
+  /* Pet: transparent border at rest so hover border doesn't reflow the image. */
+  .project-card[data-hover="card"] .project-card-image {
+    border: 1px solid transparent;
+    box-shadow: none;
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+      border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+      box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+
   .project-card[data-hover="card"]:hover .project-card-image {
     position: relative;
     z-index: 41;
+    /* Same border tint as Work hover; soft shadow (pre-bare chrome). */
+    border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+    transition-delay: 220ms;
   }
 
   .project-card-caption {

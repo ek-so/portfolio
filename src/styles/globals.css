@@ -4,6 +4,15 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
+/* Headings only — Switzer Medium self-hosted from Fontshare (ITF Free Font License). */
+@font-face {
+  font-family: Switzer;
+  src: url("/fonts/Switzer-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -22,7 +31,7 @@
 
   --text-display: var(--size-display);
   --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.04em;
+  --text-display--letter-spacing: -0.03em;
   --text-title: var(--size-title);
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.03em;
@@ -80,9 +89,9 @@
   --radius: 1rem;
   --radius-full: 9999px;
 
-  /* Same stack as maple.dev — Geist for UI + display, Geist Mono for labels */
+  /* Body / nav / UI: Geist. Headings: Switzer Medium (Launchfolio). Mono labels: Geist Mono. */
   --family-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --family-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --family-display: Switzer, "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --family-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --size-display: clamp(2.75rem, 6vw, 4rem);
@@ -226,8 +235,8 @@
   h1,
   h2,
   h3 {
-    /* Medium reads cleaner than semibold at large display sizes (Launchfolio-style). */
-    @apply font-display font-medium tracking-tight;
+    /* Switzer Medium + −0.03em tracking (matches Launchfolio headings). */
+    @apply font-display font-medium tracking-[-0.03em];
   }
 }
 

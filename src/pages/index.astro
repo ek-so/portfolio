@@ -17,7 +17,6 @@ import { ArrowUpRightIcon } from "lucide-react";
 import {
   experience,
   faqs,
-  petProjects,
   projects,
   reviews,
 } from "@/data/home";
@@ -146,27 +145,28 @@ const projectLayouts = [
       <Experience client:visible items={experience} />
     </Section>
 
-    <!-- Pet projects — white band where Pricing used to sit -->
-    <Section
+    <!-- Pet projects — header + two edge-to-edge rows (cards TBD) -->
+    <section
       id="pet-projects"
-      eyebrow="Pet projects"
-      title="Things I build on the side."
-      class="bg-surface"
-      contentClass="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      class="scroll-mt-28 border-b border-border bg-surface py-16 md:py-24"
     >
-      {
-        petProjects.map((project, index) => (
-          <ProjectCard
-            title={project.title}
-            meta={project.meta}
-            image={project.image}
-            href={project.href}
-            caption={index % 2 === 0 ? "bottom" : "top"}
-            class="min-h-[280px] sm:min-h-[320px]"
-          />
-        ))
-      }
-    </Section>
+      <Container>
+        <div class="mb-10 max-w-2xl space-y-3 md:mb-14">
+          <p
+            class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+          >
+            Pet projects
+          </p>
+          <h2 class="text-title text-foreground">Things I build on the side.</h2>
+        </div>
+      </Container>
+      <div class="border-t border-border" aria-hidden="true">
+        <div class="min-h-32 md:min-h-40"></div>
+      </div>
+      <div class="border-t border-border" aria-hidden="true">
+        <div class="min-h-32 md:min-h-40"></div>
+      </div>
+    </section>
 
     <!-- FAQ -->
     <Section

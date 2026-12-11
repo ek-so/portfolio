@@ -21,11 +21,6 @@ interface Props {
   topBorder?: boolean;
   /** Background utilities, e.g. `bg-surface`, `bg-background bg-grid`. */
   background?: string;
-  /**
-   * Full-bleed shell: no horizontal padding/margin/max-width on the block so
-   * backgrounds run edge-to-edge. Inner content should still use `Container`.
-   */
-  bleed?: boolean;
   class?: string;
 }
 
@@ -40,7 +35,6 @@ const {
   bottomBorder = true,
   topBorder = false,
   background,
-  bleed = false,
   class: className,
 } = Astro.props;
 
@@ -61,7 +55,6 @@ void railTone;
     "relative",
     bottomBorder && "border-b border-border",
     topBorder && "border-t border-border",
-    bleed && "w-full max-w-none px-0 mx-0",
     background,
     className,
   )}

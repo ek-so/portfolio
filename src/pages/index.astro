@@ -230,7 +230,7 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Thoughts — square grid full-bleed; rails + marks off; content in Container. -->
+    <!-- Thoughts — square grid; rails + marks off (last light block). -->
     <Section
       id="thoughts"
       eyebrow="Thoughts"
@@ -238,7 +238,6 @@ const projectLayouts = [
       grid
       rails={false}
       marks={false}
-      bleed
       contentClass="grid grid-cols-1 gap-6 md:grid-cols-3"
     >
       {
@@ -253,14 +252,13 @@ const projectLayouts = [
       }
     </Section>
 
-    <!-- Contact + footer: dark band full-bleed; rails + marks off; content in Container. -->
+    <!-- Contact + footer: dark band; rails + marks off. -->
     <Block
       as="footer"
       id="contact"
       rails={false}
       marks={false}
       bottomBorder
-      bleed
       railTone="dark"
       background="bg-background"
       class="dark scroll-mt-28 overflow-hidden text-foreground"

@@ -46,6 +46,8 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
 const mediaCardChrome =
   "overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]";
 const stacked = stack === "media-first" || stack === "copy-first";
+/** Mid divider sits under the first pane so each column's break is independent. */
+const firstPaneBorder = "border-b border-border";
 ---
 
 <a
@@ -61,7 +63,21 @@ const stacked = stack === "media-first" || stack === "copy-first";
 >
   {
     stacked && stack === "copy-first" && (
-      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-end gap-2 p-(--pet-text-inset) md:gap-3">
+      <div
+        class={cn(
+          "project-card-copy relative flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-text-inset) md:gap-3",
+          firstPaneBorder,
+        )}
+      >
+        {/* Mid-line intersection marks at this column's divider */}
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute bottom-0 left-0 z-[2] size-1.5 -translate-x-1/2 translate-y-1/2 bg-border"
+        />
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute right-0 bottom-0 z-[2] size-1.5 translate-x-1/2 translate-y-1/2 bg-border"
+        />
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
@@ -76,7 +92,26 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
   {
     stacked ? (
-      <div class="relative min-h-0 flex-1 overflow-visible p-(--pet-cell-inset)">
+      <div
+        class={cn(
+          "project-card-media relative aspect-square w-full shrink-0 overflow-visible p-(--pet-cell-inset)",
+          stack === "media-first" && firstPaneBorder,
+        )}
+      >
+        {
+          stack === "media-first" && (
+            <>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-0 left-0 z-[2] size-1.5 -translate-x-1/2 translate-y-1/2 bg-border"
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute right-0 bottom-0 z-[2] size-1.5 translate-x-1/2 translate-y-1/2 bg-border"
+              />
+            </>
+          )
+        }
         {/*
           Same media chrome as Work (8px pad + radius + border + shadow).
           The whole mini-card moves on hover so the outline stays even.
@@ -161,7 +196,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
   {
     stacked && stack === "media-first" && (
-      <div class="project-card-copy flex min-h-0 flex-1 flex-col justify-start gap-2 p-(--pet-text-inset) md:gap-3">
+      <div class="project-card-copy flex w-full shrink-0 flex-col justify-start gap-2 p-(--pet-text-inset) md:gap-3">
         <h3 class="font-display text-lg font-medium tracking-tight text-foreground md:text-xl">
           {title}
         </h3>
@@ -187,15 +222,26 @@ const stacked = stack === "media-first" || stack === "copy-first";
       opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
   }
 
-  /* Work: edge polish only — card stays put (no lift). */
+  /*
+   * Work: edge polish + modest whole-card shift opposite the image's Y move.
+   * caption=bottom → image goes up → card shifts down; caption=top → reverse.
+   */
   .project-card[data-hover="media"]:hover {
     border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     box-shadow: var(--shadow-pill);
     transition-delay: 220ms;
   }
 
+  .project-card[data-hover="media"][data-caption="bottom"]:hover {
+    transform: translate3d(0, 0.25rem, 0) rotate(0deg);
+  }
+
+  .project-card[data-hover="media"][data-caption="top"]:hover {
+    transform: translate3d(0, -0.25rem, 0) rotate(0deg);
+  }
+
   /*
-   * Pet: beige fills the outer grid-cell box (this link). The outlined image
+   * Pet: beige fills the outer column box (this link). The outlined image
    * mini-card (.project-card-image) keeps its own surface and only moves.
    * Hover raises stacking so the tilted mini-card paints over neighbours + lines.
    */
@@ -266,8 +312,7 @@ const stacked = stack === "media-first" || stack === "copy-first";
 
     /*
      * Pet: image at top → up + slight clockwise; image at bottom → down +
-     * slight counter-clockwise. ~15px so the outline crosses the grid line
-     * (cell pad + 8px rim); ~1deg tilt. Mini-card stays above neighbours/lines.
+     * slight counter-clockwise. Mini-card stays above neighbours/lines.
      */
     .project-card[data-hover="card"][data-stack="media-first"]:hover
       .project-card-image {

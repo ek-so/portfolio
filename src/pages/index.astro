@@ -27,8 +27,8 @@ const scatterProjects = projects.slice(0, 3);
 const restProjects = projects.slice(3);
 
 /**
- * One card per column spanning both 2×3 row cells (split by the mid grid line):
- * col1 media→copy, col2 copy→media, col3 media→copy.
+ * Independent column cards (checkerboard): col1/3 media→copy, col2 copy→media.
+ * Mid dividers sit per column (staggered); no continuous middle horizontal.
  */
 const petColumns = [
   { project: petProjects[0], stack: "media-first" as const },
@@ -36,10 +36,10 @@ const petColumns = [
   { project: petProjects[2], stack: "media-first" as const },
 ];
 
-/** Intersection markers for a 2×3 grid: 4 vertical × 3 horizontal = 12. */
-const petGridMarks = Array.from({ length: 3 }, (_, row) =>
-  Array.from({ length: 4 }, (_, col) => ({ row, col })),
-).flat();
+/** Outer-box intersection marks only (top + bottom × 4 verticals). Mid marks live on each card. */
+const petOuterMarks = [0, 1].flatMap((row) =>
+  [0, 1, 2, 3].map((col) => ({ row, col })),
+);
 
 /**
  * Seven projects in 2 / 3 / 2 — uneven bento rhythm:
@@ -181,42 +181,27 @@ const projectLayouts = [
       <div class="border-t border-border" aria-hidden="true"></div>
 
       <Container pad={false} class="relative overflow-visible">
-        {/* 2×3 line grid — below hovered image so tilt can paint over lines */}
-        <div
-          class="pointer-events-none absolute inset-0 z-[1] grid grid-cols-3 grid-rows-2 overflow-visible"
-          aria-hidden="true"
-        >
-          {
-            Array.from({ length: 6 }, (_, index) => {
-              const col = index % 3;
-              const row = Math.floor(index / 3);
-              return (
-                <div
-                  class={cn(
-                    col < 2 && "border-r border-border",
-                    row === 0 && "border-b border-border",
-                  )}
-                />
-              );
-            })
-          }
-        </div>
-
+        {/* Outer top/bottom intersection marks; mid marks sit on each card divider */}
         {
-          petGridMarks.map(({ row, col }) => (
+          petOuterMarks.map(({ row, col }) => (
             <span
               aria-hidden="true"
               class="pointer-events-none absolute z-[2] size-1.5 -translate-x-1/2 -translate-y-1/2 bg-border"
-              style={`left: ${(col / 3) * 100}%; top: ${(row / 2) * 100}%;`}
+              style={`left: ${(col / 3) * 100}%; top: ${row === 0 ? "0%" : "100%"};`}
             />
           ))
         }
 
-        {/* One flush column block per project — overflow visible for image tilt */}
-        <div class="relative z-0 grid grid-cols-3 overflow-visible">
+        {/* Independent columns: vertical rules only; mid divider is per-card */}
+        <div class="relative z-0 grid grid-cols-3 items-stretch overflow-visible">
           {
-            petColumns.map(({ project, stack }) => (
-              <div class="relative min-h-[26rem] overflow-visible md:min-h-[36rem] lg:min-h-[41rem]">
+            petColumns.map(({ project, stack }, index) => (
+              <div
+                class={cn(
+                  "relative min-h-0 overflow-visible",
+                  index < petColumns.length - 1 && "border-r border-border",
+                )}
+              >
                 <ProjectCard
                   title={project.title}
                   meta={project.meta}

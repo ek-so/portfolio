@@ -1,4 +1,5 @@
 ---
+import kateAvatar from "@/assets/kate-sosedova.webp";
 import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
 import {
@@ -33,9 +34,12 @@ const logoHref = onHome ? "#top" : "/#top";
         href={logoHref}
         class="flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-fill-muted"
       >
-        <span
-          class="size-8 shrink-0 rounded-full bg-primary"
-          aria-hidden="true"
+        <img
+          src={kateAvatar.src}
+          alt="Kate Sosedova"
+          width={kateAvatar.width}
+          height={kateAvatar.height}
+          class="size-8 shrink-0 rounded-full object-cover"
         />
         <span class="truncate text-description-accent">{site.author}</span>
       </a>

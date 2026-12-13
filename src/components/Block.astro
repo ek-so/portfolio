@@ -19,7 +19,7 @@ interface Props {
   markStops?: number[];
   bottomBorder?: boolean;
   topBorder?: boolean;
-  /** Background utilities, e.g. `bg-surface`, `bg-background bg-grid`. */
+  /** Background utilities, e.g. `bg-fill-card`, `bg-page bg-grid`. */
   background?: string;
   class?: string;
 }
@@ -55,8 +55,8 @@ void railTone;
   id={id}
   class={cn(
     "relative",
-    bottomBorder && "border-b border-border",
-    topBorder && "border-t border-border",
+    bottomBorder && "border-b border-outline",
+    topBorder && "border-t border-outline",
     background,
     className,
   )}
@@ -68,8 +68,8 @@ void railTone;
         class="pointer-events-none absolute left-1/2 z-[1] w-full max-w-(--frame-max) -translate-x-1/2"
         style={`top:${topBorder ? "-1px" : "0"};bottom:${bottomBorder ? "-1px" : "0"}`}
       >
-        <span class="absolute inset-y-0 left-0 w-px bg-border"></span>
-        <span class="absolute inset-y-0 right-0 w-px bg-border"></span>
+        <span class="absolute inset-y-0 left-0 w-px bg-outline"></span>
+        <span class="absolute inset-y-0 right-0 w-px bg-outline"></span>
       </div>
     )
   }

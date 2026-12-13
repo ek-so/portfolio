@@ -22,7 +22,7 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
 -->
 <div
   id="top"
-  class={cn("relative min-h-dvh w-full bg-background", className)}
+  class={cn("relative min-h-dvh w-full bg-page", className)}
   style={`--frame-max: ${frameMax}`}
 >
   <!-- Sticky needs a tall ancestor — keep header a direct child of this frame. -->
@@ -39,8 +39,8 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
     <div
       class="absolute inset-y-0 left-1/2 w-full max-w-(--frame-max) -translate-x-1/2"
     >
-      <span class="absolute inset-y-0 left-0 w-px bg-border"></span>
-      <span class="absolute inset-y-0 right-0 w-px bg-border"></span>
+      <span class="absolute inset-y-0 left-0 w-px bg-outline"></span>
+      <span class="absolute inset-y-0 right-0 w-px bg-outline"></span>
     </div>
   </div>
 

@@ -90,7 +90,7 @@ function WeatherIcon({
 }
 
 const Dot = () => (
-  <span className="text-border" aria-hidden="true">
+  <span className="text-outline" aria-hidden="true">
     {" "}
     ·{" "}
   </span>
@@ -161,7 +161,7 @@ export function BerlinStatus({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "text-description-accent inline-flex items-center text-foreground",
+        "text-description-accent inline-flex items-center text-primary",
         className,
       )}
     >

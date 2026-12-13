@@ -113,7 +113,7 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
 
   return (
     <h2 className={cn("relative text-h1", className)}>
-      <span className="block text-foreground">
+      <span className="block text-primary">
         Let&apos;s{" "}
         <span
           ref={slotRef}
@@ -148,7 +148,7 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
           </span>
         </span>
       </span>
-      <span className="block text-[color-mix(in_oklab,var(--foreground)_58%,var(--background))]">
+      <span className="block text-[color-mix(in_oklab,var(--ink)_58%,var(--bg-page))]">
         incredible things together
       </span>
 

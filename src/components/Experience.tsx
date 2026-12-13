@@ -16,7 +16,7 @@ export type ExperienceLanguage = {
 };
 
 const companyLinkClass =
-  "link-text transition-colors hover:text-ink-subtle";
+  "link-text";
 
 type ExperienceProps = {
   items: readonly ExperienceItem[];
@@ -167,12 +167,12 @@ export function Experience({
       <div className="min-w-0 space-y-3 md:sticky md:top-[calc(var(--site-header-height)+var(--sticky-gap-below-menu))] md:col-span-6 md:self-start md:pr-10">
         <p
           ref={eyebrowRef}
-          className="text-mono-caps text-muted-foreground"
+          className="text-mono-caps text-muted"
         >
           {eyebrow}
         </p>
         {title && (
-          <h2 className="text-h1 text-pretty text-foreground">{title}</h2>
+          <h2 className="text-h1 text-pretty text-primary">{title}</h2>
         )}
         {languages && languages.length > 0 ? (
           <ul
@@ -183,10 +183,10 @@ export function Experience({
             {languages.map((lang) => (
               <li
                 key={lang.name}
-                className="text-body inline-flex items-center gap-2 text-ink-subtle/80"
+                className="text-body inline-flex items-center gap-2 text-subtle/80"
               >
                 <span
-                  className="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-border/60"
+                  className="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-outline/60"
                   aria-hidden="true"
                 >
                   <img
@@ -208,12 +208,12 @@ export function Experience({
       {/* Center line: first square → last */}
       <div
         ref={trackRef}
-        className="pointer-events-none absolute left-4 w-[1.5px] bg-border md:left-1/2 md:-translate-x-1/2"
+        className="pointer-events-none absolute left-4 w-[1.5px] bg-outline md:left-1/2 md:-translate-x-1/2"
         style={{ top: trackBox.top, height: trackBox.height }}
         aria-hidden="true"
       >
         <div
-          className="absolute inset-x-0 top-0 h-full origin-top bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="absolute inset-x-0 top-0 h-full origin-top bg-primary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{ transform: `scaleY(${progress})` }}
         />
       </div>
@@ -234,8 +234,8 @@ export function Experience({
                 className={cn(
                   "absolute top-[0.2rem] left-4 size-2.5 -translate-x-1/2 rounded-none border-[1.5px] transition-colors duration-300 md:left-0 md:-translate-x-1/2",
                   active
-                    ? "border-foreground bg-foreground"
-                    : "border-border bg-background",
+                    ? "border-primary bg-primary"
+                    : "border-outline bg-page",
                 )}
                 aria-hidden="true"
               />
@@ -244,12 +244,12 @@ export function Experience({
                 ref={i === 0 ? yearsRef : undefined}
                 className={cn(
                   "text-mono-caps transition-colors duration-300",
-                  active ? "text-foreground" : "text-muted-foreground",
+                  active ? "text-primary" : "text-muted",
                 )}
               >
                 {item.dates}
               </p>
-              <h3 className="text-h3 mt-2 text-foreground">
+              <h3 className="text-h3 mt-2 text-primary">
                 <a
                   href={item.href}
                   {...(item.href !== "#"
@@ -260,10 +260,10 @@ export function Experience({
                   {item.company}
                 </a>
               </h3>
-              <p className="text-description mt-1 text-muted-foreground">
+              <p className="text-description mt-1 text-muted">
                 {item.role}
               </p>
-              <p className="text-body mt-3 max-w-xl text-ink-subtle">
+              <p className="text-body mt-3 max-w-xl text-subtle">
                 {item.description}
               </p>
             </li>

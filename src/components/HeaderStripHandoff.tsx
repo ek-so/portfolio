@@ -85,11 +85,11 @@ export function HeaderBerlin({
         />
       ) : (
         <span
-          className="size-7 shrink-0 rounded-full border-2 border-background bg-surface-muted"
+          className="size-7 shrink-0 rounded-full border-2 border-background bg-fill-muted"
           aria-hidden="true"
         />
       )}
-      <p className="text-description-accent truncate text-foreground">
+      <p className="text-description-accent truncate text-primary">
         {locationLabel}
         <BerlinStatus />
       </p>

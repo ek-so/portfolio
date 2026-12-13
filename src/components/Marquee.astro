@@ -8,13 +8,13 @@ const loop = [...items, ...items];
 ---
 
 <div
-  class="overflow-hidden rounded-2xl border border-border/70 bg-surface shadow-soft"
+  class="overflow-hidden rounded-2xl border border-outline/70 bg-fill-card shadow-soft"
   aria-label="Skills and tools"
 >
   <div class="flex w-max animate-marquee gap-3 py-4 pr-3">
     {
       loop.map((item) => (
-        <span class="rounded-pill border border-border/70 bg-surface-muted px-4 py-2 text-sm text-ink-subtle whitespace-nowrap">
+        <span class="rounded-pill border border-outline/70 bg-fill-muted px-4 py-2 text-sm text-subtle whitespace-nowrap">
           {item}
         </span>
       ))

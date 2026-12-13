@@ -132,8 +132,8 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 setOpenIndex((current) => (current === index ? null : index));
               }}
               className={cn(
-                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_4px] bg-surface p-0.5 shadow-pill",
-                "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_4px] bg-fill-card p-0.5 shadow-pill",
+                "outline-none focus-visible:ring-[3px] focus-visible:ring-focus/50",
                 !reduceMotion &&
                   "transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:scale-105",
                 open && !reduceMotion && "-translate-y-0.5 scale-105",
@@ -146,7 +146,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                   className="size-full rounded-full object-cover"
                 />
               ) : (
-                <span className="text-mono-caps flex size-full items-center justify-center rounded-full bg-surface-muted text-ink-subtle">
+                <span className="text-mono-caps flex size-full items-center justify-center rounded-full bg-fill-muted text-subtle">
                   {initials}
                 </span>
               )}
@@ -158,7 +158,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 role="dialog"
                 aria-label={`Comment from ${name}`}
                 className={cn(
-                  "absolute z-50 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-border/70 bg-surface p-3.5 shadow-float",
+                  "absolute z-50 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-outline/70 bg-fill-card p-3.5 shadow-float",
                   PLACE_CLASS[slot.card],
                 )}
                 onPointerDown={(event) => event.stopPropagation()}
@@ -171,19 +171,19 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                       className="size-8 shrink-0 rounded-full object-cover"
                     />
                   ) : (
-                    <span className="text-mono-caps flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-subtle">
+                    <span className="text-mono-caps flex size-8 shrink-0 items-center justify-center rounded-full bg-fill-muted text-subtle">
                       {initials}
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-description-bold text-foreground">
+                        <p className="text-description-bold text-primary">
                           {name}
                         </p>
-                        <p className="text-caption text-muted-foreground">
+                        <p className="text-caption text-muted">
                           {review.company}
-                          <span className="text-border"> · </span>
+                          <span className="text-outline"> · </span>
                           {when}
                         </p>
                       </div>
@@ -191,12 +191,12 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                         type="button"
                         aria-label="Close review"
                         onClick={() => setOpenIndex(null)}
-                        className="shrink-0 rounded-pill p-1 text-muted-foreground outline-none hover:bg-surface-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        className="shrink-0 rounded-pill p-1 text-muted outline-none hover:bg-fill-muted hover:text-primary focus-visible:ring-[3px] focus-visible:ring-focus/50"
                       >
                         <XIcon className="size-3.5" strokeWidth={2.25} />
                       </button>
                     </div>
-                    <p className="text-description mt-2 text-foreground">
+                    <p className="text-description mt-2 text-primary">
                       {review.body}
                     </p>
                   </div>

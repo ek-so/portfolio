@@ -106,7 +106,7 @@ export function ReviewsStories({
               <React.Fragment key={`${review.role}-${review.company}-${i}`}>
                 {i > 0 && (
                   <span
-                    className="font-mono text-xs text-border"
+                    className="font-mono text-xs text-outline"
                     aria-hidden="true"
                   >
                     |
@@ -121,8 +121,8 @@ export function ReviewsStories({
                   className={cn(
                     navItemClass,
                     selected
-                      ? "font-semibold text-foreground"
-                      : "font-normal text-muted-foreground hover:text-muted-foreground",
+                      ? "font-semibold text-primary"
+                      : "font-normal text-muted hover:text-muted",
                   )}
                 >
                   {label}
@@ -130,7 +130,7 @@ export function ReviewsStories({
               </React.Fragment>
             );
           })}
-          <span className="font-mono text-xs text-border" aria-hidden="true">
+          <span className="font-mono text-xs text-outline" aria-hidden="true">
             |
           </span>
           <a
@@ -139,7 +139,7 @@ export function ReviewsStories({
             rel="noreferrer"
             className={cn(
               navItemClass,
-              "text-muted-foreground hover:text-muted-foreground",
+              "text-muted hover:text-muted",
             )}
           >
             more
@@ -155,7 +155,7 @@ export function ReviewsStories({
           style={{ transitionDuration: `${FADE_MS}ms` }}
           aria-live="polite"
         >
-          <blockquote className="font-display text-xl leading-snug tracking-tight text-foreground md:text-2xl">
+          <blockquote className="font-display text-xl leading-snug tracking-tight text-primary md:text-2xl">
             {active.body}
           </blockquote>
           <figcaption className="flex items-center gap-3 text-left">
@@ -167,10 +167,10 @@ export function ReviewsStories({
               />
             )}
             <div>
-              <p className="text-sm font-semibold text-foreground">
+              <p className="text-sm font-semibold text-primary">
                 {active.role}
               </p>
-              <p className="text-sm text-muted-foreground">{active.company}</p>
+              <p className="text-sm text-muted">{active.company}</p>
             </div>
           </figcaption>
         </figure>

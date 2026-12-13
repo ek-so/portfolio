@@ -26,12 +26,12 @@ const { mapSrc } = Astro.props;
         />
       ) : (
         <span
-          class="size-9 shrink-0 rounded-full border-2 border-background bg-surface-muted"
+          class="size-9 shrink-0 rounded-full border-2 border-background bg-fill-muted"
           aria-hidden="true"
         />
       )
     }
-    <p class="text-description-accent text-foreground">
+    <p class="text-description-accent text-primary">
       {site.locationLabel}<BerlinStatus client:visible />
     </p>
   </div>

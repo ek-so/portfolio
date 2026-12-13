@@ -69,46 +69,23 @@
   --container-landing: var(--width-landing);
   --container-reading: var(--width-reading);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  /* Role colors → bg-page, bg-fill-card, text-primary, border-outline, … */
+  --color-page: var(--bg-page);
+  --color-fill-card: var(--fill-card);
+  --color-fill-muted: var(--fill-muted);
+  --color-fill-soft: var(--fill-soft);
+  --color-primary: var(--ink);
+  --color-on-inverse: var(--ink-on-inverse);
+  --color-muted: var(--ink-muted);
+  --color-subtle: var(--ink-subtle);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-status: var(--status);
-  --color-status-foreground: var(--status-foreground);
-  --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
-  --color-ink-subtle: var(--ink-subtle);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-outline: var(--border-subtle);
+  --color-focus: var(--border-focus);
+  --color-success: var(--success);
 }
 
 :root {
-  /* Launchfolio-inspired palette: grayscale + one status green */
+  /* Launchfolio-inspired palette: grayscale + one success green */
   --radius: 1rem;
   --radius-full: 9999px;
 
@@ -162,96 +139,49 @@
   --site-header-height: calc(3rem + 2.5rem + 1px);
   --sticky-gap-below-menu: 48px;
 
-  /* Notebook paper — same grey across the whole page */
-  --background: oklch(0.975 0 0);
-  --foreground: oklch(0.145 0 0);
-  --surface: oklch(1 0 0);
-  --surface-muted: oklch(0.97 0 0);
+  /* Background */
+  --bg-page: oklch(0.975 0 0);
+  /* Fills */
+  --fill-card: oklch(1 0 0);
+  --fill-muted: oklch(0.97 0 0);
+  --fill-soft: oklch(0.955 0 0);
+  /* Text */
+  --ink: oklch(0.145 0 0);
+  --ink-on-inverse: oklch(0.985 0 0);
+  --ink-muted: oklch(0.55 0 0);
   --ink-subtle: oklch(0.42 0 0);
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.975 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  --accent: oklch(0.95 0.03 250);
-  --accent-foreground: oklch(0.38 0.08 250);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.7 0 0);
-  --status: oklch(0.68 0.2 142);
-  --status-foreground: oklch(1 0 0);
-
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --accent: oklch(0.62 0.30 312);
+  /* Outline / focus */
+  --border-subtle: oklch(0.9 0 0);
+  --border-focus: oklch(0.7 0 0);
+  --success: oklch(0.68 0.2 152);
 }
 
 .dark {
-  --background: oklch(0.16 0 0);
-  --foreground: oklch(0.985 0 0);
-  --surface: oklch(0.205 0 0);
-  --surface-muted: oklch(0.24 0 0);
+  --bg-page: oklch(0.16 0 0);
+  --fill-card: oklch(0.205 0 0);
+  --fill-muted: oklch(0.24 0 0);
+  --fill-soft: oklch(0.269 0 0);
+  --ink: oklch(0.985 0 0);
+  --ink-on-inverse: oklch(0.205 0 0);
+  --ink-muted: oklch(0.708 0 0);
   --ink-subtle: oklch(0.72 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.28 0.045 250);
-  --accent-foreground: oklch(0.86 0.05 250);
-  --destructive: oklch(0.704 0.191 22.216);
+  --accent: oklch(0.82 0.22 312);
   /*
     Subtle line on dark paper (~0.30 L): a bit more prominent than a hairline
-    against --background 0.16, never near-white.
+    against --bg-page 0.16, never near-white.
   */
-  --border: oklch(0.30 0 0);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --status: oklch(0.72 0.19 142);
-  --status-foreground: oklch(0.16 0 0);
+  --border-subtle: oklch(0.30 0 0);
+  --border-focus: oklch(0.556 0 0);
+  --success: oklch(0.72 0.19 152);
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.45);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.3);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.30 0 0);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-outline outline-focus/50;
   }
 
   html {
@@ -264,7 +194,7 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-page font-sans text-primary antialiased;
   }
 
   h1,
@@ -288,14 +218,25 @@
   animation: marquee 32s linear infinite;
 }
 
-/* Inline text links (not buttons / nav) — dotted underline */
+/* Inline text links (not buttons / nav) — dotted underline; hover = purple, no line */
 @utility link-text {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-thickness: max(1px, 0.06em);
   text-underline-offset: 0.22em;
-  transition-property: color;
-  transition-duration: 300ms;
+  text-decoration-color: currentcolor;
+  transition-property: color, text-decoration-color, text-decoration-line;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+    text-decoration: none;
+    text-decoration-line: none;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0;
+    border-bottom-width: 0;
+  }
 }
 
 /* Mono — sentence-case mono labels (token only for now) */
@@ -383,12 +324,12 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--border) 70%, transparent) 1px,
+      color-mix(in oklab, var(--border-subtle) 70%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--border) 70%, transparent) 1px,
+      color-mix(in oklab, var(--border-subtle) 70%, transparent) 1px,
       transparent 1px
     );
   background-size: 56px 56px;

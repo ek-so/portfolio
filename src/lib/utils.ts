@@ -2,7 +2,7 @@ import { createCn } from "cn/config";
 
 /**
  * Custom `text-*` type tokens must be registered as font-size, otherwise
- * `cn()` treats them as text-color and drops them next to `text-foreground`
+ * `cn()` treats them as text-color and drops them next to `text-primary`
  * (e.g. outline buttons losing Description Accent).
  */
 export const cn = createCn({

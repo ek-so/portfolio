@@ -65,19 +65,19 @@ const projectLayouts = [
       <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
         <div class="relative z-20 w-full space-y-6">
           <h1 class="text-h1 text-balance">
-            <span class="block text-muted-foreground">Hey there, I'm Kate 👋🏻</span>
-            <span class="block text-foreground">
+            <span class="block text-muted">Hey there, I'm Kate 👋🏻</span>
+            <span class="block text-primary">
               Product designer for 12+ years
             </span>
           </h1>
-          <p class="mx-auto max-w-2xl text-lead text-muted-foreground">
+          <p class="mx-auto max-w-2xl text-lead text-muted">
             I started in an agency, then moved into product. I've worked on both
             B2C and B2B, across large companies and small startups. Currently at{" "}
             <a
               href="https://www.elastic.co/"
               target="_blank"
               rel="noreferrer"
-              class="link-text transition-colors hover:text-ink-subtle"
+              class="link-text"
             >
               Elastic
             </a>.
@@ -161,7 +161,7 @@ const projectLayouts = [
       rails={false}
       marks={false}
       bottomBorder
-      background="bg-background bg-grid"
+      background="bg-page bg-grid"
       class="relative isolate flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
     >
       {/* Copy under pins; open cards/pins stack above heading + LinkedIn CTA. */}
@@ -169,11 +169,11 @@ const projectLayouts = [
         <div class="pointer-events-none flex flex-col items-center gap-6 text-center">
           <div class="space-y-3">
             <p
-              class="text-mono-caps text-muted-foreground"
+              class="text-mono-caps text-muted"
             >
               Reviews
             </p>
-            <h2 class="text-h2 text-foreground">
+            <h2 class="text-h2 text-primary">
               Kind words from my colleagues
             </h2>
           </div>
@@ -207,21 +207,21 @@ const projectLayouts = [
       marks
       bottomBorder
       markStops={petColumnStops}
-      background="bg-surface"
+      background="bg-fill-card"
       class="scroll-mt-28 overflow-visible pt-16 md:pt-24"
     >
       <Container>
         {/* mb matches section pt so space under title = space above eyebrow */}
         <div class="mb-16 space-y-3 md:mb-24">
-          <p class="text-mono-caps text-muted-foreground">Pet projects</p>
-          <h2 class="text-h1 text-foreground text-pretty">
+          <p class="text-mono-caps text-muted">Pet projects</p>
+          <h2 class="text-h1 text-primary text-pretty">
             Things I build on the side
           </h2>
         </div>
       </Container>
 
       <!-- Full page-width rule under the header (beyond the content frame). -->
-      <div class="relative border-t border-border" aria-hidden="true">
+      <div class="relative border-t border-outline" aria-hidden="true">
         <FrameEdgeMarks edge="top" stops={petColumnStops} />
       </div>
 
@@ -233,7 +233,7 @@ const projectLayouts = [
               <div
                 class={cn(
                   "relative min-h-0 overflow-visible",
-                  index < petColumns.length - 1 && "border-r border-border",
+                  index < petColumns.length - 1 && "border-r border-outline",
                 )}
               >
                 <ProjectCard
@@ -286,14 +286,14 @@ const projectLayouts = [
       markEdge="both"
       bottomBorder
       railTone="dark"
-      background="bg-background"
-      class="dark scroll-mt-28 text-foreground"
+      background="bg-page"
+      class="dark scroll-mt-28 text-primary"
     >
       <div class="overflow-hidden">
         <Container class="flex flex-col pt-16 md:pt-24">
           <ContactHeadline client:visible />
           <p
-            class="text-description mt-6 text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:mt-8"
+            class="text-description mt-6 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))] md:mt-8"
           >
             ❤️ Made with love in 2027 by me and agents
           </p>

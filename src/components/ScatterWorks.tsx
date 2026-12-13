@@ -285,9 +285,9 @@ export function ScatterWorks({
             onPointerLeave={interactive ? onCardLeave : undefined}
             onClick={onCardClick}
             className={cn(
-              "fixed overflow-hidden border border-border/70 bg-surface",
+              "fixed overflow-hidden border border-outline/70 bg-fill-card",
               "transition-[border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-              interactive && "hover:border-foreground/10",
+              interactive && "hover:border-primary/10",
               !ready && "invisible",
             )}
             style={{
@@ -302,7 +302,7 @@ export function ScatterWorks({
                   className="absolute inset-0 size-full object-cover"
                 />
               ) : (
-                <div className="absolute inset-0 bg-muted" />
+                <div className="absolute inset-0 bg-fill-soft" />
               )}
             </div>
           </a>

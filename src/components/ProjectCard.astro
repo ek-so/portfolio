@@ -44,7 +44,7 @@ const mediaRadius = "rounded-[calc(var(--radius-4xl)-0.5rem)]";
  * Work media chrome — border / radius / shadow / 8px pad.
  */
 const mediaCardChrome =
-  "overflow-hidden rounded-4xl border border-border/70 bg-surface p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]";
+  "overflow-hidden rounded-4xl border border-outline/70 bg-fill-card p-(--card-media-inset) shadow-[0_1px_2px_rgb(0_0_0/0.03)]";
 const stacked = stack === "media-first" || stack === "copy-first";
 const revealAtBottom = stack === "media-first";
 ---
@@ -55,7 +55,7 @@ const revealAtBottom = stack === "media-first";
   data-stack={stack}
   data-hover={hover}
   class={cn(
-    "project-card group flex min-h-0 min-w-0 flex-col bg-surface",
+    "project-card group flex min-h-0 min-w-0 flex-col bg-fill-card",
     stacked ? "overflow-visible" : cn("overflow-hidden", mediaCardChrome),
     className,
   )}
@@ -79,11 +79,11 @@ const revealAtBottom = stack === "media-first";
               revealAtBottom ? "bottom-0" : "top-0",
             )}
           >
-            <h3 class="text-h4 text-foreground">
+            <h3 class="text-h4 text-primary">
               {title}
             </h3>
             {description && (
-              <p class="text-body line-clamp-2 text-muted-foreground">
+              <p class="text-body line-clamp-2 text-muted">
                 {description}
               </p>
             )}
@@ -112,7 +112,7 @@ const revealAtBottom = stack === "media-first";
                 ) : (
                   <div
                     class={cn(
-                      "absolute inset-0 size-full bg-muted",
+                      "absolute inset-0 size-full bg-fill-soft",
                       mediaRadius,
                     )}
                   />
@@ -120,7 +120,7 @@ const revealAtBottom = stack === "media-first";
               }
               {
                 nda && (
-                  <span class="text-mono-caps pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 text-muted-foreground backdrop-blur-sm">
+                  <span class="text-mono-caps pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-outline/70 bg-fill-card/90 px-2.5 py-1 text-muted backdrop-blur-sm">
                     NDA
                   </span>
                 )
@@ -144,7 +144,7 @@ const revealAtBottom = stack === "media-first";
           ) : (
             <div
               class={cn(
-                "project-card-image absolute inset-0 bg-muted",
+                "project-card-image absolute inset-0 bg-fill-soft",
                 mediaRadius,
               )}
             />
@@ -153,7 +153,7 @@ const revealAtBottom = stack === "media-first";
 
         {
           nda && (
-            <span class="text-mono-caps pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-border/70 bg-surface/90 px-2.5 py-1 text-muted-foreground backdrop-blur-sm">
+            <span class="text-mono-caps pointer-events-none absolute top-3 right-3 z-20 rounded-pill border border-outline/70 bg-fill-card/90 px-2.5 py-1 text-muted backdrop-blur-sm">
               NDA
             </span>
           )
@@ -165,8 +165,8 @@ const revealAtBottom = stack === "media-first";
             caption === "top" ? "top-0" : "bottom-0",
           )}
         >
-          <p class="text-description text-muted-foreground">{meta}</p>
-          <h3 class="text-h4 text-foreground">
+          <p class="text-description text-muted">{meta}</p>
+          <h3 class="text-h4 text-primary">
             {title}
           </h3>
         </div>
@@ -192,7 +192,7 @@ const revealAtBottom = stack === "media-first";
    * caption=bottom → image goes up → card shifts down; caption=top → reverse.
    */
   .project-card[data-hover="media"]:hover {
-    border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    border-color: color-mix(in oklab, var(--ink) 10%, transparent);
     box-shadow: var(--shadow-pill);
     transition-delay: 220ms;
   }
@@ -224,7 +224,7 @@ const revealAtBottom = stack === "media-first";
   }
 
   .project-card[data-hover="card"]:hover .project-card-media {
-    background-color: var(--surface-muted);
+    background-color: var(--fill-muted);
     transition-delay: 220ms;
   }
 
@@ -244,7 +244,7 @@ const revealAtBottom = stack === "media-first";
   .project-card[data-hover="card"]:hover .project-card-image {
     position: relative;
     z-index: 41;
-    border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    border-color: color-mix(in oklab, var(--ink) 10%, transparent);
     transition-delay: 220ms;
   }
 

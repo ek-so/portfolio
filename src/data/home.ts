@@ -51,13 +51,6 @@ export const projects = [
   },
 ] as const;
 
-export const clientAvatars = [
-  "/placeholders/avatar-1.jpg",
-  "/placeholders/avatar-2.jpg",
-  "/placeholders/avatar-3.jpg",
-  "/placeholders/avatar-4.jpg",
-] as const;
-
 export const logos = [
   "Luminary",
   "45 Degrees",

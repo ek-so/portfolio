@@ -8,7 +8,7 @@ export const site = {
   /** Place a PDF at this public path when ready. */
   cvUrl: "/cv.pdf",
   availability: "Open to new projects",
-  clientsLabel: "99+ Happy clients",
+  locationLabel: "Berlin",
   nav: [
     { label: "Works", href: "#work" },
     { label: "Experience", href: "#experience" },

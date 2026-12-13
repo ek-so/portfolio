@@ -1,25 +1,35 @@
 ---
 import Band from "@/components/Band.astro";
 import { site } from "@/config/site";
-import { clientAvatars, logos } from "@/data/home";
+import { logos } from "@/data/home";
+
+interface Props {
+  /** Optional map image for the location circle; empty placeholder until set. */
+  mapSrc?: string;
+}
+
+const { mapSrc } = Astro.props;
 ---
 
 <Band
   contentClass="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
 >
   <div class="flex items-center gap-3">
-    <div class="flex -space-x-2">
-      {
-        clientAvatars.map((src) => (
-          <img
-            src={src}
-            alt=""
-            class="size-9 rounded-full border-2 border-background object-cover"
-          />
-        ))
-      }
-    </div>
-    <p class="text-body-accent text-foreground">{site.clientsLabel}</p>
+    {
+      mapSrc ? (
+        <img
+          src={mapSrc}
+          alt=""
+          class="size-9 shrink-0 rounded-full border-2 border-background object-cover"
+        />
+      ) : (
+        <span
+          class="size-9 shrink-0 rounded-full border-2 border-background bg-surface-muted"
+          aria-hidden="true"
+        />
+      )
+    }
+    <p class="text-body-accent text-foreground">{site.locationLabel}</p>
   </div>
 
   <div class="flex flex-wrap items-center gap-x-8 gap-y-3">

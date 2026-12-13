@@ -58,7 +58,7 @@ export function PillInput({
       ref={formRef}
       onSubmit={handleSubmit}
       className={cn(
-        "relative flex items-center rounded-pill border border-outline/80 bg-fill-card shadow-pill",
+        "relative flex items-center rounded-pill border border-outline/80 bg-fill-basic shadow-pill",
         compact ? "w-fit gap-1 p-1" : "w-full gap-2 p-2",
         "transition-colors duration-200 has-[:focus]:border-accent-foreground",
         className,

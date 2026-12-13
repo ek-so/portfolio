@@ -33,12 +33,11 @@ import { ArrowUpRightIcon, DownloadIcon } from "lucide-react";
 /** Role color tokens — light (:root) and dark (.dark). Name + value only. */
 const colorTokens = [
   { name: "--bg-page", swatch: "bg-page", light: "oklch(0.975 0 0)", dark: "oklch(0.16 0 0)" },
-  { name: "--fill-card", swatch: "bg-fill-card", light: "oklch(1 0 0)", dark: "oklch(0.205 0 0)" },
-  { name: "--card-fill", swatch: "bg-card-fill", light: "#fff", dark: "#161616" },
+  { name: "--fill-basic", swatch: "bg-fill-basic", light: "oklch(1 0 0)", dark: "oklch(0.20 0 0)" },
   { name: "--fill-muted", swatch: "bg-fill-muted", light: "oklch(0.97 0 0)", dark: "oklch(0.24 0 0)" },
   { name: "--fill-soft", swatch: "bg-fill-soft", light: "oklch(0.955 0 0)", dark: "oklch(0.269 0 0)" },
   { name: "--ink", swatch: "bg-primary", light: "oklch(0.145 0 0)", dark: "oklch(0.985 0 0)" },
-  { name: "--ink-on-inverse", swatch: "bg-on-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
+  { name: "--ink-inverse", swatch: "bg-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
   { name: "--ink-muted", swatch: "bg-muted", light: "oklch(0.55 0 0)", dark: "oklch(0.708 0 0)" },
   { name: "--ink-subtle", swatch: "bg-subtle", light: "oklch(0.42 0 0)", dark: "oklch(0.72 0 0)" },
   { name: "--accent", swatch: "bg-accent", light: "oklch(0.62 0.30 312)", dark: "oklch(0.82 0.22 312)" },
@@ -428,7 +427,7 @@ const samplePet = petProjects[0]!;
             <div class="flex items-center gap-3">
               <span
                 class={cn(
-                  "size-10 border border-outline bg-fill-card",
+                  "size-10 border border-outline bg-fill-basic",
                   token.className,
                 )}
               />
@@ -460,7 +459,7 @@ const samplePet = petProjects[0]!;
                     <span class="inline-flex items-center gap-2">
                       <span
                         class={cn(
-                          "size-10 shrink-0 rounded-lg border border-outline/50 bg-fill-card",
+                          "size-10 shrink-0 rounded-lg border border-outline/50 bg-fill-basic",
                           token.className,
                         )}
                       />
@@ -473,7 +472,7 @@ const samplePet = petProjects[0]!;
                     <span class="dark inline-flex items-center gap-2 rounded-sm bg-page p-1">
                       <span
                         class={cn(
-                          "size-10 shrink-0 rounded-lg border border-outline/50 bg-fill-card",
+                          "size-10 shrink-0 rounded-lg border border-outline/50 bg-fill-basic",
                           token.className,
                         )}
                       />
@@ -529,7 +528,7 @@ const samplePet = petProjects[0]!;
           rails · marks · bottomBorder · background · as
         </p>
         <Block rails={false} marks={false} bottomBorder={false}>
-          <div class="border border-outline bg-fill-card p-4 text-sm">
+          <div class="border border-outline bg-fill-basic p-4 text-sm">
             Plain block content (rails/marks off for this reference).
           </div>
         </Block>
@@ -662,9 +661,8 @@ const samplePet = petProjects[0]!;
           />
         </div>
         <p class="text-xs text-muted">
-          Work: muted fill, white + shadow-card-hover on hover. Pet: card-fill
-          chrome. Caption top → badge bottom-left; caption bottom → badge
-          top-right.
+          All cards: fill-basic at rest and hover. Work/pet hover: shadow-card-hover.
+          Caption top → badge bottom-left; caption bottom → badge top-right.
         </p>
       </article>
 
@@ -729,7 +727,7 @@ const samplePet = petProjects[0]!;
           client:visible · rotating verb
         </p>
         <div
-          class="border border-outline bg-primary p-6 text-on-inverse"
+          class="border border-outline bg-primary p-6 text-inverse"
         >
           <ContactHeadline client:visible />
         </div>
@@ -741,7 +739,7 @@ const samplePet = petProjects[0]!;
           client:visible · fit-to-width progressive blur
         </p>
         <div
-          class="overflow-hidden border border-outline bg-primary px-4 py-8 text-on-inverse"
+          class="overflow-hidden border border-outline bg-primary px-4 py-8 text-inverse"
         >
           <FooterWordmark client:visible />
         </div>

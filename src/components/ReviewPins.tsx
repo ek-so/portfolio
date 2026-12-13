@@ -132,7 +132,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 setOpenIndex((current) => (current === index ? null : index));
               }}
               className={cn(
-                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_4px] bg-fill-card p-0.5 shadow-pill",
+                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_4px] bg-fill-basic p-0.5 shadow-pill",
                 "outline-none focus-visible:ring-[3px] focus-visible:ring-focus/50",
                 !reduceMotion &&
                   "transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:scale-105",
@@ -158,7 +158,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 role="dialog"
                 aria-label={`Comment from ${name}`}
                 className={cn(
-                  "absolute z-50 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-outline/70 bg-fill-card p-3.5 shadow-float",
+                  "absolute z-50 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-outline/70 bg-fill-basic p-3.5 shadow-float",
                   PLACE_CLASS[slot.card],
                 )}
                 onPointerDown={(event) => event.stopPropagation()}

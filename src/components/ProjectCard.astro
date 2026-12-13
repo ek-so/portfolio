@@ -42,10 +42,10 @@ const {
 const mediaRadius = "rounded-card-inner";
 /**
  * Shared chrome: Hamza pad / radius / rest shadow.
- * Pet keeps white `--card-fill`. Work rests on muted fill, white on hover.
+ * Pet and Work rest on white `--fill-basic`. Work picks up hover shadow.
  */
 const mediaCardChrome =
-  "overflow-hidden rounded-card p-(--card-pad) shadow-card";
+  "overflow-hidden rounded-card bg-fill-basic p-(--card-pad) shadow-card";
 const stacked = stack === "media-first" || stack === "copy-first";
 const revealAtBottom = stack === "media-first";
 /** Caption top-left → badge bottom-left; caption bottom-left → badge top-right. */
@@ -61,7 +61,7 @@ const workBadgePos =
   class={cn(
     "project-card group flex min-h-0 min-w-0 flex-col",
     stacked
-      ? "overflow-visible bg-fill-card"
+      ? "overflow-visible bg-fill-basic"
       : cn("overflow-hidden", mediaCardChrome),
     className,
   )}
@@ -100,7 +100,7 @@ const workBadgePos =
           */}
           <div
             class={cn(
-              "project-card-image relative z-[1] flex size-full min-h-0 flex-col bg-card-fill",
+              "project-card-image relative z-[1] flex size-full min-h-0 flex-col bg-fill-basic",
               mediaCardChrome,
             )}
           >
@@ -196,11 +196,10 @@ const workBadgePos =
    * caption=bottom → image goes up → card shifts down; caption=top → reverse.
    */
   .project-card[data-hover="media"] {
-    background-color: var(--fill-muted);
+    background-color: var(--fill-basic);
   }
 
   .project-card[data-hover="media"]:hover {
-    background-color: var(--fill-card);
     box-shadow: var(--shadow-card-hover);
     transition-delay: 220ms;
   }

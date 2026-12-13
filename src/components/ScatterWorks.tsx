@@ -8,7 +8,6 @@ export type ScatterWorkItem = {
   meta: string;
   image?: string;
   href?: string;
-  nda?: boolean;
 };
 
 type ScatterWorksProps = {
@@ -316,7 +315,7 @@ export function ScatterWorks({
             onPointerLeave={interactive ? onCardLeave : undefined}
             onClick={onCardClick}
             className={cn(
-              "fixed overflow-hidden rounded-card bg-fill-muted shadow-card",
+              "fixed overflow-hidden rounded-card bg-fill-basic shadow-card",
               !ready && "invisible",
             )}
             style={{
@@ -336,11 +335,6 @@ export function ScatterWorks({
               ) : (
                 <div className="absolute inset-0 bg-fill-soft" />
               )}
-              {project.nda ? (
-                <span className="card-badge top-[var(--badge-inset)] right-[var(--badge-inset)]">
-                  NDA
-                </span>
-              ) : null}
             </div>
           </a>
         );

@@ -67,7 +67,6 @@
   --shadow-card: var(--elevation-card);
   --shadow-card-hover: var(--elevation-card-hover);
 
-  --color-card-fill: var(--card-fill);
   --radius-card: var(--card-radius);
   --radius-card-inner: calc(var(--card-radius) - var(--card-pad));
   --color-badge-fill: var(--badge-fill);
@@ -77,13 +76,13 @@
   --container-landing: var(--width-landing);
   --container-reading: var(--width-reading);
 
-  /* Role colors → bg-page, bg-fill-card, text-primary, border-outline, … */
+  /* Role colors → bg-page, bg-fill-basic, text-primary, border-outline, … */
   --color-page: var(--bg-page);
-  --color-fill-card: var(--fill-card);
+  --color-fill-basic: var(--fill-basic);
   --color-fill-muted: var(--fill-muted);
   --color-fill-soft: var(--fill-soft);
   --color-primary: var(--ink);
-  --color-on-inverse: var(--ink-on-inverse);
+  --color-inverse: var(--ink-inverse);
   --color-muted: var(--ink-muted);
   --color-subtle: var(--ink-subtle);
   --color-accent: var(--accent);
@@ -137,8 +136,6 @@
   /* Horizontal inset inside the frame — wide sections vs narrow bands/menu */
   --content-px: 80px;
   --content-px-narrow: 24px;
-  /* Work/pet chrome fill (Hamza --color-preview-bg) */
-  --card-fill: #fff;
   --card-radius: 16px;
   /* Inner pad between chrome and media (Hamza .wk-frame padding) */
   --card-pad: 4px;
@@ -172,12 +169,12 @@
   /* Background */
   --bg-page: oklch(0.975 0 0);
   /* Fills */
-  --fill-card: oklch(1 0 0);
+  --fill-basic: oklch(1 0 0);
   --fill-muted: oklch(0.97 0 0);
   --fill-soft: oklch(0.955 0 0);
   /* Text */
   --ink: oklch(0.145 0 0);
-  --ink-on-inverse: oklch(0.985 0 0);
+  --ink-inverse: oklch(0.985 0 0);
   --ink-muted: oklch(0.55 0 0);
   --ink-subtle: oklch(0.42 0 0);
   --accent: oklch(0.62 0.30 312);
@@ -189,11 +186,11 @@
 
 .dark {
   --bg-page: oklch(0.16 0 0);
-  --fill-card: oklch(0.205 0 0);
+  --fill-basic: oklch(0.20 0 0);
   --fill-muted: oklch(0.24 0 0);
   --fill-soft: oklch(0.269 0 0);
   --ink: oklch(0.985 0 0);
-  --ink-on-inverse: oklch(0.205 0 0);
+  --ink-inverse: oklch(0.205 0 0);
   --ink-muted: oklch(0.708 0 0);
   --ink-subtle: oklch(0.72 0 0);
   --accent: oklch(0.82 0.22 312);
@@ -207,7 +204,6 @@
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.45);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.3);
-  --card-fill: #161616;
   --elevation-card: 0 0 0 1px rgb(255 255 255 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4);
   --elevation-card-hover: 0 0 0 1px rgb(255 255 255 / 0.15),

@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-on-inverse shadow-float hover:bg-primary/90",
+          "bg-primary text-inverse shadow-float hover:bg-primary/90",
         outline:
-          "border border-outline bg-fill-card text-primary shadow-pill transition-[box-shadow,border-color,background-color] hover:border-primary/20 hover:bg-fill-card hover:shadow-[0_4px_20px_rgb(0_0_0/0.07)]",
+          "border border-outline bg-fill-basic text-primary shadow-pill transition-[box-shadow,border-color,background-color] hover:border-primary/20 hover:bg-fill-basic hover:shadow-[0_4px_20px_rgb(0_0_0/0.07)]",
         secondary:
           "bg-fill-soft text-primary shadow-pill hover:bg-fill-soft",
         ghost: "hover:bg-fill-soft hover:text-primary",

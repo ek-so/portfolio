@@ -51,12 +51,11 @@ export const projects = [
   },
 ] as const;
 
-export const logos = [
-  "Luminary",
-  "45 Degrees",
-  "Codecraft",
-  "Frequencii",
-  "Vortex",
+/** Languages shown in the SocialProof strip (edit order/names here). */
+export const languages = [
+  { name: "English", flagSrc: "/flags/us.svg" },
+  { name: "Russian", flagSrc: "/flags/ru.svg" },
+  { name: "German", flagSrc: "/flags/de.svg" },
 ] as const;
 
 export const services = [

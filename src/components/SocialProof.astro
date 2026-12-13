@@ -1,7 +1,8 @@
 ---
 import Band from "@/components/Band.astro";
+import { BerlinStatus } from "@/components/BerlinStatus";
 import { site } from "@/config/site";
-import { logos } from "@/data/home";
+import { languages } from "@/data/home";
 
 interface Props {
   /** Optional map image for the location circle; empty placeholder until set. */
@@ -29,13 +30,30 @@ const { mapSrc } = Astro.props;
         />
       )
     }
-    <p class="text-body-accent text-foreground">{site.locationLabel}</p>
+    <p class="text-body-accent text-foreground">
+      {site.locationLabel}<BerlinStatus client:visible />
+    </p>
   </div>
 
   <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
     {
-      logos.map((logo) => (
-        <span class="text-body-accent text-ink-subtle/80">{logo}</span>
+      languages.map((lang) => (
+        <span class="text-body-accent inline-flex items-center gap-2 text-ink-subtle/80">
+          <span
+            class="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-border/60"
+            aria-hidden="true"
+          >
+            <img
+              src={lang.flagSrc}
+              alt=""
+              width="16"
+              height="12"
+              class="size-full object-cover"
+              loading="lazy"
+            />
+          </span>
+          {lang.name}
+        </span>
       ))
     }
   </div>

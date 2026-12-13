@@ -3,15 +3,19 @@ import { setPagePull } from "@/lib/page-pull";
 
 /** Card pull / gather range (px). */
 const MAX_PULL = 96;
-/** Page content shift is the same curve, lower cap. */
-const PAGE_SHIFT = 72;
-/** ~offset = pull * 0.5 with extra taper. */
-const GAIN = 0.5;
+/** Page content shift — clearly visible 60–80px. */
+const PAGE_SHIFT = 80;
+/** Trackpad deltas accumulate to the cap on a normal swipe. */
+const GAIN = 0.85;
 const STIFFNESS = 350;
 const DAMPING = 30;
 const REST_PX = 0.45;
 const REST_VEL = 14;
-const GESTURE_GAP_MS = 70;
+/** Finger-up / wheel-idle: spring home without waiting for inertia to die. */
+const RELEASE_IDLE_MS = 90;
+/** Consecutive decaying ticks after a real peak → trackpad inertia, not pull. */
+const DECAY_STREAK = 4;
+const GESTURE_GAP_MS = 140;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -31,6 +35,11 @@ function atPageTop(): boolean {
 /**
  * Pull-to-refresh motion at the top (no refresh): page content rubber-bands
  * down; scatter cards follow the same pull value. Header stays outside.
+ *
+ * Stretch while the user is still pulling (negative wheel at scrollY 0, or
+ * touch down). Spring only on release — not on the first wheel tick, and not
+ * on noisy intra-gesture magnitude dips. `overscroll-behavior-y: none` on
+ * html/body (CSS + here) so native rubber-band does not swallow the gesture.
  */
 export function ElasticPage() {
   React.useEffect(() => {
@@ -56,7 +65,8 @@ export function ElasticPage() {
     let lastTs = 0;
     let lastMag = 0;
     let peakMag = 0;
-    let coasting = false;
+    let decayStreak = 0;
+    let releaseTimer = 0;
 
     function apply(value: number) {
       offset = Math.max(0, value);
@@ -71,7 +81,13 @@ export function ElasticPage() {
       cancelAnimationFrame(springFrame);
     }
 
+    function clearReleaseTimer() {
+      window.clearTimeout(releaseTimer);
+      releaseTimer = 0;
+    }
+
     function startSpring() {
+      clearReleaseTimer();
       if (springing) return;
       if (offset <= REST_PX && Math.abs(velocity) < REST_VEL) {
         velocity = 0;
@@ -104,12 +120,19 @@ export function ElasticPage() {
       springFrame = requestAnimationFrame(step);
     }
 
+    function armRelease() {
+      clearReleaseTimer();
+      releaseTimer = window.setTimeout(() => {
+        if (offset > 0) startSpring();
+      }, RELEASE_IDLE_MS);
+    }
+
     function stretch(force: number) {
       if (force <= 0) return;
       stopSpring();
       velocity = 0;
       const t = offset / MAX_PULL;
-      const resist = Math.max(0.12, (1 - t) ** 2);
+      const resist = Math.max(0.18, (1 - t) ** 1.6);
       apply(clamp(offset + force * GAIN * resist, 0, MAX_PULL));
     }
 
@@ -117,60 +140,72 @@ export function ElasticPage() {
       if (!atPageTop() && offset > 0) {
         stopSpring();
         velocity = 0;
-        coasting = false;
+        decayStreak = 0;
         apply(0);
       }
     }
 
     function onWheel(event: WheelEvent) {
       snapPullIfScrolled();
-      if (!atPageTop()) return;
-
       const dy = wheelDeltaY(event);
-      // Block native rubber-band so it doesn't stack on our pull.
-      if (dy < 0) event.preventDefault();
 
-      const now = performance.now();
-      const dt = lastTs === 0 ? 0 : now - lastTs;
-      lastTs = now;
-
-      if (dy >= 0) {
-        coasting = false;
-        peakMag = 0;
-        lastMag = 0;
+      if (!atPageTop()) {
         if (offset > 0) startSpring();
         return;
       }
 
+      if (dy >= 0) {
+        lastTs = performance.now();
+        lastMag = 0;
+        peakMag = 0;
+        decayStreak = 0;
+        if (offset > 0) startSpring();
+        return;
+      }
+
+      // Two-finger swipe down / wheel up at the top — take the gesture
+      // from Safari/Chrome native bounce.
+      event.preventDefault();
+
       const mag = -dy;
+      const now = performance.now();
+      const dt = lastTs === 0 ? GESTURE_GAP_MS + 1 : now - lastTs;
+      lastTs = now;
+
       const fresh = dt > GESTURE_GAP_MS || lastMag === 0;
       if (fresh) {
-        coasting = false;
+        decayStreak = 0;
         peakMag = mag;
         lastMag = mag;
         stretch(mag);
-        startSpring();
+        armRelease();
         return;
       }
 
       peakMag = Math.max(peakMag, mag);
-      const slowing = mag < lastMag * 0.9 || mag < peakMag * 0.75;
+      if (mag < lastMag * 0.92) decayStreak += 1;
+      else decayStreak = 0;
       lastMag = mag;
 
-      if (coasting || slowing) {
-        coasting = true;
-        if (offset > 0) startSpring();
+      // Inertia after a real pull: several decaying ticks well below peak.
+      const inertia =
+        offset > 12 &&
+        decayStreak >= DECAY_STREAK &&
+        mag < peakMag * 0.5;
+      if (inertia) {
+        startSpring();
         return;
       }
 
       stretch(mag);
+      armRelease();
     }
 
     function onTouchStart(event: TouchEvent) {
       touchStartY = event.touches[0]?.clientY ?? 0;
       stopSpring();
       velocity = 0;
-      coasting = false;
+      decayStreak = 0;
       peakMag = 0;
       lastMag = 0;
     }
@@ -183,7 +218,10 @@ export function ElasticPage() {
       if (delta > 0 || offset > 0) {
         event.preventDefault();
       }
-      if (delta > 0) stretch(delta);
+      if (delta > 0) {
+        stretch(delta);
+        clearReleaseTimer();
+      }
     }
 
     function onTouchEnd() {
@@ -215,6 +253,7 @@ export function ElasticPage() {
 
     return () => {
       stopSpring();
+      clearReleaseTimer();
       window.removeEventListener("scroll", snapPullIfScrolled);
       window.removeEventListener("scrollend", snapPullIfScrolled);
       window.removeEventListener("wheel", onWheel, true);

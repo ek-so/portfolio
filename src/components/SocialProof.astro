@@ -2,7 +2,6 @@
 import Band from "@/components/Band.astro";
 import { BerlinStatus } from "@/components/BerlinStatus";
 import { SiteSettings } from "@/components/SiteSettings";
-import { site } from "@/config/site";
 
 interface Props {
   /** Optional map image for the location circle; empty placeholder until set. */
@@ -31,9 +30,7 @@ const { mapSrc } = Astro.props;
         />
       )
     }
-    <p class="text-description-accent text-primary">
-      {site.locationLabel}<BerlinStatus client:visible />
-    </p>
+    <BerlinStatus client:visible />
   </div>
 
   <SiteSettings client:load />

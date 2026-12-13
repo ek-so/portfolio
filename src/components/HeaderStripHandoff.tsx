@@ -89,10 +89,7 @@ export function HeaderBerlin({
           aria-hidden="true"
         />
       )}
-      <p className="text-description-accent truncate text-primary">
-        {locationLabel}
-        <BerlinStatus />
-      </p>
+      <BerlinStatus locationLabel={locationLabel} />
     </div>
   );
 }

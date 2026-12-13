@@ -1,13 +1,17 @@
 import * as React from "react";
 import {
+  ClockIcon,
   CloudFogIcon,
   CloudIcon,
   CloudLightningIcon,
   CloudRainIcon,
   CloudSnowIcon,
   CloudSunIcon,
+  MapPinIcon,
   SunIcon,
 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const BERLIN = { lat: 52.52, lon: 13.405 } as const;
@@ -89,18 +93,25 @@ function WeatherIcon({
   }
 }
 
-const Dot = () => (
-  <span className="text-outline" aria-hidden="true">
-    {" "}
-    ·{" "}
-  </span>
+/** Same rest look as Mode/Sound menu chips; display-only, no hover. */
+const chipClass = cn(
+  buttonVariants({ variant: "menu", size: "default" }),
+  "pointer-events-none text-description-accent hover:bg-transparent hover:text-subtle",
 );
 
+type BerlinStatusProps = {
+  className?: string;
+  locationLabel?: string;
+};
+
 /**
- * Live Berlin clock + Open-Meteo weather for the SocialProof strip.
+ * Live Berlin clock + Open-Meteo weather as three menu-styled chips.
  * Time always shows; weather reserves space and hides content on fetch failure.
  */
-export function BerlinStatus({ className }: { className?: string }) {
+export function BerlinStatus({
+  className,
+  locationLabel = site.locationLabel,
+}: BerlinStatusProps) {
   const [time, setTime] = React.useState(formatBerlinTime);
   const [weather, setWeather] = React.useState<WeatherState | null>(null);
 
@@ -159,29 +170,25 @@ export function BerlinStatus({ className }: { className?: string }) {
   }, []);
 
   return (
-    <span
-      className={cn(
-        "text-description-accent inline-flex items-center text-primary",
-        className,
-      )}
-    >
-      {/* Reserved weather slot — keeps width even when fetch fails */}
-      <span className="inline-flex items-center">
-        <Dot />
-        <span
-          className="inline-flex h-4 min-w-[3.75rem] items-center gap-1.5"
-          aria-live="polite"
-        >
+    <div className={cn("flex items-center gap-2", className)}>
+      <span className={chipClass}>
+        <MapPinIcon className="size-4" strokeWidth={2.25} aria-hidden />
+        {locationLabel}
+      </span>
+      <span className={chipClass} aria-live="polite">
+        <span className="inline-flex min-w-[2.75rem] items-center justify-center gap-2">
           {weather ? (
             <>
               <WeatherIcon kind={weather.kind} className="size-4 shrink-0" />
-              <span>{`${Math.round(weather.tempC)}°`}</span>
+              {`${Math.round(weather.tempC)}°`}
             </>
           ) : null}
         </span>
       </span>
-      <Dot />
-      <time dateTime={`T${time}`}>{time}</time>
-    </span>
+      <time className={chipClass} dateTime={`T${time}`}>
+        <ClockIcon className="size-4" strokeWidth={2.25} aria-hidden />
+        {time}
+      </time>
+    </div>
   );
 }

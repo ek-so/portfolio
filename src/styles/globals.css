@@ -277,21 +277,17 @@
 }
 
 #page-elastic.is-bounce-footer .footer-lift {
-  animation: footer-lift 0.6s;
+  animation: footer-lift 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Rise 0.36s; return 0.24s — same return as the top page-bounce. */
+/* Same timing as page-bounce. */
 @keyframes footer-lift {
-  0% {
-    --footer-lift: 0px;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  60% {
-    --footer-lift: var(--footer-lift-max);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  0%,
   100% {
     --footer-lift: 0px;
+  }
+  40% {
+    --footer-lift: var(--footer-lift-max);
   }
 }
 

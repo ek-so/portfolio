@@ -128,8 +128,8 @@ export function useSitePreferences() {
 type SiteSettingsProps = {
   className?: string;
   /**
-   * `strip` — outline buttons with Mode / Sound labels (Berlin band).
-   * `icons` — icon-only outline buttons (header pill).
+   * `strip` — menu buttons with Mode / Sound labels (Berlin band).
+   * `icons` — icon-only menu buttons (header settings cluster).
    */
   variant?: "strip" | "icons";
 };
@@ -150,7 +150,7 @@ export function SiteSettings({
       <div className={cn("flex items-center gap-1.5", className)}>
         <Button
           type="button"
-          variant="outline"
+          variant="menu"
           size="icon-sm"
           aria-label={themeLabel(theme)}
           title={themeLabel(theme)}
@@ -160,7 +160,7 @@ export function SiteSettings({
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="menu"
           size="icon-sm"
           aria-label={soundLabel}
           title={soundLabel}
@@ -181,7 +181,7 @@ export function SiteSettings({
     <div className={cn("flex items-center gap-2", className)}>
       <Button
         type="button"
-        variant="outline"
+        variant="menu"
         size="default"
         aria-label={themeLabel(theme)}
         title={themeLabel(theme)}
@@ -193,7 +193,7 @@ export function SiteSettings({
       </Button>
       <Button
         type="button"
-        variant="outline"
+        variant="menu"
         size="default"
         aria-label={soundLabel}
         title={soundLabel}

@@ -125,14 +125,14 @@ export function HeaderSettings({ className }: { className?: string }) {
     >
       {open ? (
         <div
-          className="bg-surface border-border shadow-pill flex items-center gap-1 rounded-pill border p-1"
+          className="flex items-center gap-0"
           role="group"
           aria-label="Site settings"
         >
           <SiteSettings variant="icons" />
           <Button
             type="button"
-            variant="outline"
+            variant="menu"
             size="icon-sm"
             aria-label="Close settings"
             onClick={() => setOpen(false)}
@@ -143,7 +143,7 @@ export function HeaderSettings({ className }: { className?: string }) {
       ) : (
         <Button
           type="button"
-          variant="outline"
+          variant="menu"
           size="icon-sm"
           aria-label="Open site settings"
           aria-expanded={false}

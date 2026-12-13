@@ -1,5 +1,6 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import BareLayout from "@/layouts/BareLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
 import Block from "@/components/Block.astro";
 import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
@@ -328,7 +329,7 @@ const sampleProject = projects[0]!;
 const samplePet = petProjects[0]!;
 ---
 
-<BaseLayout
+<BareLayout
   title={`Components · ${site.title}`}
   description="Essentials: design tokens and components used on the live site."
 >
@@ -580,9 +581,11 @@ const samplePet = petProjects[0]!;
         <p class="font-mono text-xs text-muted-foreground">
           BaseLayout · sticky · rails · marks · buttonVariants menu/outline
         </p>
-        <p class="text-sm text-muted-foreground">
-          Live in the page chrome above — logo, nav, CV download.
-        </p>
+        <div
+          class="relative overflow-hidden border border-border bg-background"
+        >
+          <SiteHeader />
+        </div>
       </article>
 
       <article class="space-y-3 border-t border-border pt-8">
@@ -591,7 +594,8 @@ const samplePet = petProjects[0]!;
           width="landing" | "reading" · sets --frame-max
         </p>
         <p class="text-sm text-muted-foreground">
-          Layout shell wrapping this page (landing via BaseLayout).
+          Layout shell on the homepage (landing via BaseLayout); this reference
+          page uses BareLayout (no site chrome).
         </p>
       </article>
 
@@ -818,4 +822,4 @@ const samplePet = petProjects[0]!;
       </article>
     </section>
   </main>
-</BaseLayout>
+</BareLayout>

@@ -26,8 +26,9 @@
   --text-title: var(--size-title);
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.03em;
+  /* Intros, work/project descriptions, future case-study body */
   --text-lead: var(--size-lead);
-  --text-lead--line-height: 1.5;
+  --text-lead--line-height: 1.625;
 
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
@@ -87,7 +88,8 @@
 
   --size-display: clamp(2.75rem, 6vw, 4rem);
   --size-title: clamp(1.75rem, 3vw, 2.625rem);
-  --size-lead: 1.125rem;
+  /* Matches former hero `text-lg`; slightly smaller on narrow viewports */
+  --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
 
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.14);

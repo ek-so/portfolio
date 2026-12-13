@@ -95,8 +95,28 @@ export function Experience({
         Math.max(0, (window.scrollY - start) / Math.max(1, end - start)),
       );
       setProgress(next);
-      // Visible at section entry; fades with timeline progress (sticky left column).
-      setLanguageOpacity(Math.max(0, 1 - next));
+
+      // Languages: fully visible as the heading enters, fade out over ~¼ viewport
+      // of scroll past the sticky-header line (much shorter than the timeline).
+      const rootStyles = getComputedStyle(document.documentElement);
+      const headerH =
+        Number.parseFloat(rootStyles.getPropertyValue("--site-header-height")) ||
+        72;
+      const stickyGap =
+        Number.parseFloat(
+          rootStyles.getPropertyValue("--sticky-gap-below-menu"),
+        ) || 48;
+      const langFadeStart = sectionTop - (headerH + stickyGap);
+      const langFadeEnd = langFadeStart + window.innerHeight * 0.25;
+      const langT = Math.min(
+        1,
+        Math.max(
+          0,
+          (window.scrollY - langFadeStart) /
+            Math.max(1, langFadeEnd - langFadeStart),
+        ),
+      );
+      setLanguageOpacity(1 - langT);
 
       const probe = trackTop + next * trackHeight;
       let reached = 0;
@@ -156,7 +176,7 @@ export function Experience({
         )}
         {languages && languages.length > 0 ? (
           <ul
-            className="mt-4 flex flex-wrap gap-x-6 gap-y-2"
+            className="mt-4 flex flex-col gap-2"
             style={{ opacity: languageOpacity }}
             aria-hidden={languageOpacity < 0.05}
           >

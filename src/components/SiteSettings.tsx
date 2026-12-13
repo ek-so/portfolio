@@ -19,6 +19,8 @@ import {
 } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 
+export const PREFERENCES_EVENT = "portfolio-preferences";
+
 function themeLabel(theme: ThemePreference): string {
   switch (theme) {
     case "system":
@@ -34,8 +36,12 @@ function themeLabel(theme: ThemePreference): string {
   }
 }
 
-function ThemeIcon({ theme }: { theme: ThemePreference }) {
-  const props = { className: "size-4", strokeWidth: 2.25, "aria-hidden": true as const };
+export function ThemeIcon({ theme }: { theme: ThemePreference }) {
+  const props = {
+    className: "size-4",
+    strokeWidth: 2.25,
+    "aria-hidden": true as const,
+  };
   switch (theme) {
     case "system":
       return <MonitorIcon {...props} />;
@@ -50,22 +56,34 @@ function ThemeIcon({ theme }: { theme: ThemePreference }) {
   }
 }
 
-/**
- * Appearance (System → Light → Dark) + Sound on/off for the SocialProof strip.
- * Theme is also applied by an inline head script to avoid a flash on load.
- */
-export function SiteSettings({ className }: { className?: string }) {
+function notifyPreferences() {
+  window.dispatchEvent(new Event(PREFERENCES_EVENT));
+}
+
+/** Shared Appearance + Sound preference state (localStorage + sync event). */
+export function useSitePreferences() {
   const [theme, setTheme] = React.useState<ThemePreference>("system");
   const [sound, setSound] = React.useState<SoundPreference>("on");
   const [ready, setReady] = React.useState(false);
 
-  React.useEffect(() => {
+  const syncFromStorage = React.useEffectEvent(() => {
     const nextTheme = readThemePreference();
     const nextSound = readSoundPreference();
     setTheme(nextTheme);
     setSound(nextSound);
     applyThemePreference(nextTheme);
+  });
+
+  React.useEffect(() => {
+    syncFromStorage();
     setReady(true);
+    const onSync = () => syncFromStorage();
+    window.addEventListener(PREFERENCES_EVENT, onSync);
+    window.addEventListener("storage", onSync);
+    return () => {
+      window.removeEventListener(PREFERENCES_EVENT, onSync);
+      window.removeEventListener("storage", onSync);
+    };
   }, []);
 
   React.useEffect(() => {
@@ -85,6 +103,7 @@ export function SiteSettings({ className }: { className?: string }) {
     }
     setTheme(next);
     applyThemePreference(next);
+    notifyPreferences();
   };
 
   const onSoundClick = () => {
@@ -95,6 +114,7 @@ export function SiteSettings({ className }: { className?: string }) {
       /* ignore */
     }
     setSound(next);
+    notifyPreferences();
   };
 
   const soundLabel =
@@ -102,25 +122,83 @@ export function SiteSettings({ className }: { className?: string }) {
       ? "Sound: On (click to mute)"
       : "Sound: Off (click to unmute)";
 
+  return { theme, sound, ready, onThemeClick, onSoundClick, soundLabel };
+}
+
+type SiteSettingsProps = {
+  className?: string;
+  /**
+   * `strip` — outline buttons with Mode / Sound labels (Berlin band).
+   * `icons` — icon-only outline buttons (header pill).
+   */
+  variant?: "strip" | "icons";
+};
+
+/**
+ * Appearance (System → Light → Dark) + Sound on/off.
+ * Theme is also applied by an inline head script to avoid a flash on load.
+ */
+export function SiteSettings({
+  className,
+  variant = "strip",
+}: SiteSettingsProps) {
+  const { theme, sound, onThemeClick, onSoundClick, soundLabel } =
+    useSitePreferences();
+
+  if (variant === "icons") {
+    return (
+      <div className={cn("flex items-center gap-1.5", className)}>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon-sm"
+          aria-label={themeLabel(theme)}
+          title={themeLabel(theme)}
+          onClick={onThemeClick}
+        >
+          <ThemeIcon theme={theme} />
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon-sm"
+          aria-label={soundLabel}
+          title={soundLabel}
+          aria-pressed={sound === "on"}
+          onClick={onSoundClick}
+        >
+          {sound === "on" ? (
+            <Volume2Icon className="size-4" strokeWidth={2.25} aria-hidden />
+          ) : (
+            <VolumeXIcon className="size-4" strokeWidth={2.25} aria-hidden />
+          )}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <Button
         type="button"
         variant="outline"
-        size="icon-sm"
+        size="default"
         aria-label={themeLabel(theme)}
         title={themeLabel(theme)}
+        className="text-description-accent"
         onClick={onThemeClick}
       >
         <ThemeIcon theme={theme} />
+        Mode
       </Button>
       <Button
         type="button"
         variant="outline"
-        size="icon-sm"
+        size="default"
         aria-label={soundLabel}
         title={soundLabel}
         aria-pressed={sound === "on"}
+        className="text-description-accent"
         onClick={onSoundClick}
       >
         {sound === "on" ? (
@@ -128,6 +206,7 @@ export function SiteSettings({ className }: { className?: string }) {
         ) : (
           <VolumeXIcon className="size-4" strokeWidth={2.25} aria-hidden />
         )}
+        Sound
       </Button>
     </div>
   );

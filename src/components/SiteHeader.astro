@@ -1,6 +1,10 @@
 ---
 import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
+import {
+  HeaderBerlin,
+  HeaderSettings,
+} from "@/components/HeaderStripHandoff";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -24,16 +28,19 @@ const logoHref = onHome ? "#top" : "/#top";
     pad="narrow"
     class="relative flex w-full items-center justify-between gap-4 py-6"
   >
-    <a
-      href={logoHref}
-      class="relative z-10 flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
-    >
-      <span
-        class="size-8 shrink-0 rounded-full bg-primary"
-        aria-hidden="true"
-      />
-      <span class="truncate text-description-accent">{site.author}</span>
-    </a>
+    <div class="relative z-10 flex min-w-0 items-center gap-3">
+      <a
+        href={logoHref}
+        class="flex min-w-0 items-center gap-2 rounded-pill py-0.5 pr-2 transition-colors hover:bg-surface-muted"
+      >
+        <span
+          class="size-8 shrink-0 rounded-full bg-primary"
+          aria-hidden="true"
+        />
+        <span class="truncate text-description-accent">{site.author}</span>
+      </a>
+      <HeaderBerlin client:load />
+    </div>
 
     <div class="relative z-10 flex shrink-0 items-center gap-2">
       <nav class="hidden items-center gap-0 md:flex" aria-label="Primary">
@@ -67,6 +74,8 @@ const logoHref = onHome ? "#top" : "/#top";
         <DownloadIcon className="size-4" strokeWidth={2.25} />
         CV
       </a>
+
+      <HeaderSettings client:load />
     </div>
   </Container>
 </Block>

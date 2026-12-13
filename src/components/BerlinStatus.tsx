@@ -161,7 +161,7 @@ export function BerlinStatus({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "text-body-accent inline-flex items-center text-foreground",
+        "text-description-accent inline-flex items-center text-foreground",
         className,
       )}
     >

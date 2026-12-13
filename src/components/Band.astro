@@ -11,6 +11,7 @@ interface Props {
   border?: "bottom" | "top" | "none";
   rails?: boolean;
   marks?: boolean;
+  id?: string;
 }
 
 const {
@@ -20,11 +21,13 @@ const {
   border = "bottom",
   rails = true,
   marks = true,
+  id,
 } = Astro.props;
 ---
 
 <Block
   as={Tag}
+  id={id}
   rails={rails}
   marks={border !== "none" && marks}
   bottomBorder={border === "bottom"}

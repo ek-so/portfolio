@@ -59,6 +59,27 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+function writeGatherVars(
+  card: HTMLAnchorElement,
+  index: number,
+  gather: number,
+) {
+  const scatter = SCATTER[index] ?? SCATTER[0];
+  const gathered = SCATTER_GATHER[index] ?? SCATTER_GATHER[0];
+  card.style.setProperty(
+    "--gather-x",
+    `${(gathered.x - scatter.x) * gather}px`,
+  );
+  card.style.setProperty(
+    "--gather-y",
+    `${(gathered.y - scatter.y) * gather - gather * 16}px`,
+  );
+  card.style.setProperty(
+    "--gather-r",
+    `${(gathered.rotate - scatter.rotate) * gather}deg`,
+  );
+}
+
 /**
  * First works fly as squares from the hero spacer into their bento slots.
  * In the hero: hover spreads them apart; click scrolls to Latest Projects.
@@ -131,9 +152,6 @@ export function ScatterWorks({
       const originX = originRect.left + originRect.width / 2;
       const originY = originRect.top + originRect.height / 2;
 
-      // Follow page pull 1:1 — extra easing lagged the spring home.
-      const gather = getPagePull();
-      const bounceUp = gather * 20;
       // Hover lives on CSS vars so pull/scroll measure cannot zero it.
       const spread = interactive ? hoverAmount.current : 0;
 
@@ -143,7 +161,6 @@ export function ScatterWorks({
         if (!card || !slot) return;
 
         const scatter = SCATTER[index] ?? SCATTER[0];
-        const gathered = SCATTER_GATHER[index] ?? SCATTER_GATHER[0];
         const hover = SCATTER_HOVER[index] ?? SCATTER_HOVER[0];
         const slotRect = slot.getBoundingClientRect();
 
@@ -151,15 +168,11 @@ export function ScatterWorks({
         const parentTop = parent?.getBoundingClientRect().top ?? 0;
         const parentLeft = parent?.getBoundingClientRect().left ?? 0;
 
-        const gatheredX = lerp(scatter.x, gathered.x, gather);
-        const gatheredY = lerp(scatter.y, gathered.y, gather) - bounceUp;
-        const gatheredR = lerp(scatter.rotate, gathered.rotate, gather);
-
-        const left = lerp(originX + gatheredX - SQUARE / 2, slotRect.left, t);
-        const top = lerp(originY + gatheredY - SQUARE / 2, slotRect.top, t);
+        const left = lerp(originX + scatter.x - SQUARE / 2, slotRect.left, t);
+        const top = lerp(originY + scatter.y - SQUARE / 2, slotRect.top, t);
         const width = lerp(SQUARE, slotRect.width, t);
         const height = lerp(SQUARE, slotRect.height, t);
-        const rotate = lerp(gatheredR, 0, t);
+        const rotate = lerp(scatter.rotate, 0, t);
         const radius = REST_RADIUS;
         const pad = lerp(PAD_START, PAD_END, t);
         const innerRadius = Math.max(0, radius - pad);
@@ -168,13 +181,14 @@ export function ScatterWorks({
         card.style.setProperty("--hover-y", `${(hover.y - scatter.y) * spread}px`);
         card.style.setProperty("--hover-r", `${(hover.rotate - scatter.rotate) * spread}deg`);
         card.style.setProperty("--fly-rotate", `${rotate}deg`);
+        writeGatherVars(card, index, getPagePull());
 
         card.style.left = `${left - parentLeft}px`;
         card.style.top = `${top - parentTop}px`;
         card.style.width = `${width}px`;
         card.style.height = `${height}px`;
         card.style.transform =
-          "translate3d(var(--hover-x, 0px), var(--hover-y, 0px), 0) rotate(calc(var(--fly-rotate, 0deg) + var(--hover-r, 0deg)))";
+          "translate3d(calc(var(--hover-x, 0px) + var(--gather-x, 0px)), calc(var(--hover-y, 0px) + var(--gather-y, 0px)), 0) rotate(calc(var(--fly-rotate, 0deg) + var(--hover-r, 0deg) + var(--gather-r, 0deg)))";
         card.style.borderRadius = `${radius}px`;
         card.style.padding = `${pad}px`;
         card.style.zIndex = settled ? "0" : String(20 + scatter.z);
@@ -225,8 +239,13 @@ export function ScatterWorks({
         : null;
     if (slotsRoot) observer?.observe(slotsRoot);
 
-    // Same frame as ElasticPage so cards spring with the page, not a tick later.
-    const unsubscribePull = subscribePagePull(measure);
+    const unsubscribePull = subscribePagePull(() => {
+      const gather = getPagePull();
+      items.forEach((_, index) => {
+        const card = cardRefs.current[index];
+        if (card) writeGatherVars(card, index, gather);
+      });
+    });
 
     return () => {
       cancelAnimationFrame(frame);

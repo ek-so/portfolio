@@ -11,7 +11,7 @@ export type ExperienceItem = {
 };
 
 const companyLinkClass =
-  "underline underline-offset-4 transition-colors hover:text-ink-subtle";
+  "link-text transition-colors hover:text-ink-subtle";
 
 type ExperienceProps = {
   items: readonly ExperienceItem[];

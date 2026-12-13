@@ -288,6 +288,16 @@
   animation: marquee 32s linear infinite;
 }
 
+/* Inline text links (not buttons / nav) — dotted underline */
+@utility link-text {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: max(1px, 0.06em);
+  text-underline-offset: 0.22em;
+  transition-property: color;
+  transition-duration: 300ms;
+}
+
 /* Mono — sentence-case mono labels (token only for now) */
 @utility text-mono {
   font-family: var(--font-mono), ui-monospace, monospace;

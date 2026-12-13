@@ -166,7 +166,7 @@ const shadowTokens = [
 type TypeSample = {
   name: string;
   /** Element used on the live site for this style. */
-  tag: "h1" | "h2" | "h3" | "p" | "span";
+  tag: "h1" | "h2" | "h3" | "p" | "span" | "a";
   className: string;
   spec: string;
   sample: string;
@@ -278,6 +278,13 @@ const typeSamples: TypeSample[] = [
       "font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em] text-foreground",
     spec: "fit-to-width (JS) · lh 1 · medium · −0.04em",
     sample: "Kate Sosedova",
+  },
+  {
+    name: "Inline link",
+    tag: "a",
+    className: "link-text text-foreground hover:text-ink-subtle",
+    spec: "dotted underline · offset 0.22em · thickness from font",
+    sample: "Elastic",
   },
 ];
 
@@ -444,6 +451,10 @@ const samplePet = petProjects[0]!;
                         <h3 class={`text-pretty ${row.className}`}>{row.sample}</h3>
                       ) : row.tag === "p" ? (
                         <p class={`text-pretty ${row.className}`}>{row.sample}</p>
+                      ) : row.tag === "a" ? (
+                        <a href="#top" class={row.className}>
+                          {row.sample}
+                        </a>
                       ) : (
                         <span class={`inline-block text-pretty ${row.className}`}>
                           {row.sample}

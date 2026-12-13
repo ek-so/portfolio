@@ -64,6 +64,14 @@
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
   --shadow-pill: var(--elevation-pill);
+  --shadow-card: var(--elevation-card);
+  --shadow-card-hover: var(--elevation-card-hover);
+
+  --color-card-fill: var(--card-fill);
+  --radius-card: var(--card-radius);
+  --radius-card-inner: calc(var(--card-radius) - var(--card-pad));
+  --color-badge-fill: var(--badge-fill);
+  --color-badge-ink: var(--badge-ink);
 
   /* Content widths → max-w-landing / max-w-reading */
   --container-landing: var(--width-landing);
@@ -116,14 +124,36 @@
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.14);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+  /* Work/pet chrome — Hamza .wk-frame --elevation-custom */
+  --elevation-card: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
+    0 2px 4px 0 rgb(0 0 0 / 0.04);
+  /* Hover = custom-hover + paper */
+  --elevation-card-hover: 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06),
+    0 1px 3px -1px rgb(0 0 0 / 0.04), 0 8px 24px -6px rgb(0 0 0 / 0.07);
 
   --width-landing: 87.5rem; /* 1400px — landing / marketing pages */
   --width-reading: 62.5rem; /* 1000px — long-form / case study pages */
   /* Horizontal inset inside the frame — wide sections vs narrow bands/menu */
   --content-px: 80px;
   --content-px-narrow: 24px;
-  /* White rim between project-card chrome and its image (matches former p-2) */
-  --card-media-inset: 8px;
+  /* Work/pet chrome fill (Hamza --color-preview-bg) */
+  --card-fill: #fff;
+  --card-radius: 16px;
+  /* Inner pad between chrome and media (Hamza .wk-frame padding) */
+  --card-pad: 4px;
+  /* Alias used by ProjectCard rim */
+  --card-media-inset: var(--card-pad);
+  /* Hamza .wk-date glass pill on media */
+  --badge-height: 24px;
+  --badge-pad-x: 10px;
+  --badge-radius: 9999px;
+  --badge-size: 12px;
+  --badge-fill: rgb(255 255 255 / 0.16);
+  --badge-ink: #fff;
+  --badge-ring: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  --badge-blur: 10px;
+  --badge-inset: 12px;
   /* Pet column: shared inset from grid lines to image mini-card (~40px to text) */
   --pet-inset: 40px;
   /* Clearance between revealed description and the image frame on hover */
@@ -177,6 +207,15 @@
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.45);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.3);
+  --card-fill: #161616;
+  --elevation-card: 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4);
+  --elevation-card-hover: 0 0 0 1px rgb(255 255 255 / 0.15),
+    0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4),
+    0 1px 3px -1px rgb(0 0 0 / 0.5), 0 8px 24px -6px rgb(0 0 0 / 0.7);
+  --badge-fill: rgb(255 255 255 / 0.14);
+  --badge-ink: #fff;
+  --badge-ring: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 }
 
 @layer base {
@@ -245,6 +284,30 @@
   font-size: var(--size-mono);
   line-height: 1.5;
   letter-spacing: 0.02em;
+}
+
+/* Hamza .wk-date — glass pill on card media (NDA / tags) */
+@utility card-badge {
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  height: var(--badge-height);
+  padding: 0 var(--badge-pad-x);
+  border-radius: var(--badge-radius);
+  background: var(--badge-fill);
+  color: var(--badge-ink);
+  box-shadow: var(--badge-ring);
+  backdrop-filter: blur(var(--badge-blur));
+  -webkit-backdrop-filter: blur(var(--badge-blur));
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--badge-size);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
 }
 
 /* Mono Caps — uppercase mono labels (section labels, NDA, pin initials) */

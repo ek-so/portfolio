@@ -8,6 +8,7 @@ export type ScatterWorkItem = {
   meta: string;
   image?: string;
   href?: string;
+  nda?: boolean;
 };
 
 type ScatterWorksProps = {
@@ -47,8 +48,9 @@ const SCATTER_HOVER = [
   { x: 92, y: 24, rotate: 10 },
 ] as const;
 
-const PAD_START = 6;
-const PAD_END = 8;
+const PAD_START = 4;
+const PAD_END = 4;
+const REST_RADIUS = 16;
 
 function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));
@@ -159,7 +161,7 @@ export function ScatterWorks({
         const width = lerp(SQUARE, slotRect.width, t);
         const height = lerp(SQUARE, slotRect.height, t);
         const rotate = lerp(gatheredR, 0, t);
-        const radius = lerp(22, 32, t);
+        const radius = REST_RADIUS;
         const pad = lerp(PAD_START, PAD_END, t);
         const innerRadius = Math.max(0, radius - pad);
 
@@ -177,7 +179,7 @@ export function ScatterWorks({
         card.style.borderRadius = `${radius}px`;
         card.style.padding = `${pad}px`;
         card.style.zIndex = settled ? "0" : String(20 + scatter.z);
-        card.style.boxShadow = "0 1px 2px rgb(0 0 0 / 0.03)";
+        card.style.boxShadow = "var(--shadow-card)";
         card.style.opacity = settled ? "0" : "1";
         card.style.pointerEvents = interactive ? "auto" : "none";
         card.style.cursor = interactive ? "pointer" : "default";
@@ -314,9 +316,7 @@ export function ScatterWorks({
             onPointerLeave={interactive ? onCardLeave : undefined}
             onClick={onCardClick}
             className={cn(
-              "fixed overflow-hidden border border-outline/70 bg-fill-card",
-              "transition-[border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-              interactive && "hover:border-primary/10",
+              "fixed overflow-hidden rounded-card bg-fill-muted shadow-card",
               !ready && "invisible",
             )}
             style={{
@@ -336,6 +336,11 @@ export function ScatterWorks({
               ) : (
                 <div className="absolute inset-0 bg-fill-soft" />
               )}
+              {project.nda ? (
+                <span className="card-badge top-[var(--badge-inset)] right-[var(--badge-inset)]">
+                  NDA
+                </span>
+              ) : null}
             </div>
           </a>
         );

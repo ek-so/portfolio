@@ -34,6 +34,7 @@ import { ArrowUpRightIcon, DownloadIcon } from "lucide-react";
 const colorTokens = [
   { name: "--bg-page", swatch: "bg-page", light: "oklch(0.975 0 0)", dark: "oklch(0.16 0 0)" },
   { name: "--fill-card", swatch: "bg-fill-card", light: "oklch(1 0 0)", dark: "oklch(0.205 0 0)" },
+  { name: "--card-fill", swatch: "bg-card-fill", light: "#fff", dark: "#161616" },
   { name: "--fill-muted", swatch: "bg-fill-muted", light: "oklch(0.97 0 0)", dark: "oklch(0.24 0 0)" },
   { name: "--fill-soft", swatch: "bg-fill-soft", light: "oklch(0.955 0 0)", dark: "oklch(0.269 0 0)" },
   { name: "--ink", swatch: "bg-primary", light: "oklch(0.145 0 0)", dark: "oklch(0.985 0 0)" },
@@ -64,6 +65,18 @@ const shadowTokens = [
     className: "shadow-float",
     light: "0 16px 48px / 0.14",
     dark: "0 16px 48px / 0.45",
+  },
+  {
+    name: "--shadow-card",
+    className: "shadow-card",
+    light: "ring 1px / 0.06 + 0 1px 2px / 0.06 + 0 2px 4px / 0.04",
+    dark: "ring 1px / 0.10 + 0 1px 2px / 0.5 + 0 2px 4px / 0.4",
+  },
+  {
+    name: "--shadow-card-hover",
+    className: "shadow-card-hover",
+    light: "rest + paper 0 8px 24px / 0.07",
+    dark: "rest + paper 0 8px 24px / 0.7",
   },
 ] as const;
 
@@ -202,7 +215,12 @@ const spaceTokens = [
   { name: "--content-px-narrow", value: "24px", note: "Band / menu pad" },
   { name: "--width-landing", value: "87.5rem / 1400px", note: "Landing frame" },
   { name: "--width-reading", value: "62.5rem / 1000px", note: "Reading frame" },
-  { name: "--card-media-inset", value: "8px", note: "Project media rim" },
+  { name: "--card-pad", value: "4px", note: "Work/pet chrome inset" },
+  { name: "--badge-height", value: "24px", note: "Card glass pill" },
+  { name: "--badge-pad-x", value: "10px", note: "Card badge x pad" },
+  { name: "--badge-inset", value: "12px", note: "Badge inset on media" },
+  { name: "--card-radius", value: "16px", note: "Work/pet chrome radius" },
+  { name: "--card-media-inset", value: "var(--card-pad)", note: "Alias of --card-pad" },
   { name: "--pet-inset", value: "40px", note: "Pet column inset" },
   { name: "--pet-reveal-gap", value: "20px", note: "Reveal clearance" },
   { name: "--pet-reveal-pad", value: "8px", note: "Reveal inner pad" },
@@ -223,6 +241,7 @@ const radiusTokens = [
   { name: "--radius", value: "1rem", className: "rounded-lg" },
   { name: "--radius-sm", value: "0.5rem", className: "rounded-sm" },
   { name: "--radius-2xl", value: "1.5rem", className: "rounded-2xl" },
+  { name: "--card-radius", value: "16px", className: "rounded-card" },
   { name: "--radius-pill / full", value: "9999px", className: "rounded-pill" },
 ] as const;
 
@@ -643,8 +662,22 @@ const samplePet = petProjects[0]!;
           />
         </div>
         <p class="text-xs text-muted">
-          Work grid (media hover) · Pet projects (card hover + stack)
+          Work: muted fill, white + shadow-card-hover on hover. Pet: card-fill
+          chrome. Caption top → badge bottom-left; caption bottom → badge
+          top-right.
         </p>
+      </article>
+
+      <article class="space-y-3 border-t border-outline pt-8">
+        <h3 class="font-medium text-primary">card-badge</h3>
+        <p class="font-mono text-xs text-muted">
+          .card-badge · 12px/500 · h 24 · px 10 · pill · glass fill · inset ring
+          · blur 10px
+        </p>
+        <div class="relative h-24 overflow-hidden rounded-card bg-subtle">
+          <span class="card-badge top-4 right-5">NDA</span>
+          <span class="card-badge bottom-4 left-5">NDA</span>
+        </div>
       </article>
 
       <article class="space-y-3 border-t border-outline pt-8">

@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { Slot } from "radix-ui";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-pill text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-pill text-description-accent whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ const buttonVariants = cva(
         /** Light muted fill like contact / tag chips — soft hover only. */
         soft:
           "border border-border/70 bg-surface-muted text-foreground hover:border-foreground/25 hover:bg-muted",
-        menu: "font-medium text-ink-subtle hover:bg-foreground/6 hover:text-foreground",
+        menu: "text-ink-subtle hover:bg-foreground/6 hover:text-foreground",
         link: "rounded-none text-foreground underline-offset-4 hover:underline",
       },
       size: {

@@ -40,12 +40,16 @@
   --text-body: var(--size-body);
   --text-body--line-height: 1.5;
   /* SocialProof strip — same size/lh as Body, weight 500 */
-  --text-body-bold: var(--size-body);
-  --text-body-bold--line-height: 1.5;
-  --text-body-bold--font-weight: 500;
+  --text-body-accent: var(--size-body);
+  --text-body-accent--line-height: 1.5;
+  --text-body-accent--font-weight: 500;
   /* Work meta, roles, chips, review quotes, footer credit */
   --text-description: var(--size-description);
   --text-description--line-height: 1.5;
+  /* Buttons, header name, nav menu links — same size/lh, weight 500 */
+  --text-description-accent: var(--size-description);
+  --text-description-accent--line-height: 1.5;
+  --text-description-accent--font-weight: 500;
 
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
@@ -113,7 +117,7 @@
   --size-h4: clamp(1rem, 0.96rem + 0.35vw, 1.125rem);
   /* Matches former hero `text-lg`; slightly smaller on narrow viewports */
   --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
-  /* Body / Body Bold — card descriptions + SocialProof strip; under lead */
+  /* Body / Body Accent — card descriptions + SocialProof strip; under lead */
   --size-body: 1rem;
   /* Description — work meta, roles, chips, review quotes, footer credit */
   --size-description: 0.875rem;

@@ -199,8 +199,10 @@ export function Experience({
                   {item.company}
                 </a>
               </h3>
-              <p className="text-description mt-1 text-ink-subtle">{item.role}</p>
-              <p className="text-body mt-3 max-w-xl text-muted-foreground">
+              <p className="text-description mt-1 text-muted-foreground">
+                {item.role}
+              </p>
+              <p className="text-body mt-3 max-w-xl text-ink-subtle">
                 {item.description}
               </p>
             </li>

@@ -50,7 +50,17 @@
   --text-description-accent: var(--size-description);
   --text-description-accent--line-height: 1.5;
   --text-description-accent--font-weight: 500;
-
+  /* ReviewPins open card name — Description size, semibold (600) */
+  --text-description-bold: var(--size-description);
+  --text-description-bold--line-height: 1.5;
+  --text-description-bold--font-weight: 600;
+  /* ReviewPins company · date */
+  --text-caption: var(--size-caption);
+  --text-caption--line-height: 1.5;
+  /* buttonVariants size sm */
+  --text-caption-accent: var(--size-caption);
+  --text-caption-accent--line-height: 1.5;
+  --text-caption-accent--font-weight: 500;
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
   --shadow-pill: var(--elevation-pill);
@@ -119,8 +129,12 @@
   --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
   /* Body / Body Accent — card descriptions + SocialProof strip; under lead */
   --size-body: 1rem;
-  /* Description — work meta, roles, chips, review quotes, footer credit */
+  /* Description family — work meta, roles, chips, quotes, footer, review name */
   --size-description: 0.875rem;
+  /* Caption family — review company/date, button sm */
+  --size-caption: 0.75rem;
+  /* Mono / Mono Caps — same size as caption */
+  --size-mono: 0.75rem;
 
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.14);
@@ -272,6 +286,23 @@
 
 @utility animate-marquee {
   animation: marquee 32s linear infinite;
+}
+
+/* Mono — sentence-case mono labels (token only for now) */
+@utility text-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--size-mono);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Mono Caps — uppercase mono labels (section labels, NDA, pin initials) */
+@utility text-mono-caps {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--size-mono);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Contact headline rotating word — blur + slide */

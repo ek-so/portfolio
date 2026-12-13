@@ -239,14 +239,22 @@ const typeSamples: TypeSample[] = [
     sample: "99+ Happy clients",
   },
   {
-    name: "Eyebrow",
+    name: "Mono Caps",
     tag: "p",
-    className:
-      "font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase",
-    spec: "0.75rem · lh 1 · mono · 0.08em · uppercase · muted",
-    kind: "one-off",
-    note: "Section / Experience / Kind words / Pet labels",
+    className: "text-mono-caps text-muted-foreground",
+    spec: "0.75rem · lh 1 · mono · 0.08em · uppercase",
+    kind: "token",
+    note: "text-mono-caps — section labels; Experience dates; NDA badge; ReviewPins avatar fallback",
     sample: "Selected work",
+  },
+  {
+    name: "Mono",
+    tag: "p",
+    className: "text-mono text-muted-foreground",
+    spec: "0.75rem · lh 1.5 · mono · 0.02em · sentence case",
+    kind: "token",
+    note: "text-mono — reserved (not applied on the live site yet)",
+    sample: "Side project · Prototype",
   },
   {
     name: "Description",
@@ -267,41 +275,31 @@ const typeSamples: TypeSample[] = [
     sample: "Kate Sosedova",
   },
   {
-    name: "Review name",
+    name: "Description Bold",
     tag: "p",
-    className: "text-sm font-semibold text-foreground",
-    spec: "0.875rem · semibold",
-    kind: "one-off",
-    note: "ReviewPins open card name",
+    className: "text-description-bold text-foreground",
+    spec: "0.875rem · lh 1.5 · semibold (600)",
+    kind: "token",
+    note: "text-description-bold — ReviewPins open card name",
     sample: "Head of Product",
   },
   {
-    name: "Caption / review meta",
+    name: "Caption",
     tag: "p",
-    className: "text-xs text-muted-foreground",
-    spec: "0.75rem · muted",
-    kind: "one-off",
-    note: "ReviewPins company · date",
+    className: "text-caption text-muted-foreground",
+    spec: "0.75rem · lh 1.5 · regular",
+    kind: "token",
+    note: "text-caption — ReviewPins company · date",
     sample: "Leapsome · 2 mo ago",
   },
   {
-    name: "Button sm / tiny UI",
+    name: "Caption Accent",
     tag: "span",
-    className: "text-xs font-medium text-foreground",
-    spec: "0.75rem · medium",
-    kind: "one-off",
-    note: "buttonVariants size sm (Components nav link) — stays text-xs, not Description Accent",
+    className: "text-caption-accent text-foreground",
+    spec: "0.75rem · lh 1.5 · medium (500)",
+    kind: "token",
+    note: "text-caption-accent — buttonVariants size sm (Components nav link)",
     sample: "Components",
-  },
-  {
-    name: "NDA / pin initials",
-    tag: "span",
-    className:
-      "font-mono text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase",
-    spec: "10px · mono · medium · 0.08em · uppercase · muted",
-    kind: "one-off",
-    note: "ProjectCard NDA badge; ReviewPins avatar fallback",
-    sample: "NDA",
   },
   {
     name: "Footer wordmark",
@@ -361,7 +359,7 @@ const samplePet = petProjects[0]!;
   <main class="mx-auto w-full max-w-5xl px-6 py-12 md:px-8 md:py-16">
     <header class="mb-12 space-y-2 border-b border-border pb-8">
       <p
-        class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+        class="text-mono-caps text-muted-foreground"
       >
         Reference
       </p>

@@ -135,7 +135,7 @@ export function Experience({
       <div className="min-w-0 space-y-3 md:sticky md:top-[calc(var(--site-header-height)+var(--sticky-gap-below-menu))] md:col-span-6 md:self-start md:pr-10">
         <p
           ref={eyebrowRef}
-          className="font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase"
+          className="text-mono-caps text-muted-foreground"
         >
           {eyebrow}
         </p>
@@ -182,7 +182,7 @@ export function Experience({
               <p
                 ref={i === 0 ? yearsRef : undefined}
                 className={cn(
-                  "font-mono text-xs leading-none tracking-[0.08em] uppercase transition-colors duration-300",
+                  "text-mono-caps transition-colors duration-300",
                   active ? "text-foreground" : "text-muted-foreground",
                 )}
               >

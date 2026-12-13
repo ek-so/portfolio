@@ -146,7 +146,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                   className="size-full rounded-full object-cover"
                 />
               ) : (
-                <span className="flex size-full items-center justify-center rounded-full bg-surface-muted font-mono text-[10px] font-medium text-ink-subtle">
+                <span className="text-mono-caps flex size-full items-center justify-center rounded-full bg-surface-muted text-ink-subtle">
                   {initials}
                 </span>
               )}
@@ -171,17 +171,17 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                       className="size-8 shrink-0 rounded-full object-cover"
                     />
                   ) : (
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted font-mono text-[10px] font-medium text-ink-subtle">
+                    <span className="text-mono-caps flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-subtle">
                       {initials}
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-foreground">
+                        <p className="text-description-bold text-foreground">
                           {name}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           {review.company}
                           <span className="text-border"> · </span>
                           {when}

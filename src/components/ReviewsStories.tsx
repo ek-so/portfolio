@@ -79,7 +79,7 @@ export function ReviewsStories({
   const active = reviews[displayIndex];
   if (!active || count === 0) return null;
 
-  // Type matches Section eyebrow (“Selected work”): mono xs, 0.08em, uppercase, normal weight.
+  // Type matches Section Mono Caps (“Selected work”): mono xs, 0.08em, uppercase.
   // Menu variant only for padding + rounded hover hit.
   const navItemClass = cn(
     buttonVariants({ variant: "menu", size: "default" }),

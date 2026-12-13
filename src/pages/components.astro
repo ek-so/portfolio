@@ -169,8 +169,6 @@ type TypeSample = {
   tag: "h1" | "h2" | "h3" | "p" | "span";
   className: string;
   spec: string;
-  kind: "token" | "one-off";
-  note: string;
   sample: string;
 };
 
@@ -180,8 +178,6 @@ const typeSamples: TypeSample[] = [
     tag: "h1",
     className: "text-h1 text-balance",
     spec: "clamp(2.75rem, 6vw, 4rem) · lh 1.05 · medium (heading base) · −0.04em",
-    kind: "token",
-    note: "text-h1 — hero, Latest Projects, Where I worked, Pet, Coming soon, contact",
     sample: "Hey there, I'm Kate",
   },
   {
@@ -189,8 +185,6 @@ const typeSamples: TypeSample[] = [
     tag: "h2",
     className: "text-h2 text-foreground",
     spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium (heading base) · −0.03em",
-    kind: "token",
-    note: "text-h2 — Kind words (step below H1)",
     sample: "Kind words from my colleagues",
   },
   {
@@ -198,8 +192,6 @@ const typeSamples: TypeSample[] = [
     tag: "h3",
     className: "text-h3 text-foreground",
     spec: "clamp(1.25rem, 2vw, 1.5rem) · lh 1.2 · medium (heading base) · −0.02em",
-    kind: "token",
-    note: "text-h3 — Experience company names (step between H2 and lead)",
     sample: "Elastic",
   },
   {
@@ -207,8 +199,6 @@ const typeSamples: TypeSample[] = [
     tag: "h3",
     className: "text-h4 text-foreground",
     spec: "clamp(1rem…1.125rem) · lh 1.25 · medium (heading base) · −0.025em",
-    kind: "token",
-    note: "text-h4 — work card + pet project titles",
     sample: "Leapsome",
   },
   {
@@ -216,8 +206,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-lead text-muted-foreground",
     spec: "clamp(1rem…1.125rem) · lh 1.625 · regular · muted",
-    kind: "token",
-    note: "text-lead — hero + section intros, case-study intros",
     sample: "I started in an agency, then moved into product.",
   },
   {
@@ -225,8 +213,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-body text-muted-foreground",
     spec: "1rem · lh 1.5 · regular · muted",
-    kind: "token",
-    note: "text-body — Experience entries, pet + work card descriptions",
     sample: "A lightweight prototype for turning rough sketches into structured UI flows.",
   },
   {
@@ -234,8 +220,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-body-accent text-foreground",
     spec: "1rem · lh 1.5 · medium (500)",
-    kind: "token",
-    note: "text-body-accent — SocialProof clients label + logo names",
     sample: "99+ Happy clients",
   },
   {
@@ -243,8 +227,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-mono-caps text-muted-foreground",
     spec: "0.75rem · lh 1 · mono · 0.08em · uppercase",
-    kind: "token",
-    note: "text-mono-caps — section labels; Experience dates; NDA badge; ReviewPins avatar fallback",
     sample: "Selected work",
   },
   {
@@ -252,8 +234,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-mono text-muted-foreground",
     spec: "0.75rem · lh 1.5 · mono · 0.02em · sentence case",
-    kind: "token",
-    note: "text-mono — reserved (not applied on the live site yet)",
     sample: "Side project · Prototype",
   },
   {
@@ -261,8 +241,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-description text-muted-foreground",
     spec: "0.875rem · lh 1.5 · regular",
-    kind: "token",
-    note: "text-description — work card meta; Experience role; ServiceTags chips; ReviewPins quote; footer credit (colors stay per use)",
     sample: "Sep 20–Jan 21 · Web & Mobile · Cloud",
   },
   {
@@ -270,8 +248,6 @@ const typeSamples: TypeSample[] = [
     tag: "span",
     className: "text-description-accent text-foreground",
     spec: "0.875rem · lh 1.5 · medium (500)",
-    kind: "token",
-    note: "text-description-accent — buttons (CV, More…); nav menu links; header author name",
     sample: "Kate Sosedova",
   },
   {
@@ -279,8 +255,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-description-bold text-foreground",
     spec: "0.875rem · lh 1.5 · semibold (600)",
-    kind: "token",
-    note: "text-description-bold — ReviewPins open card name",
     sample: "Head of Product",
   },
   {
@@ -288,8 +262,6 @@ const typeSamples: TypeSample[] = [
     tag: "p",
     className: "text-caption text-muted-foreground",
     spec: "0.75rem · lh 1.5 · regular",
-    kind: "token",
-    note: "text-caption — ReviewPins company · date",
     sample: "Leapsome · 2 mo ago",
   },
   {
@@ -297,8 +269,6 @@ const typeSamples: TypeSample[] = [
     tag: "span",
     className: "text-caption-accent text-foreground",
     spec: "0.75rem · lh 1.5 · medium (500)",
-    kind: "token",
-    note: "text-caption-accent — buttonVariants size sm (Components nav link)",
     sample: "Components",
   },
   {
@@ -307,8 +277,6 @@ const typeSamples: TypeSample[] = [
     className:
       "font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em] text-foreground",
     spec: "fit-to-width (JS) · lh 1 · medium · −0.04em",
-    kind: "one-off",
-    note: "FooterWordmark — size computed to fill frame",
     sample: "Kate Sosedova",
   },
 ];
@@ -432,11 +400,6 @@ const samplePet = petProjects[0]!;
       </div>
 
       <h3 class="pt-6 text-sm font-medium text-foreground">Type</h3>
-      <p class="text-xs text-muted-foreground">
-        Styles used on the live site. Token = named in
-        <code class="font-mono">globals.css</code>; one-off = raw Tailwind in
-        pages/components.
-      </p>
       <div class="overflow-x-auto">
         {/*
           Narrow meta cols (wrap) so Sample owns most of the width for true-size
@@ -445,15 +408,13 @@ const samplePet = petProjects[0]!;
         <table class="w-full table-fixed text-left">
           <colgroup>
             <col class="w-[18%]" />
-            <col class="w-[16%]" />
-            <col class="w-[7%]" />
-            <col class="w-[59%]" />
+            <col class="w-[22%]" />
+            <col class="w-[60%]" />
           </colgroup>
           <thead>
             <tr class="border-b border-border text-sm text-muted-foreground">
               <th class="py-2 pr-2 font-medium">Name</th>
               <th class="py-2 pr-2 font-medium">Size / lh / weight / tracking</th>
-              <th class="py-2 pr-2 font-medium">Kind</th>
               <th class="py-2 font-medium">Sample</th>
             </tr>
           </thead>
@@ -461,17 +422,11 @@ const samplePet = petProjects[0]!;
             {
               typeSamples.map((row) => (
                 <tr class="border-b border-border/70 align-top">
-                  <td class="py-2.5 pr-2 text-sm break-words">
-                    <div class="font-medium text-foreground">{row.name}</div>
-                    <div class="mt-0.5 font-mono text-[11px] leading-snug text-muted-foreground">
-                      {row.note}
-                    </div>
+                  <td class="py-2.5 pr-2 text-sm break-words font-medium text-foreground">
+                    {row.name}
                   </td>
                   <td class="py-2.5 pr-2 font-mono text-[11px] leading-snug break-words text-muted-foreground">
                     {row.spec}
-                  </td>
-                  <td class="py-2.5 pr-2 font-mono text-[11px] break-words text-muted-foreground">
-                    {row.kind}
                   </td>
                   <td class="py-2.5 text-base">
                     {/*

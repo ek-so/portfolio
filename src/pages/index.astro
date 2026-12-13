@@ -161,10 +161,10 @@ const projectLayouts = [
       marks={false}
       bottomBorder
       background="bg-background bg-grid"
-      class="relative flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
+      class="relative isolate flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
     >
-      {/* Copy above the pin layer so heading/CTA stay clear and clickable. */}
-      <Container class="relative z-[2]">
+      {/* Copy under pins; open cards/pins stack above heading + LinkedIn CTA. */}
+      <Container class="relative z-0">
         <div class="pointer-events-none flex flex-col items-center gap-6 text-center">
           <div class="space-y-3">
             <p
@@ -190,7 +190,13 @@ const projectLayouts = [
           </a>
         </div>
       </Container>
-      <ReviewPins client:visible reviews={reviews} />
+      {/* Wrapper beats island stacking so pins sit above copy; open card highest. */}
+      <div
+        class="pointer-events-none absolute inset-0 z-20 overflow-visible"
+        data-review-pins-layer=""
+      >
+        <ReviewPins client:visible reviews={reviews} />
+      </div>
     </Block>
 
     <!-- Pet projects — grid flush to frame; L/R pad only on header + captions -->

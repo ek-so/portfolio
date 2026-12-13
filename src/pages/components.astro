@@ -1,661 +1,839 @@
 ---
-/**
- * Temporary component library for local/debug review of live variants.
- * Linked from SiteHeader as a muted “Components” debug item — remove both later.
- */
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ComponentDemo from "@/components/dev/ComponentDemo.astro";
 import Block from "@/components/Block.astro";
 import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
 import Container from "@/components/Container.astro";
 import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
-import GridSquare from "@/components/GridSquare.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
-import HeroStack from "@/components/HeroStack.astro";
 import { Experience } from "@/components/Experience";
-import { ReviewsStories } from "@/components/ReviewsStories";
-import { ReviewPins } from "@/components/ReviewPins";
 import { ContactHeadline } from "@/components/ContactHeadline";
 import { FooterWordmark } from "@/components/FooterWordmark";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { ReviewPins } from "@/components/ReviewPins";
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/config/site";
 import {
   experience,
   petProjects,
   projects,
   reviews,
-  reviewsMoreHref,
 } from "@/data/home";
-import { ArrowUpRightIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ArrowUpRightIcon, DownloadIcon } from "lucide-react";
 
-const catalog = [
-  { id: "tokens-color", label: "Color tokens" },
-  { id: "tokens-type", label: "Type & eyebrow" },
-  { id: "tokens-space", label: "Spacing tokens" },
-  { id: "block", label: "Block" },
-  { id: "section", label: "Section" },
-  { id: "band", label: "Band" },
-  { id: "marks", label: "GridSquare / FrameEdgeMarks" },
-  { id: "site-header", label: "SiteHeader" },
-  { id: "hero", label: "Hero" },
-  { id: "buttons", label: "Buttons" },
-  { id: "project-card", label: "ProjectCard" },
-  { id: "pet-grid", label: "Pet projects grid" },
-  { id: "reviews", label: "ReviewsStories" },
-  { id: "kind-words", label: "Kind words + ReviewPins" },
-  { id: "experience", label: "Experience" },
-  { id: "service-tags", label: "ServiceTags" },
-  { id: "social-proof", label: "SocialProof" },
-  { id: "contact-headline", label: "ContactHeadline" },
-  { id: "footer-wordmark", label: "FooterWordmark" },
-] as const;
+/**
+ * Plain reference: tokens + components imported by the live site.
+ * No rails / marks / grid / hero chrome — readable samples only.
+ */
 
-const workSample = projects[0];
-const petSample = petProjects;
-
+/** Color tokens with light (:root) and dark (.dark) values from globals.css. */
 const colorTokens = [
-  "background",
-  "foreground",
-  "surface",
-  "surface-muted",
-  "muted",
-  "muted-foreground",
-  "border",
-  "primary",
-  "primary-foreground",
-  "secondary",
-  "accent",
-  "ink-subtle",
-  "status",
-  "destructive",
+  {
+    name: "--background",
+    swatch: "bg-background",
+    light: "oklch(0.975 0 0)",
+    dark: "oklch(0.16 0 0)",
+    note: "Page paper",
+  },
+  {
+    name: "--foreground",
+    swatch: "bg-foreground",
+    light: "oklch(0.145 0 0)",
+    dark: "oklch(0.985 0 0)",
+    note: "Primary text",
+  },
+  {
+    name: "--surface",
+    swatch: "bg-surface",
+    light: "oklch(1 0 0)",
+    dark: "oklch(0.205 0 0)",
+    note: "Cards / pills",
+  },
+  {
+    name: "--surface-muted",
+    swatch: "bg-surface-muted",
+    light: "oklch(0.97 0 0)",
+    dark: "oklch(0.24 0 0)",
+    note: "Soft fills",
+  },
+  {
+    name: "--muted",
+    swatch: "bg-muted",
+    light: "oklch(0.955 0 0)",
+    dark: "oklch(0.269 0 0)",
+    note: "Muted fill",
+  },
+  {
+    name: "--muted-foreground",
+    swatch: "bg-muted-foreground",
+    light: "oklch(0.55 0 0)",
+    dark: "oklch(0.708 0 0)",
+    note: "Secondary text",
+  },
+  {
+    name: "--ink-subtle",
+    swatch: "bg-ink-subtle",
+    light: "oklch(0.42 0 0)",
+    dark: "oklch(0.72 0 0)",
+    note: "Tertiary ink",
+  },
+  {
+    name: "--primary",
+    swatch: "bg-primary",
+    light: "oklch(0.145 0 0)",
+    dark: "oklch(0.985 0 0)",
+    note: "Primary action / footer",
+  },
+  {
+    name: "--primary-foreground",
+    swatch: "bg-primary-foreground",
+    light: "oklch(0.985 0 0)",
+    dark: "oklch(0.205 0 0)",
+    note: "On primary",
+  },
+  {
+    name: "--border",
+    swatch: "bg-border",
+    light: "oklch(0.9 0 0)",
+    dark: "oklch(0.30 0 0)",
+    note: "Rules / rails",
+  },
+  {
+    name: "--input",
+    swatch: "bg-input",
+    light: "oklch(0.9 0 0)",
+    dark: "oklch(1 0 0 / 15%)",
+    note: "Input border",
+  },
+  {
+    name: "--ring",
+    swatch: "bg-ring",
+    light: "oklch(0.7 0 0)",
+    dark: "oklch(0.556 0 0)",
+    note: "Focus ring",
+  },
+  {
+    name: "--status",
+    swatch: "bg-status",
+    light: "oklch(0.68 0.2 142)",
+    dark: "oklch(0.72 0.19 142)",
+    note: "Status green",
+  },
+  {
+    name: "--accent",
+    swatch: "bg-accent",
+    light: "oklch(0.95 0.03 250)",
+    dark: "oklch(0.28 0.045 250)",
+    note: "Accent wash",
+  },
+  {
+    name: "--destructive",
+    swatch: "bg-destructive",
+    light: "oklch(0.577 0.245 27.325)",
+    dark: "oklch(0.704 0.191 22.216)",
+    note: "Destructive",
+  },
 ] as const;
 
-const petColumns = [
-  { project: petSample[0], stack: "copy-first" as const },
-  { project: petSample[1], stack: "media-first" as const },
-  { project: petSample[2], stack: "copy-first" as const },
-];
+const shadowTokens = [
+  {
+    name: "--elevation-soft",
+    className: "shadow-soft",
+    light: "0 1px 2px / 0.04, 0 8px 24px / 0.06",
+    dark: "0 1px 2px / 0.3, 0 8px 24px / 0.35",
+  },
+  {
+    name: "--elevation-pill",
+    className: "shadow-pill",
+    light: "0 1px 2px / 0.04, 0 4px 16px / 0.06",
+    dark: "0 1px 2px / 0.25, 0 4px 16px / 0.3",
+  },
+  {
+    name: "--elevation-float",
+    className: "shadow-float",
+    light: "0 16px 48px / 0.14",
+    dark: "0 16px 48px / 0.45",
+  },
+] as const;
+
+/**
+ * Every text style used on the live homepage / chrome (index + BaseLayout tree).
+ * `kind: "token"` = named in globals.css @theme; `one-off` = raw Tailwind in use.
+ */
+const typeSamples = [
+  {
+    name: "Display",
+    className: "text-display",
+    spec: "clamp(2.75rem, 6vw, 4rem) · lh 1.05 · medium · −0.04em",
+    kind: "token",
+    note: "text-display — hero, section titles, pet, contact",
+    sample: "Hey there, I'm Kate",
+  },
+  {
+    name: "Title",
+    className: "text-title",
+    spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium · −0.03em",
+    kind: "token",
+    note: "text-title — Kind words heading",
+    sample: "Kind words from my colleagues",
+  },
+  {
+    name: "Lead (token unused)",
+    className: "text-lead",
+    spec: "1.125rem · lh 1.5 · regular",
+    kind: "token",
+    note: "text-lead / --size-lead — defined, not used on live pages",
+    sample: "Lead sentence.",
+  },
+  {
+    name: "Hero support",
+    className: "text-lg leading-relaxed",
+    spec: "1.125rem · lh relaxed (~1.625) · regular",
+    kind: "one-off",
+    note: "Hero subcopy — text-lg, not text-lead",
+    sample: "I started in an agency, then moved into product.",
+  },
+  {
+    name: "Eyebrow",
+    className:
+      "font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase",
+    spec: "0.75rem · lh 1 · mono · 0.08em · uppercase",
+    kind: "one-off",
+    note: "Section / Experience / Kind words / Pet labels",
+    sample: "Selected work",
+  },
+  {
+    name: "Experience company",
+    className:
+      "font-display text-xl font-medium tracking-tight md:text-2xl",
+    spec: "1.25rem → md 1.5rem · medium · tracking-tight",
+    kind: "one-off",
+    note: "Experience entry heading",
+    sample: "Elastic",
+  },
+  {
+    name: "Card / pet title",
+    className:
+      "font-display text-lg font-medium tracking-tight md:text-xl",
+    spec: "1.125rem → md 1.25rem · medium · tracking-tight",
+    kind: "one-off",
+    note: "ProjectCard pet reveal title",
+    sample: "AI sketch companion",
+  },
+  {
+    name: "Work card title",
+    className:
+      "font-display text-base font-medium tracking-tight md:text-lg",
+    spec: "1rem → md 1.125rem · medium · tracking-tight",
+    kind: "one-off",
+    note: "ProjectCard work caption",
+    sample: "Leapsome",
+  },
+  {
+    name: "Logo wordmark (SocialProof)",
+    className: "font-display text-base",
+    spec: "1rem · display · regular",
+    kind: "one-off",
+    note: "Client logo strip",
+    sample: "Luminary",
+  },
+  {
+    name: "Body / description",
+    className: "text-sm leading-relaxed md:text-base",
+    spec: "0.875rem → md 1rem · lh relaxed",
+    kind: "one-off",
+    note: "Experience copy, pet reveal body",
+    sample: "Diverse range of clients across travel and retail.",
+  },
+  {
+    name: "UI / nav / button",
+    className: "text-sm font-medium",
+    spec: "0.875rem · medium",
+    kind: "one-off",
+    note: "buttonVariants default, nav, author, SocialProof, tags",
+    sample: "Download CV",
+  },
+  {
+    name: "Role / meta",
+    className: "text-sm text-ink-subtle",
+    spec: "0.875rem · regular · ink-subtle",
+    kind: "one-off",
+    note: "Experience role, ServiceTags chips",
+    sample: "Senior Product Designer",
+  },
+  {
+    name: "Review name",
+    className: "text-sm font-semibold",
+    spec: "0.875rem · semibold",
+    kind: "one-off",
+    note: "ReviewPins open card name",
+    sample: "Head of Product",
+  },
+  {
+    name: "Review / caption body",
+    className: "text-sm leading-relaxed",
+    spec: "0.875rem · lh relaxed",
+    kind: "one-off",
+    note: "ReviewPins quote, ProjectCard meta",
+    sample: "Kate is an exceptionally passionate designer…",
+  },
+  {
+    name: "Caption / review meta",
+    className: "text-xs text-muted-foreground",
+    spec: "0.75rem · muted",
+    kind: "one-off",
+    note: "ReviewPins company · date",
+    sample: "Leapsome · 2 mo ago",
+  },
+  {
+    name: "Button sm / tiny UI",
+    className: "text-xs font-medium",
+    spec: "0.75rem · medium",
+    kind: "one-off",
+    note: "buttonVariants size sm (Components nav link)",
+    sample: "Components",
+  },
+  {
+    name: "Logo initials",
+    className: "font-display text-xs font-semibold",
+    spec: "0.75rem · display · semibold",
+    kind: "one-off",
+    note: "SiteHeader avatar mark",
+    sample: "KS",
+  },
+  {
+    name: "NDA / pin initials",
+    className:
+      "font-mono text-[10px] font-medium tracking-[0.08em] uppercase",
+    spec: "10px · mono · medium · 0.08em · uppercase",
+    kind: "one-off",
+    note: "ProjectCard NDA badge; ReviewPins avatar fallback",
+    sample: "NDA",
+  },
+  {
+    name: "Footer credit",
+    className: "text-[13px] leading-none md:text-sm",
+    spec: "13px → md 0.875rem · lh 1",
+    kind: "one-off",
+    note: "Footer love line — arbitrary 13px",
+    sample: "Made with love in 2027 by me and agents",
+  },
+  {
+    name: "Footer wordmark",
+    className:
+      "font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em]",
+    spec: "fit-to-width (JS) · lh 1 · medium · −0.04em",
+    kind: "one-off",
+    note: "FooterWordmark — size computed to fill frame",
+    sample: "Kate Sosedova",
+  },
+] as const;
+
+const spaceTokens = [
+  { name: "--content-px", value: "80px", note: "Wide section pad" },
+  { name: "--content-px-narrow", value: "24px", note: "Band / menu pad" },
+  { name: "--width-landing", value: "87.5rem / 1400px", note: "Landing frame" },
+  { name: "--width-reading", value: "62.5rem / 1000px", note: "Reading frame" },
+  { name: "--card-media-inset", value: "8px", note: "Project media rim" },
+  { name: "--pet-inset", value: "40px", note: "Pet column inset" },
+  { name: "--pet-reveal-gap", value: "20px", note: "Reveal clearance" },
+  { name: "--pet-reveal-pad", value: "8px", note: "Reveal inner pad" },
+  { name: "--pet-shift", value: "114px", note: "Pet image Y shift" },
+  {
+    name: "--site-header-height",
+    value: "calc(3rem + 2.5rem + 1px)",
+    note: "Sticky header",
+  },
+  {
+    name: "--sticky-gap-below-menu",
+    value: "48px",
+    note: "Experience sticky gap",
+  },
+] as const;
+
+const radiusTokens = [
+  { name: "--radius", value: "1rem", className: "rounded-lg" },
+  { name: "--radius-sm", value: "0.5rem", className: "rounded-sm" },
+  { name: "--radius-2xl", value: "1.5rem", className: "rounded-2xl" },
+  { name: "--radius-pill / full", value: "9999px", className: "rounded-pill" },
+] as const;
+
+const buttonSamples = [
+  { variant: "outline" as const, label: "outline · CV / CTAs" },
+  { variant: "menu" as const, label: "menu · nav links" },
+  { variant: "default" as const, label: "default · primary" },
+] as const;
+
+const sampleProject = projects[0]!;
+const samplePet = petProjects[0]!;
 ---
 
 <BaseLayout
-  title="Components · Kate Sosedova"
-  description="Temporary live component library for this portfolio."
-  width="landing"
+  title={`Components · ${site.title}`}
+  description="Essentials: design tokens and components used on the live site."
 >
-  <main>
-    <Block rails marks bottomBorder class="py-12 md:py-16">
-      <Container class="space-y-6">
-        <div class="space-y-3">
-          <p
-            class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
-          >
-            Debug
-          </p>
-          <h1 class="text-display text-balance text-foreground">
-            Component library
-          </h1>
-          <p class="max-w-2xl text-lg text-muted-foreground">
-            Live renders of the pieces used on the homepage today. Each block
-            lists its file path and key props. The header “Components” link is
-            temporary — remove it with this page when done.
-          </p>
-        </div>
+  <main class="mx-auto w-full max-w-3xl px-6 py-12 md:px-8 md:py-16">
+    <header class="mb-12 space-y-2 border-b border-border pb-8">
+      <p
+        class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+      >
+        Reference
+      </p>
+      <h1 class="text-title text-foreground">Components</h1>
+      <p class="text-sm leading-relaxed text-muted-foreground">
+        Tokens and building blocks imported by the live site. No decorative
+        chrome — name, value, and one working sample each.
+      </p>
+    </header>
 
-        <nav
-          aria-label="Component index"
-          class="flex flex-wrap gap-2 border-t border-border pt-6"
-        >
-          {
-            catalog.map((item) => (
-              <a
-                href={`#${item.id}`}
-                class={cn(
-                  buttonVariants({ variant: "soft", size: "sm" }),
-                  "font-mono text-[11px]",
-                )}
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
-      </Container>
-    </Block>
+    <section class="mb-16 space-y-4">
+      <h2 class="text-lg font-medium text-foreground">Design tokens</h2>
+      <p class="text-sm text-muted-foreground">
+        From <code class="font-mono text-xs">src/styles/globals.css</code>
+      </p>
 
-    <!-- Color tokens -->
-    <ComponentDemo
-      id="tokens-color"
-      name="Color tokens"
-      path="src/styles/globals.css"
-      props=":root + .dark → @theme inline (--color-*). Swatch rows below show light (default) and dark (.dark)."
-    >
-      <Container class="space-y-8 py-10">
-        <div class="space-y-3">
-          <p class="font-mono text-xs text-muted-foreground uppercase">Light</p>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-7">
+      <h3 class="pt-4 text-sm font-medium text-foreground">Colors</h3>
+      <p class="text-xs text-muted-foreground">
+        Light = <code class="font-mono">:root</code> · Dark =
+        <code class="font-mono">.dark</code> (footer / dark bands)
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted-foreground">
+              <th class="py-2 pr-3 font-medium">Token</th>
+              <th class="py-2 pr-3 font-medium">Light</th>
+              <th class="py-2 pr-3 font-medium">Dark</th>
+              <th class="py-2 font-medium">Use</th>
+            </tr>
+          </thead>
+          <tbody>
             {
               colorTokens.map((token) => (
-                <div class="space-y-2">
-                  <div
-                    class="aspect-[4/3] rounded-2xl border border-border shadow-soft"
-                    style={`background: var(--${token})`}
-                  />
-                  <p class="font-mono text-[10px] text-muted-foreground">
-                    --{token}
-                  </p>
-                </div>
+                <tr class="border-b border-border/70 align-top">
+                  <td class="py-2.5 pr-3 font-mono text-xs">{token.name}</td>
+                  <td class="py-2.5 pr-3">
+                    <span class="inline-flex items-center gap-2">
+                      <span
+                        class={cn(
+                          "inline-block size-6 shrink-0 rounded-sm border border-border",
+                          token.swatch,
+                        )}
+                      />
+                      <span class="font-mono text-[11px] leading-snug text-muted-foreground">
+                        {token.light}
+                      </span>
+                    </span>
+                  </td>
+                  <td class="py-2.5 pr-3">
+                    {/* Scoped .dark so swatch uses .dark token values from globals.css */}
+                    <span class="dark inline-flex items-center gap-2 rounded-sm bg-background p-0.5">
+                      <span
+                        class={cn(
+                          "inline-block size-6 shrink-0 rounded-sm border border-border",
+                          token.swatch,
+                        )}
+                      />
+                      <span class="font-mono text-[11px] leading-snug text-muted-foreground">
+                        {token.dark}
+                      </span>
+                    </span>
+                  </td>
+                  <td class="py-2.5 text-muted-foreground">{token.note}</td>
+                </tr>
               ))
             }
-          </div>
-        </div>
-        <div class="dark space-y-3 rounded-2xl border border-border bg-background p-4 text-foreground">
-          <p class="font-mono text-xs text-muted-foreground uppercase">Dark</p>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-7">
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="pt-6 text-sm font-medium text-foreground">Type</h3>
+      <p class="text-xs text-muted-foreground">
+        Styles used on the live site. Token = named in
+        <code class="font-mono">globals.css</code>; one-off = raw Tailwind in
+        pages/components.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[40rem] text-left text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted-foreground">
+              <th class="py-2 pr-3 font-medium">Name</th>
+              <th class="py-2 pr-3 font-medium">Size / lh / weight / tracking</th>
+              <th class="py-2 pr-3 font-medium">Kind</th>
+              <th class="py-2 font-medium">Sample</th>
+            </tr>
+          </thead>
+          <tbody>
             {
-              colorTokens.map((token) => (
-                <div class="space-y-2">
-                  <div
-                    class="aspect-[4/3] rounded-2xl border border-border shadow-soft"
-                    style={`background: var(--${token})`}
-                  />
-                  <p class="font-mono text-[10px] text-muted-foreground">
-                    --{token}
-                  </p>
-                </div>
+              typeSamples.map((row) => (
+                <tr class="border-b border-border/70 align-top">
+                  <td class="py-2.5 pr-3">
+                    <div class="font-medium text-foreground">{row.name}</div>
+                    <div class="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                      {row.note}
+                    </div>
+                  </td>
+                  <td class="py-2.5 pr-3 font-mono text-[11px] leading-snug text-muted-foreground">
+                    {row.spec}
+                  </td>
+                  <td class="py-2.5 pr-3 font-mono text-[11px] text-muted-foreground">
+                    {row.kind}
+                  </td>
+                  <td class="py-2.5 text-foreground">
+                    <span class={cn("block max-w-xs", row.className)}>
+                      {row.sample}
+                    </span>
+                  </td>
+                </tr>
               ))
             }
-          </div>
-        </div>
-      </Container>
-    </ComponentDemo>
+          </tbody>
+        </table>
+      </div>
 
-    <!-- Type -->
-    <ComponentDemo
-      id="tokens-type"
-      name="Eyebrow, headings & type scale"
-      path="src/styles/globals.css (+ Section eyebrow markup)"
-      props="text-display / text-title / text-lead / body; eyebrow = font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground"
-    >
-      <Container class="space-y-8 py-10">
-        <div class="space-y-3">
-          <p
-            class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
-          >
-            Reviews
-          </p>
-          <h2 class="text-title text-foreground">Section title (text-title)</h2>
-        </div>
-        <h1 class="text-display text-foreground">Display (text-display)</h1>
-        <p class="text-lead text-muted-foreground">
-          Lead copy uses text-lead — supporting sentence under a title.
-        </p>
-        <p class="text-base text-foreground">
-          Body text — default size, foreground on background.
-        </p>
-        <p class="text-sm text-muted-foreground">
-          Small / muted — captions and meta.
-        </p>
-        <p class="font-mono text-xs text-ink-subtle">
-          Mono label — Geist Mono for technical asides.
-        </p>
-      </Container>
-    </ComponentDemo>
+      <h3 class="pt-6 text-sm font-medium text-foreground">Spacing & layout</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted-foreground">
+              <th class="py-2 pr-3 font-medium">Token</th>
+              <th class="py-2 pr-3 font-medium">Value</th>
+              <th class="py-2 font-medium">Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              spaceTokens.map((token) => (
+                <tr class="border-b border-border/70">
+                  <td class="py-2 pr-3 font-mono text-xs">{token.name}</td>
+                  <td class="py-2 pr-3 font-mono text-xs text-muted-foreground">
+                    {token.value}
+                  </td>
+                  <td class="py-2 text-muted-foreground">{token.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
 
-    <!-- Spacing -->
-    <ComponentDemo
-      id="tokens-space"
-      name="Spacing tokens"
-      path="src/styles/globals.css"
-      props="--content-px 80 · --content-px-narrow 24 · --frame-max · Band py-8 · Section py-16/md:py-24 · --site-header-height · --sticky-gap-below-menu"
-    >
-      <Container class="space-y-6 py-10">
+      <h3 class="pt-6 text-sm font-medium text-foreground">Radii</h3>
+      <div class="flex flex-wrap gap-6">
         {
-          [
-            { label: "--content-px", varName: "--content-px" },
-            { label: "--content-px-narrow", varName: "--content-px-narrow" },
-            { label: "Band py-8 (32px)", px: "32px" },
-            { label: "Section py-16 (64px)", px: "64px" },
-            { label: "Section md:py-24 (96px)", px: "96px" },
-          ].map((row) => (
-            <div class="flex items-center gap-4">
-              <div
-                class="h-4 bg-primary/80"
-                style={`width: ${"px" in row ? row.px : `var(${row.varName})`}`}
+          radiusTokens.map((token) => (
+            <div class="flex items-center gap-3">
+              <span
+                class={cn(
+                  "size-10 border border-border bg-surface",
+                  token.className,
+                )}
               />
-              <p class="font-mono text-xs text-muted-foreground">{row.label}</p>
+              <div class="font-mono text-xs">
+                <div>{token.name}</div>
+                <div class="text-muted-foreground">{token.value}</div>
+              </div>
             </div>
           ))
         }
-      </Container>
-    </ComponentDemo>
-
-    <!-- Block -->
-    <ComponentDemo
-      id="block"
-      name="Block"
-      path="src/components/Block.astro"
-      props="rails · marks · markEdge top|bottom|both · markStops · topBorder · bottomBorder · railTone light|dark · background. Note: bleed was reverted — not a current prop."
-    >
-      <div class="space-y-0">
-        <Block rails marks bottomBorder class="py-8">
-          <Container>
-            <p class="text-sm text-foreground">
-              rails + marks + bottomBorder (light)
-            </p>
-          </Container>
-        </Block>
-        <Block rails={false} marks={false} bottomBorder class="py-8">
-          <Container>
-            <p class="text-sm text-foreground">rails off · marks off</p>
-          </Container>
-        </Block>
-        <Block
-          rails
-          marks
-          markEdge="both"
-          bottomBorder
-          railTone="dark"
-          background="bg-background"
-          class="dark py-8 text-foreground"
-        >
-          <Container>
-            <p class="text-sm">
-              dark band · rails · markEdge=&quot;both&quot; (top + bottom squares)
-            </p>
-          </Container>
-        </Block>
-        <Block rails marks bottomBorder background="bg-surface" class="py-16">
-          <Container>
-            <p class="text-sm text-foreground">
-              background=&quot;bg-surface&quot; · py-16 padding
-            </p>
-          </Container>
-        </Block>
       </div>
-    </ComponentDemo>
 
-    <!-- Section -->
-    <ComponentDemo
-      id="section"
-      name="Section"
-      path="src/components/Section.astro"
-      props="eyebrow · title · actionHref/actionLabel · grid · rails · marks · last · contentClass — wraps Block + Container"
-    >
-      <Section
-        eyebrow="Example"
-        title="Section with rails + header"
-        rails
-        marks
-        contentClass="text-sm text-muted-foreground"
-      >
-        Default rails/marks; py-16 md:py-24 from Section.
-      </Section>
-      <Section
-        eyebrow="Grid"
-        title="Section with soft graph paper"
-        grid
-        rails={false}
-        marks={false}
-        contentClass="text-sm text-muted-foreground"
-      >
-        grid · rails off · marks off (Kind words pattern).
-      </Section>
-    </ComponentDemo>
-
-    <!-- Band -->
-    <ComponentDemo
-      id="band"
-      name="Band"
-      path="src/components/Band.astro"
-      props="border bottom|top|none · rails · marks · contentClass — always py-8, Container pad=narrow"
-    >
-      <Band contentClass="flex justify-center">
-        <a
-          href="#band"
-          class={cn(buttonVariants({ variant: "outline", size: "default" }))}
-        >
-          Default band (rails + bottom marks)
-          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-        </a>
-      </Band>
-      <Band marks={false} contentClass="flex justify-center">
-        <span class="text-sm text-muted-foreground"
-          >marks=false (rails stay; used above the dark footer)</span
-        >
-      </Band>
-    </ComponentDemo>
-
-    <!-- Marks -->
-    <ComponentDemo
-      id="marks"
-      name="GridSquare / FrameEdgeMarks"
-      path="src/components/GridSquare.astro · FrameEdgeMarks.astro"
-      props="FrameEdgeMarks: edge top|bottom · stops number[] (0 and 1 always). GridSquare: absolute size-1.5 bg-border centered on a crossing."
-    >
-      <div class="relative h-24 border-y border-border">
-        <FrameEdgeMarks edge="top" stops={[1 / 3, 2 / 3]} />
-        <FrameEdgeMarks edge="bottom" />
-        <Container class="flex h-full items-center">
-          <p class="text-sm text-muted-foreground">
-            Top marks at 0, ⅓, ⅔, 1 · bottom marks at frame edges only
-          </p>
-        </Container>
-        <div class="pointer-events-none absolute top-1/2 left-1/2">
-          <GridSquare />
-        </div>
-      </div>
-    </ComponentDemo>
-
-    <!-- SiteHeader note — live header is already on the page -->
-    <ComponentDemo
-      id="site-header"
-      name="SiteHeader"
-      path="src/components/SiteHeader.astro"
-      props="Sticky Block: rails · marks · bottomBorder · bg-background/90 backdrop-blur. Nav from site.nav + CV outline button. Temporary Components debug link lives here."
-    >
-      <Container class="py-8">
-        <p class="text-sm text-muted-foreground">
-          The live sticky header at the top of this page is the real
-          <code class="font-mono text-xs">SiteHeader</code>. Scroll to pin it;
-          the muted “Components” item is the temporary debug link.
-        </p>
-      </Container>
-    </ComponentDemo>
-
-    <!-- Hero -->
-    <ComponentDemo
-      id="hero"
-      name="Hero (homepage composition + HeroStack)"
-      path="src/pages/index.astro (hero Block) · src/components/HeroStack.astro"
-      props="Homepage hero is inline Block markup (display + lead). HeroStack = stacked project images (poses). ScatterWorks is the interactive settle — not duplicated here."
-    >
-      <Block rails marks bottomBorder class="py-16">
-        <Container class="grid items-center gap-10 md:grid-cols-2">
-          <div class="space-y-4">
-            <h2 class="text-display text-balance">
-              <span class="block text-muted-foreground">Hey there, I&apos;m Kate 👋🏻</span>
-              <span class="block text-foreground">Product designer for 12+ years</span>
-            </h2>
-            <p class="text-lg text-muted-foreground">
-              Compact hero sample — same type roles as the homepage opener.
-            </p>
-          </div>
-          <HeroStack />
-        </Container>
-      </Block>
-    </ComponentDemo>
-
-    <!-- Buttons -->
-    <ComponentDemo
-      id="buttons"
-      name="Button"
-      path="src/components/ui/button.tsx"
-      props="variant: default|outline|secondary|ghost|soft|menu|link · size: default|sm|lg|icon. Prefer buttonVariants() on <a> for SSR links."
-    >
-      <Container class="flex flex-wrap items-center gap-3 py-10">
-        <Button>Primary</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="soft">Soft</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="menu">Menu</Button>
-        <Button variant="link">Link</Button>
-        <Button size="sm" variant="outline">Small</Button>
-        <Button size="lg">Large</Button>
-        <a href="#buttons" class={buttonVariants({ variant: "outline" })}>
-          Anchor + outline
-          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-        </a>
-      </Container>
-    </ComponentDemo>
-
-    <!-- ProjectCard -->
-    <ComponentDemo
-      id="project-card"
-      name="ProjectCard"
-      path="src/components/ProjectCard.astro"
-      props="caption top|bottom (work) · stack copy-first|media-first (pet) · hover media|card · nda · description"
-    >
-      <Container class="grid gap-6 py-10 md:grid-cols-2">
-        <div class="space-y-2">
-          <p class="font-mono text-[11px] text-muted-foreground">
-            work · caption=&quot;bottom&quot;
-          </p>
-          <ProjectCard
-            title={workSample.title}
-            meta={workSample.meta}
-            image={workSample.image}
-            nda={workSample.nda}
-            caption="bottom"
-            class="min-h-[280px]"
-          />
-        </div>
-        <div class="space-y-2">
-          <p class="font-mono text-[11px] text-muted-foreground">
-            work · caption=&quot;top&quot;
-          </p>
-          <ProjectCard
-            title={projects[1].title}
-            meta={projects[1].meta}
-            image={projects[1].image}
-            nda={projects[1].nda}
-            caption="top"
-            class="min-h-[280px]"
-          />
-        </div>
-        <div class="space-y-2">
-          <p class="font-mono text-[11px] text-muted-foreground">
-            pet · stack=&quot;copy-first&quot; · hover=&quot;card&quot;
-          </p>
-          <div class="aspect-square max-w-sm">
-            <ProjectCard
-              title={petSample[0].title}
-              meta={petSample[0].meta}
-              description={petSample[0].description}
-              image={petSample[0].image}
-              href={petSample[0].href}
-              stack="copy-first"
-              hover="card"
-            />
-          </div>
-        </div>
-        <div class="space-y-2">
-          <p class="font-mono text-[11px] text-muted-foreground">
-            pet · stack=&quot;media-first&quot; · hover=&quot;card&quot;
-          </p>
-          <div class="aspect-square max-w-sm">
-            <ProjectCard
-              title={petSample[1].title}
-              meta={petSample[1].meta}
-              description={petSample[1].description}
-              image={petSample[1].image}
-              href={petSample[1].href}
-              stack="media-first"
-              hover="card"
-            />
-          </div>
-        </div>
-      </Container>
-    </ComponentDemo>
-
-    <!-- Pet grid -->
-    <ComponentDemo
-      id="pet-grid"
-      name="Pet projects grid"
-      path="src/pages/index.astro (#pet-projects Block)"
-      props="3-col grid · border-r between cells · markStops [1/3,2/3] · ProjectCard stack checkerboard"
-    >
-      <Block
-        rails
-        marks
-        bottomBorder
-        markStops={[1 / 3, 2 / 3]}
-        background="bg-surface"
-        class="overflow-visible pt-10"
-      >
-        <Container pad={false}>
-          <div class="relative z-0 grid grid-cols-3 items-stretch overflow-visible">
+      <h3 class="pt-6 text-sm font-medium text-foreground">Shadows</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted-foreground">
+              <th class="py-2 pr-3 font-medium">Token</th>
+              <th class="py-2 pr-3 font-medium">Light</th>
+              <th class="py-2 font-medium">Dark</th>
+            </tr>
+          </thead>
+          <tbody>
             {
-              petColumns.map(({ project, stack }, index) => (
-                <div
-                  class={cn(
-                    "relative min-h-0 overflow-visible",
-                    index < petColumns.length - 1 && "border-r border-border",
-                  )}
-                >
-                  <ProjectCard
-                    title={project.title}
-                    meta={project.meta}
-                    description={project.description}
-                    image={project.image}
-                    href={project.href}
-                    stack={stack}
-                    hover="card"
-                  />
-                </div>
+              shadowTokens.map((token) => (
+                <tr class="border-b border-border/70 align-middle">
+                  <td class="py-2.5 pr-3 font-mono text-xs">{token.name}</td>
+                  <td class="py-2.5 pr-3">
+                    <span class="inline-flex items-center gap-2">
+                      <span
+                        class={cn(
+                          "size-10 shrink-0 rounded-lg border border-border/50 bg-surface",
+                          token.className,
+                        )}
+                      />
+                      <span class="font-mono text-[11px] text-muted-foreground">
+                        {token.light}
+                      </span>
+                    </span>
+                  </td>
+                  <td class="py-2.5">
+                    <span class="dark inline-flex items-center gap-2 rounded-sm bg-background p-1">
+                      <span
+                        class={cn(
+                          "size-10 shrink-0 rounded-lg border border-border/50 bg-surface",
+                          token.className,
+                        )}
+                      />
+                      <span class="font-mono text-[11px] text-muted-foreground">
+                        {token.dark}
+                      </span>
+                    </span>
+                  </td>
+                </tr>
               ))
             }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-8 space-y-10">
+      <div class="space-y-2">
+        <h2 class="text-lg font-medium text-foreground">Components in use</h2>
+        <p class="text-sm text-muted-foreground">
+          Imported by <code class="font-mono text-xs">index.astro</code> /
+          <code class="font-mono text-xs">BaseLayout</code>. One live sample
+          each; props listed are those the site actually passes.
+        </p>
+      </div>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">SiteHeader</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          BaseLayout · sticky · rails · marks · buttonVariants menu/outline
+        </p>
+        <p class="text-sm text-muted-foreground">
+          Live in the page chrome above — logo, nav, CV download.
+        </p>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">PageFrame</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          width="landing" | "reading" · sets --frame-max
+        </p>
+        <p class="text-sm text-muted-foreground">
+          Layout shell wrapping this page (landing via BaseLayout).
+        </p>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">Block</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          rails · marks · bottomBorder · background · as
+        </p>
+        <Block rails={false} marks={false} bottomBorder={false}>
+          <div class="border border-border bg-surface p-4 text-sm">
+            Plain block content (rails/marks off for this reference).
           </div>
+        </Block>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">Container</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          pad="wide" | "narrow" | false · centers to --frame-max
+        </p>
+        <Container
+          pad={false}
+          class="border border-dashed border-border bg-surface-muted px-4 py-3 text-sm"
+        >
+          Content padded to the frame.
         </Container>
-      </Block>
-    </ComponentDemo>
+      </article>
 
-    <!-- Reviews -->
-    <ComponentDemo
-      id="reviews"
-      name="Reviews (ReviewsStories)"
-      path="src/components/ReviewsStories.tsx"
-      props="reviews[] · client:visible — numbered switcher + centered quote"
-    >
-      <Block rails marks bottomBorder class="py-16">
-        <Container>
-          <ReviewsStories client:visible reviews={reviews} />
-        </Container>
-      </Block>
-    </ComponentDemo>
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">Section</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          eyebrow · title · contentClass · rails · marks · grid
+        </p>
+        <Section
+          rails={false}
+          marks={false}
+          last
+          eyebrow="Eyebrow"
+          title="Section title"
+          class="!py-0"
+        >
+          <p class="text-sm text-muted-foreground">
+            Tall content block with header (homepage Work / Experience).
+          </p>
+        </Section>
+      </article>
 
-    <!-- Kind words + pins -->
-    <ComponentDemo
-      id="kind-words"
-      name="Kind words + ReviewPins"
-      path="src/pages/index.astro (#reviews) · src/components/ReviewPins.tsx"
-      props="Block h-[560px] · bg-grid · rails={false} · ReviewPins · “More on LinkedIn” outline button under heading (reviewsMoreHref)"
-    >
-      <Block
-        rails={false}
-        marks={false}
-        bottomBorder
-        background="bg-background bg-grid"
-        class="relative flex h-[560px] items-center justify-center overflow-visible"
-      >
-        <Container class="relative z-[2]">
-          <div class="pointer-events-none flex flex-col items-center gap-6 text-center">
-            <div class="space-y-3">
-              <p
-                class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
-              >
-                Reviews
-              </p>
-              <h2 class="text-title text-foreground">
-                Kind words from my colleagues
-              </h2>
-            </div>
-            <a
-              href={reviewsMoreHref}
-              target="_blank"
-              rel="noreferrer"
-              class={cn(
-                buttonVariants({ variant: "outline", size: "default" }),
-                "pointer-events-auto",
-              )}
-            >
-              More on LinkedIn
-              <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-            </a>
-          </div>
-        </Container>
-        <ReviewPins client:visible reviews={reviews} />
-      </Block>
-    </ComponentDemo>
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">Band</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          py-8 · pad narrow · rails · marks · contentClass
+        </p>
+        <Band rails={false} marks={false} border="none">
+          <p class="text-sm text-muted-foreground">
+            Narrow full-bleed row (SocialProof / CTAs / footer credit).
+          </p>
+        </Band>
+      </article>
 
-    <!-- Experience -->
-    <ComponentDemo
-      id="experience"
-      name="Experience timeline"
-      path="src/components/Experience.tsx"
-      props="items · eyebrow · title · client:visible — 12-col scroll-fill (header 5 / entries 7)"
-    >
-      <Section id="experience-demo" rails marks>
-        <Experience client:visible items={experience} />
-      </Section>
-    </ComponentDemo>
-
-    <!-- ServiceTags -->
-    <ComponentDemo
-      id="service-tags"
-      name="ServiceTags"
-      path="src/components/ServiceTags.astro"
-      props="Block rails+marks · bg-surface · marquee of services from home.ts"
-    >
-      <ServiceTags />
-    </ComponentDemo>
-
-    <!-- SocialProof -->
-    <ComponentDemo
-      id="social-proof"
-      name="SocialProof"
-      path="src/components/SocialProof.astro"
-      props="Band with avatars + logo strip · site.clientsLabel"
-    >
-      <SocialProof />
-    </ComponentDemo>
-
-    <!-- ContactHeadline -->
-    <ComponentDemo
-      id="contact-headline"
-      name="ContactHeadline (rotating word)"
-      path="src/components/ContactHeadline.tsx"
-      props="client:visible · WORDS rotation · strut imagine · className"
-    >
-      <Block
-        rails
-        marks
-        bottomBorder
-        railTone="dark"
-        background="bg-background"
-        class="dark py-16 text-foreground"
-      >
-        <Container>
-          <ContactHeadline client:visible />
-        </Container>
-      </Block>
-    </ComponentDemo>
-
-    <!-- FooterWordmark -->
-    <ComponentDemo
-      id="footer-wordmark"
-      name="FooterWordmark"
-      path="src/components/FooterWordmark.tsx"
-      props="client:visible · ink-fit · TEXT_FADE · blur overlays · CROP_NUDGE — needs dark footer + overflow clip"
-    >
-      <Block
-        rails
-        marks
-        markEdge="both"
-        bottomBorder
-        railTone="dark"
-        background="bg-background"
-        class="dark text-foreground"
-      >
-        <div class="overflow-hidden">
-          <Container class="pt-10">
-            <FooterWordmark client:visible />
-          </Container>
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">FrameEdgeMarks</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          edge="bottom" | "top" · stops?: number[]
+        </p>
+        <div class="relative h-8 border-b border-border">
+          <FrameEdgeMarks edge="bottom" />
         </div>
-      </Block>
-    </ComponentDemo>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">buttonVariants</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          variant: outline | menu | default · size: default
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          {
+            buttonSamples.map((sample) => (
+              <a
+                href="#top"
+                class={buttonVariants({
+                  variant: sample.variant,
+                  size: "default",
+                })}
+              >
+                {sample.variant === "outline" ? (
+                  <>
+                    <DownloadIcon className="size-4" strokeWidth={2.25} />
+                    CV
+                  </>
+                ) : sample.variant === "default" ? (
+                  <>
+                    Primary
+                    <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+                  </>
+                ) : (
+                  "Nav link"
+                )}
+              </a>
+            ))
+          }
+        </div>
+        <p class="text-xs text-muted-foreground">
+          {buttonSamples.map((s) => s.label).join(" · ")}
+        </p>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">SocialProof</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          clientAvatars · logos · site.clientsLabel
+        </p>
+        <div class="overflow-hidden border border-border">
+          <SocialProof />
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">ProjectCard</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          title · meta · image · nda · caption · hover · stack · description
+        </p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <ProjectCard
+            title={sampleProject.title}
+            meta={sampleProject.meta}
+            image={sampleProject.image}
+            nda={sampleProject.nda}
+            caption="bottom"
+            class="min-h-[220px]"
+          />
+          <ProjectCard
+            title={samplePet.title}
+            meta={samplePet.meta}
+            image={samplePet.image}
+            description={samplePet.description}
+            stack="media-first"
+            hover="card"
+            class="aspect-square max-w-xs"
+          />
+        </div>
+        <p class="text-xs text-muted-foreground">
+          Work grid (media hover) · Pet projects (card hover + stack)
+        </p>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">ServiceTags</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          services[] · marquee · mask-fade-x
+        </p>
+        <div class="overflow-hidden border border-border">
+          <ServiceTags />
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">Experience</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          items · client:visible · 12-col scroll-fill
+        </p>
+        <div class="overflow-hidden border border-border p-4">
+          <Experience client:visible items={experience.slice(0, 3)} />
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">ReviewPins</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          reviews[] · client:visible · max 5 pins
+        </p>
+        <div
+          class="relative isolate h-[320px] overflow-visible border border-border bg-background"
+        >
+          <div
+            class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+          >
+            <p class="text-sm text-muted-foreground">Kind words sample</p>
+          </div>
+          <div class="pointer-events-none absolute inset-0 z-20 overflow-visible">
+            <ReviewPins client:visible reviews={reviews} />
+          </div>
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">ContactHeadline</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          client:visible · rotating verb
+        </p>
+        <div
+          class="border border-border bg-primary p-6 text-primary-foreground"
+        >
+          <ContactHeadline client:visible />
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">FooterWordmark</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          client:visible · fit-to-width progressive blur
+        </p>
+        <div
+          class="overflow-hidden border border-border bg-primary px-4 py-8 text-primary-foreground"
+        >
+          <FooterWordmark client:visible />
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-border pt-8">
+        <h3 class="font-medium text-foreground">ScatterWorks · ElasticPage</h3>
+        <p class="font-mono text-xs text-muted-foreground">
+          client:load · homepage hero only (no standalone sample)
+        </p>
+        <p class="text-sm text-muted-foreground">
+          ScatterWorks flies project cards into the work grid. ElasticPage
+          rubber-bands <code class="font-mono text-xs">#page-elastic</code> on
+          top overscroll. Both run on the homepage only.
+        </p>
+      </article>
+    </section>
   </main>
 </BaseLayout>

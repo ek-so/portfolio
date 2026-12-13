@@ -65,12 +65,9 @@ void railTone;
     rails && (
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-1/2 z-[1] w-full max-w-(--frame-max) -translate-x-1/2"
+        class="pointer-events-none absolute left-1/2 z-[1] w-full max-w-(--frame-max) -translate-x-1/2"
+        style={`top:${topBorder ? "-1px" : "0"};bottom:${bottomBorder ? "-1px" : "0"}`}
       >
-        {/*
-          One 1px line per side, full block height. Stacked blocks abut so the
-          rail reads as one continuous notebook line (no gap, no double stroke).
-        */}
         <span class="absolute inset-y-0 left-0 w-px bg-border"></span>
         <span class="absolute inset-y-0 right-0 w-px bg-border"></span>
       </div>

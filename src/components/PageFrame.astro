@@ -17,6 +17,8 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
   Vertical rails are owned by each Block (not drawn globally), so Thoughts /
   footer can turn them off without covering a page-wide line.
   Header stays outside #page-elastic so overscroll only moves content below.
+  A short seam bridge covers the sticky-header / elastic split so rails stay
+  continuous from y=0 into the first content block.
 -->
 <div
   id="top"
@@ -25,6 +27,22 @@ const frameMax = width === "reading" ? "62.5rem" : "87.5rem";
 >
   <!-- Sticky needs a tall ancestor — keep header a direct child of this frame. -->
   <slot name="header" />
+
+  {/*
+    Bridge rails across the header → #page-elastic seam (header is outside the
+    transform root). Same x as Block rails; overlaps header + first px of hero.
+  */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[calc(var(--site-header-height)+2px)]"
+  >
+    <div
+      class="absolute inset-y-0 left-1/2 w-full max-w-(--frame-max) -translate-x-1/2"
+    >
+      <span class="absolute inset-y-0 left-0 w-px bg-border"></span>
+      <span class="absolute inset-y-0 right-0 w-px bg-border"></span>
+    </div>
+  </div>
 
   <div id="page-elastic" class="relative will-change-transform">
     <slot />

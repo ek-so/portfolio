@@ -100,7 +100,8 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
     <div
       ref={rootRef}
       className={cn(
-        "pointer-events-none absolute inset-0 z-[1] overflow-visible",
+        /* Layer sits above Kind words copy; open pin/card is highest inside. */
+        "pointer-events-none absolute inset-0 z-10 overflow-visible",
         className,
       )}
       data-review-pins=""
@@ -115,7 +116,10 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
         return (
           <div
             key={`${review.role}-${review.company}-${index}`}
-            className="pointer-events-auto absolute overflow-visible"
+            className={cn(
+              "pointer-events-auto absolute overflow-visible",
+              open ? "z-30" : "z-10",
+            )}
             style={{ left: slot.left, top: slot.top }}
           >
             <button
@@ -154,7 +158,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 role="dialog"
                 aria-label={`Comment from ${name}`}
                 className={cn(
-                  "absolute z-40 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-border/70 bg-surface p-3.5 shadow-float",
+                  "absolute z-50 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-border/70 bg-surface p-3.5 shadow-float",
                   PLACE_CLASS[slot.card],
                 )}
                 onPointerDown={(event) => event.stopPropagation()}

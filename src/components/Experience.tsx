@@ -183,7 +183,7 @@ export function Experience({
             {languages.map((lang) => (
               <li
                 key={lang.name}
-                className="text-body-accent inline-flex items-center gap-2 text-ink-subtle/80"
+                className="text-body inline-flex items-center gap-2 text-ink-subtle/80"
               >
                 <span
                   className="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-border/60"

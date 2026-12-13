@@ -68,8 +68,10 @@ export function HeaderBerlin({
             ? "opacity-100"
             : "pointer-events-none absolute opacity-0"
           : cn(
-              "transition-opacity duration-200 ease-out",
-              show ? "opacity-100" : "pointer-events-none absolute opacity-0",
+              "transition-[opacity,transform] duration-200 ease-out",
+              show
+                ? "translate-x-0 opacity-100"
+                : "pointer-events-none absolute -translate-x-1 opacity-0",
             ),
         className,
       )}

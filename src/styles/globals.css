@@ -33,9 +33,12 @@
   --text-h4: var(--size-h4);
   --text-h4--line-height: 1.25;
   --text-h4--letter-spacing: -0.025em;
-  /* Hero + section intros/subheaders, work descriptions, case-study body */
+  /* Hero + section intros, Experience copy; case-study intros */
   --text-lead: var(--size-lead);
   --text-lead--line-height: 1.625;
+  /* Card descriptions (pet + work); ~1rem, a step under lead */
+  --text-body: var(--size-body);
+  --text-body--line-height: 1.5;
 
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
@@ -103,6 +106,8 @@
   --size-h4: clamp(1rem, 0.96rem + 0.35vw, 1.125rem);
   /* Matches former hero `text-lg`; slightly smaller on narrow viewports */
   --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
+  /* Body — card descriptions; ~logo wordmark size, under lead */
+  --size-body: 1rem;
 
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.14);

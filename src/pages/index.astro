@@ -19,6 +19,7 @@ import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
 import {
   experience,
+  languages,
   petProjects,
   projects,
   reviews,
@@ -147,7 +148,7 @@ const projectLayouts = [
 
     <!-- Experience — header tops align with first years; copy TBD -->
     <Section id="experience">
-      <Experience client:visible items={experience} />
+      <Experience client:visible items={experience} languages={languages} />
     </Section>
 
     <!-- Skills strip between Experience and Kind words (rails continuous). -->

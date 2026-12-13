@@ -10,11 +10,18 @@ export type ExperienceItem = {
   description: string;
 };
 
+export type ExperienceLanguage = {
+  name: string;
+  flagSrc: string;
+};
+
 const companyLinkClass =
   "link-text transition-colors hover:text-ink-subtle";
 
 type ExperienceProps = {
   items: readonly ExperienceItem[];
+  /** Shown under the title; fades out while scrolling the section. */
+  languages?: readonly ExperienceLanguage[];
   eyebrow?: string;
   title?: string;
   className?: string;
@@ -27,6 +34,7 @@ type ExperienceProps = {
  */
 export function Experience({
   items,
+  languages,
   eyebrow = "Experience",
   title = "Where I worked",
   className,
@@ -37,6 +45,7 @@ export function Experience({
   const yearsRef = React.useRef<HTMLParagraphElement>(null);
   const nodeRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
   const [progress, setProgress] = React.useState(0);
+  const [languageOpacity, setLanguageOpacity] = React.useState(1);
   const [activeCount, setActiveCount] = React.useState(0);
   const [trackBox, setTrackBox] = React.useState({ top: 0, height: 0 });
 
@@ -86,6 +95,8 @@ export function Experience({
         Math.max(0, (window.scrollY - start) / Math.max(1, end - start)),
       );
       setProgress(next);
+      // Visible at section entry; fades with timeline progress (sticky left column).
+      setLanguageOpacity(Math.max(0, 1 - next));
 
       const probe = trackTop + next * trackHeight;
       let reached = 0;
@@ -104,6 +115,7 @@ export function Experience({
       if (reduceMotion) {
         layoutTrack();
         setProgress(1);
+        setLanguageOpacity(1);
         setActiveCount(items.length);
         return;
       }
@@ -142,6 +154,35 @@ export function Experience({
         {title && (
           <h2 className="text-h1 text-pretty text-foreground">{title}</h2>
         )}
+        {languages && languages.length > 0 ? (
+          <ul
+            className="mt-4 flex flex-wrap gap-x-6 gap-y-2"
+            style={{ opacity: languageOpacity }}
+            aria-hidden={languageOpacity < 0.05}
+          >
+            {languages.map((lang) => (
+              <li
+                key={lang.name}
+                className="text-body-accent inline-flex items-center gap-2 text-ink-subtle/80"
+              >
+                <span
+                  className="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-border/60"
+                  aria-hidden="true"
+                >
+                  <img
+                    src={lang.flagSrc}
+                    alt=""
+                    width={16}
+                    height={12}
+                    className="size-full object-cover"
+                    loading="lazy"
+                  />
+                </span>
+                {lang.name}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
 
       {/* Center line: first square → last */}

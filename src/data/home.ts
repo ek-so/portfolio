@@ -51,7 +51,7 @@ export const projects = [
   },
 ] as const;
 
-/** Languages shown in the SocialProof strip (edit order/names here). */
+/** Languages under Experience “Where I worked” (edit order/names here). */
 export const languages = [
   { name: "English", flagSrc: "/flags/us.svg" },
   { name: "Russian", flagSrc: "/flags/ru.svg" },

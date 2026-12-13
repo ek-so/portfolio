@@ -1,8 +1,8 @@
 ---
 import Band from "@/components/Band.astro";
 import { BerlinStatus } from "@/components/BerlinStatus";
+import { SiteSettings } from "@/components/SiteSettings";
 import { site } from "@/config/site";
-import { languages } from "@/data/home";
 
 interface Props {
   /** Optional map image for the location circle; empty placeholder until set. */
@@ -35,26 +35,5 @@ const { mapSrc } = Astro.props;
     </p>
   </div>
 
-  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
-    {
-      languages.map((lang) => (
-        <span class="text-body-accent inline-flex items-center gap-2 text-ink-subtle/80">
-          <span
-            class="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-border/60"
-            aria-hidden="true"
-          >
-            <img
-              src={lang.flagSrc}
-              alt=""
-              width="16"
-              height="12"
-              class="size-full object-cover"
-              loading="lazy"
-            />
-          </span>
-          {lang.name}
-        </span>
-      ))
-    }
-  </div>
+  <SiteSettings client:load />
 </Band>

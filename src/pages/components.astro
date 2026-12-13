@@ -16,6 +16,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import {
   experience,
+  languages,
   petProjects,
   projects,
   reviews,
@@ -701,7 +702,7 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-border pt-8">
         <h3 class="font-medium text-foreground">SocialProof</h3>
         <p class="font-mono text-xs text-muted-foreground">
-          mapSrc · languages · site.locationLabel · BerlinStatus
+          mapSrc · site.locationLabel · BerlinStatus · SiteSettings
         </p>
         <div class="overflow-hidden border border-border">
           <SocialProof />
@@ -753,7 +754,11 @@ const samplePet = petProjects[0]!;
           items · client:visible · 12-col scroll-fill
         </p>
         <div class="overflow-hidden border border-border p-4">
-          <Experience client:visible items={experience.slice(0, 3)} />
+          <Experience
+            client:visible
+            items={experience.slice(0, 3)}
+            languages={languages}
+          />
         </div>
       </article>
 

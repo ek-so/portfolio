@@ -22,12 +22,10 @@ import { clientAvatars, logos } from "@/data/home";
     <p class="text-lead text-foreground">{site.clientsLabel}</p>
   </div>
 
-  <div
-    class="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium tracking-tight text-muted-foreground"
-  >
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
     {
       logos.map((logo) => (
-        <span class="font-display text-base text-ink-subtle/80">{logo}</span>
+        <span class="text-body text-ink-subtle/80">{logo}</span>
       ))
     }
   </div>

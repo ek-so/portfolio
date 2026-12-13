@@ -20,12 +20,19 @@
   --font-display: var(--family-display);
   --font-mono: var(--family-mono);
 
-  --text-display: var(--size-display);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.04em;
-  --text-title: var(--size-title);
-  --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.03em;
+  /* Numbered heading scale (independent of HTML h1/h2/h3 tags) */
+  --text-h1: var(--size-h1);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h2: var(--size-h2);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: var(--size-h3);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h4: var(--size-h4);
+  --text-h4--line-height: 1.25;
+  --text-h4--letter-spacing: -0.025em;
   /* Hero + section intros/subheaders, work descriptions, case-study body */
   --text-lead: var(--size-lead);
   --text-lead--line-height: 1.625;
@@ -86,8 +93,14 @@
   --family-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --family-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --size-display: clamp(2.75rem, 6vw, 4rem);
-  --size-title: clamp(1.75rem, 3vw, 2.625rem);
+  /* Heading 1 — hero + section titles (was --size-display) */
+  --size-h1: clamp(2.75rem, 6vw, 4rem);
+  /* Heading 2 — Kind words (was --size-title) */
+  --size-h2: clamp(1.75rem, 3vw, 2.625rem);
+  /* Heading 3 — Experience company names; step between h2 and lead */
+  --size-h3: clamp(1.25rem, 2vw, 1.5rem);
+  /* Heading 4 — work + pet card titles (former work-card text-base → md:text-lg) */
+  --size-h4: clamp(1rem, 0.96rem + 0.35vw, 1.125rem);
   /* Matches former hero `text-lg`; slightly smaller on narrow viewports */
   --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
 

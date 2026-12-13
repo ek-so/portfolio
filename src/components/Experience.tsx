@@ -140,7 +140,7 @@ export function Experience({
           {eyebrow}
         </p>
         {title && (
-          <h2 className="text-display text-pretty text-foreground">{title}</h2>
+          <h2 className="text-h1 text-pretty text-foreground">{title}</h2>
         )}
       </div>
 
@@ -188,7 +188,7 @@ export function Experience({
               >
                 {item.dates}
               </p>
-              <h3 className="mt-2 font-display text-xl font-medium tracking-tight text-foreground md:text-2xl">
+              <h3 className="text-h3 mt-2 text-foreground">
                 <a
                   href={item.href}
                   {...(item.href !== "#"

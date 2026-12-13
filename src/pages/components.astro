@@ -160,87 +160,97 @@ const shadowTokens = [
 
 /**
  * Every text style used on the live homepage / chrome (index + BaseLayout tree).
- * `kind: "token"` = named in globals.css @theme; `one-off` = raw Tailwind in use.
+ * Samples use the same tag + classes as live so weight/tracking/color match
+ * (h1/h2 pick up base `font-display font-medium tracking-tight`).
  */
-const typeSamples = [
+type TypeSample = {
+  name: string;
+  /** Element used on the live site for this style. */
+  tag: "h1" | "h2" | "h3" | "p" | "span";
+  className: string;
+  spec: string;
+  kind: "token" | "one-off";
+  note: string;
+  sample: string;
+};
+
+const typeSamples: TypeSample[] = [
   {
-    name: "Display",
-    className: "text-display",
-    spec: "clamp(2.75rem, 6vw, 4rem) · lh 1.05 · medium · −0.04em",
+    name: "Heading 1",
+    tag: "h1",
+    className: "text-h1 text-balance",
+    spec: "clamp(2.75rem, 6vw, 4rem) · lh 1.05 · medium (heading base) · −0.04em",
     kind: "token",
-    note: "text-display — hero, section titles, pet, contact",
+    note: "text-h1 — hero, Latest Projects, Where I worked, Pet, Coming soon, contact",
     sample: "Hey there, I'm Kate",
   },
   {
-    name: "Title",
-    className: "text-title",
-    spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium · −0.03em",
+    name: "Heading 2",
+    tag: "h2",
+    className: "text-h2 text-foreground",
+    spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium (heading base) · −0.03em",
     kind: "token",
-    note: "text-title — next step below hero display (Kind words heading)",
+    note: "text-h2 — Kind words (step below H1)",
     sample: "Kind words from my colleagues",
   },
   {
-    name: "Lead",
-    className: "text-lead",
-    spec: "clamp(1rem…1.125rem) · lh 1.625 · regular",
+    name: "Heading 3",
+    tag: "h3",
+    className: "text-h3 text-foreground",
+    spec: "clamp(1.25rem, 2vw, 1.5rem) · lh 1.2 · medium (heading base) · −0.02em",
     kind: "token",
-    note: "text-lead — hero + section intros/subheaders, Experience copy, work/pet descriptions, case study body",
+    note: "text-h3 — Experience company names (step between H2 and lead)",
+    sample: "Elastic",
+  },
+  {
+    name: "Heading 4",
+    tag: "h3",
+    className: "text-h4 text-foreground",
+    spec: "clamp(1rem…1.125rem) · lh 1.25 · medium (heading base) · −0.025em",
+    kind: "token",
+    note: "text-h4 — work card + pet project titles",
+    sample: "Leapsome",
+  },
+  {
+    name: "Lead",
+    tag: "p",
+    className: "text-lead text-muted-foreground",
+    spec: "clamp(1rem…1.125rem) · lh 1.625 · regular · muted",
+    kind: "token",
+    note: "text-lead — hero + section intros, Experience copy, work/pet descriptions, case study body",
     sample: "I started in an agency, then moved into product.",
   },
   {
     name: "Eyebrow",
+    tag: "p",
     className:
       "font-mono text-xs leading-none tracking-[0.08em] text-muted-foreground uppercase",
-    spec: "0.75rem · lh 1 · mono · 0.08em · uppercase",
+    spec: "0.75rem · lh 1 · mono · 0.08em · uppercase · muted",
     kind: "one-off",
     note: "Section / Experience / Kind words / Pet labels",
     sample: "Selected work",
   },
   {
-    name: "Experience company",
-    className:
-      "font-display text-xl font-medium tracking-tight md:text-2xl",
-    spec: "1.25rem → md 1.5rem · medium · tracking-tight",
-    kind: "one-off",
-    note: "Experience entry heading",
-    sample: "Elastic",
-  },
-  {
-    name: "Card / pet title",
-    className:
-      "font-display text-lg font-medium tracking-tight md:text-xl",
-    spec: "1.125rem → md 1.25rem · medium · tracking-tight",
-    kind: "one-off",
-    note: "ProjectCard pet reveal title",
-    sample: "AI sketch companion",
-  },
-  {
-    name: "Work card title",
-    className:
-      "font-display text-base font-medium tracking-tight md:text-lg",
-    spec: "1rem → md 1.125rem · medium · tracking-tight",
-    kind: "one-off",
-    note: "ProjectCard work caption",
-    sample: "Leapsome",
-  },
-  {
     name: "Logo wordmark (SocialProof)",
-    className: "font-display text-base",
-    spec: "1rem · display · regular",
+    tag: "span",
+    className: "font-display text-base text-ink-subtle/80",
+    spec: "1rem · display · regular · ink-subtle/80",
     kind: "one-off",
     note: "Client logo strip",
     sample: "Luminary",
   },
   {
     name: "UI / nav / button",
-    className: "text-sm font-medium",
+    tag: "span",
+    className: "text-sm font-medium text-foreground",
     spec: "0.875rem · medium",
     kind: "one-off",
-    note: "buttonVariants default, nav, author name, ServiceTags",
+    note: "buttonVariants default, nav, author name",
     sample: "Download CV",
   },
   {
     name: "Role / meta",
+    tag: "p",
     className: "text-sm text-ink-subtle",
     spec: "0.875rem · regular · ink-subtle",
     kind: "one-off",
@@ -249,31 +259,35 @@ const typeSamples = [
   },
   {
     name: "Review name",
-    className: "text-sm font-semibold",
+    tag: "p",
+    className: "text-sm font-semibold text-foreground",
     spec: "0.875rem · semibold",
     kind: "one-off",
     note: "ReviewPins open card name",
     sample: "Head of Product",
   },
   {
-    name: "Review / caption body",
-    className: "text-sm leading-relaxed",
-    spec: "0.875rem · lh relaxed",
+    name: "Review body",
+    tag: "p",
+    className: "text-sm leading-relaxed text-foreground",
+    spec: "0.875rem · lh relaxed · foreground",
     kind: "one-off",
-    note: "ReviewPins quote, ProjectCard meta",
+    note: "ReviewPins quote",
     sample: "Kate is an exceptionally passionate designer…",
   },
   {
     name: "Caption / review meta",
+    tag: "p",
     className: "text-xs text-muted-foreground",
     spec: "0.75rem · muted",
     kind: "one-off",
-    note: "ReviewPins company · date",
+    note: "ReviewPins company · date; ProjectCard meta",
     sample: "Leapsome · 2 mo ago",
   },
   {
     name: "Button sm / tiny UI",
-    className: "text-xs font-medium",
+    tag: "span",
+    className: "text-xs font-medium text-foreground",
     spec: "0.75rem · medium",
     kind: "one-off",
     note: "buttonVariants size sm (Components nav link)",
@@ -281,7 +295,8 @@ const typeSamples = [
   },
   {
     name: "Logo initials",
-    className: "font-display text-xs font-semibold",
+    tag: "span",
+    className: "font-display text-xs font-semibold text-primary-foreground",
     spec: "0.75rem · display · semibold",
     kind: "one-off",
     note: "SiteHeader avatar mark",
@@ -289,31 +304,35 @@ const typeSamples = [
   },
   {
     name: "NDA / pin initials",
+    tag: "span",
     className:
-      "font-mono text-[10px] font-medium tracking-[0.08em] uppercase",
-    spec: "10px · mono · medium · 0.08em · uppercase",
+      "font-mono text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase",
+    spec: "10px · mono · medium · 0.08em · uppercase · muted",
     kind: "one-off",
     note: "ProjectCard NDA badge; ReviewPins avatar fallback",
     sample: "NDA",
   },
   {
     name: "Footer credit",
-    className: "text-[13px] leading-none md:text-sm",
-    spec: "13px → md 0.875rem · lh 1",
+    tag: "p",
+    className:
+      "text-[13px] leading-none text-[color-mix(in_oklab,var(--foreground)_48%,var(--background))] md:text-sm",
+    spec: "13px → md 0.875rem · lh 1 · color-mix",
     kind: "one-off",
     note: "Footer love line — arbitrary 13px",
     sample: "Made with love in 2027 by me and agents",
   },
   {
     name: "Footer wordmark",
+    tag: "p",
     className:
-      "font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em]",
+      "font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em] text-foreground",
     spec: "fit-to-width (JS) · lh 1 · medium · −0.04em",
     kind: "one-off",
     note: "FooterWordmark — size computed to fill frame",
     sample: "Kate Sosedova",
   },
-] as const;
+];
 
 const spaceTokens = [
   { name: "--content-px", value: "80px", note: "Wide section pad" },
@@ -358,14 +377,14 @@ const samplePet = petProjects[0]!;
   title={`Components · ${site.title}`}
   description="Essentials: design tokens and components used on the live site."
 >
-  <main class="mx-auto w-full max-w-3xl px-6 py-12 md:px-8 md:py-16">
+  <main class="mx-auto w-full max-w-5xl px-6 py-12 md:px-8 md:py-16">
     <header class="mb-12 space-y-2 border-b border-border pb-8">
       <p
         class="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
       >
         Reference
       </p>
-      <h1 class="text-title text-foreground">Components</h1>
+      <h1 class="text-h2 text-foreground">Components</h1>
       <p class="text-sm leading-relaxed text-muted-foreground">
         Tokens and building blocks imported by the live site. No decorative
         chrome — name, value, and one working sample each.
@@ -440,12 +459,22 @@ const samplePet = petProjects[0]!;
         pages/components.
       </p>
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[40rem] text-left text-sm">
+        {/*
+          Narrow meta cols (wrap) so Sample owns most of the width for true-size
+          samples. table-fixed + % widths; no max-width on samples.
+        */}
+        <table class="w-full table-fixed text-left">
+          <colgroup>
+            <col class="w-[18%]" />
+            <col class="w-[16%]" />
+            <col class="w-[7%]" />
+            <col class="w-[59%]" />
+          </colgroup>
           <thead>
-            <tr class="border-b border-border text-muted-foreground">
-              <th class="py-2 pr-3 font-medium">Name</th>
-              <th class="py-2 pr-3 font-medium">Size / lh / weight / tracking</th>
-              <th class="py-2 pr-3 font-medium">Kind</th>
+            <tr class="border-b border-border text-sm text-muted-foreground">
+              <th class="py-2 pr-2 font-medium">Name</th>
+              <th class="py-2 pr-2 font-medium">Size / lh / weight / tracking</th>
+              <th class="py-2 pr-2 font-medium">Kind</th>
               <th class="py-2 font-medium">Sample</th>
             </tr>
           </thead>
@@ -453,22 +482,40 @@ const samplePet = petProjects[0]!;
             {
               typeSamples.map((row) => (
                 <tr class="border-b border-border/70 align-top">
-                  <td class="py-2.5 pr-3">
+                  <td class="py-2.5 pr-2 text-sm break-words">
                     <div class="font-medium text-foreground">{row.name}</div>
-                    <div class="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                    <div class="mt-0.5 font-mono text-[11px] leading-snug text-muted-foreground">
                       {row.note}
                     </div>
                   </td>
-                  <td class="py-2.5 pr-3 font-mono text-[11px] leading-snug text-muted-foreground">
+                  <td class="py-2.5 pr-2 font-mono text-[11px] leading-snug break-words text-muted-foreground">
                     {row.spec}
                   </td>
-                  <td class="py-2.5 pr-3 font-mono text-[11px] text-muted-foreground">
+                  <td class="py-2.5 pr-2 font-mono text-[11px] break-words text-muted-foreground">
                     {row.kind}
                   </td>
-                  <td class="py-2.5 text-foreground">
-                    <span class={cn("block max-w-xs", row.className)}>
-                      {row.sample}
-                    </span>
+                  <td class="py-2.5 text-base">
+                    {/*
+                      Same tags as live use so heading base font-medium applies.
+                      Do NOT use cn()/tailwind-merge here — it treats text-h2 /
+                      text-lead as conflicting with text-foreground and drops
+                      the size utility (samples rendered at table text-sm).
+                    */}
+                    {
+                      row.tag === "h1" ? (
+                        <h1 class={`text-pretty ${row.className}`}>{row.sample}</h1>
+                      ) : row.tag === "h2" ? (
+                        <h2 class={`text-pretty ${row.className}`}>{row.sample}</h2>
+                      ) : row.tag === "h3" ? (
+                        <h3 class={`text-pretty ${row.className}`}>{row.sample}</h3>
+                      ) : row.tag === "p" ? (
+                        <p class={`text-pretty ${row.className}`}>{row.sample}</p>
+                      ) : (
+                        <span class={`inline-block text-pretty ${row.className}`}>
+                          {row.sample}
+                        </span>
+                      )
+                    }
                   </td>
                 </tr>
               ))

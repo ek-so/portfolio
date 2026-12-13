@@ -112,7 +112,7 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
   const padY = `${PAD_Y_EM}em`;
 
   return (
-    <h2 className={cn("relative text-display", className)}>
+    <h2 className={cn("relative text-h1", className)}>
       <span className="block text-foreground">
         Let&apos;s{" "}
         <span
@@ -155,7 +155,7 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
       <span
         ref={measureRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 -z-10 text-display opacity-0"
+        className="pointer-events-none absolute top-0 left-0 -z-10 text-h1 opacity-0"
       >
         {WORDS.map((word) => (
           <span

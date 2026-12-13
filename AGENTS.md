@@ -43,7 +43,7 @@ Compose pages from these instead of one-off markup:
 | Block | `Block.astro` | Per-block rails / marks / borders / background; stack these for the notebook |
 | SiteHeader | `SiteHeader.astro` | Sticky pill navigation (Block: rails on) |
 | Container | `Container.astro` | Centers to `--frame-max` + horizontal pad. `pad="wide"` 80px (default, sections); `pad="narrow"` 24px (menu, bands); `pad={false}` to opt out. |
-| Band | `Band.astro` | Narrow full-bleed row; always `py-8` (32px) top + bottom (Block) |
+| Band | `Band.astro` | Narrow full-bleed row; always `py-(--band-py)` (24px) top + bottom (Block) |
 | Pill | `Pill.astro` | Status / meta badges |
 | Section | `Section.astro` | Tall content Block with header; optional `grid`, `rails`, `marks` |
 | SocialProof | `SocialProof.astro` | Client avatars + logo strip |
@@ -57,6 +57,10 @@ Compose pages from these instead of one-off markup:
 | PillInput | `PillInput.tsx` | Reusable pill input shell (Ask AI look, no agent behavior) |
 | ScatterWorks | `ScatterWorks.tsx` | Hero scatter → scroll-settle work cards (`client:load`) |
 | ElasticPage | `ElasticPage.tsx` | Top overscroll rubber-bands `#page-elastic` (`client:load`) |
+| Languages | `Languages.astro` | Flag · name · level row (static) |
+| Contacts | `Contacts.astro` | Contact links (label · link) + Languages, inside the dark footer under ContactHeadline |
+| SpinningGlobe | `SpinningGlobe.tsx` | Emoji globe 🌏🌍🌎 stepping in a loop (CSS only) |
+| WaveHand | `WaveHand.astro` | 👋🏻 that waves 3× each time it scrolls into view (tiny inline script) |
 | ContactHeadline | `ContactHeadline.tsx` | Contact CTA with rotating verb (`client:visible`) |
 | FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (`client:visible`) |
 | Button / Card | `components/ui/` | shadcn primitives, pill + soft-shadow styled |
@@ -67,7 +71,7 @@ Page layout (notebook):
 - Each `Block` (via Section / Band / header / footer) owns its own vertical rails at `--frame-max`. Turn rails off on Thoughts + footer only.
 - Adjacent blocks with rails on meet flush so the side lines read continuous (no gap, no double stroke).
 - Each `Section` / `Band` / header draws a **full-bleed** horizontal rule edge to edge across the viewport.
-- Narrow rows (header, social proof, link bars, footer) use `Band` or the same `py-8` (32px) — never mix with taller Section padding.
+- Narrow rows (header, social proof, link bars, footer) use `Band` or the same `py-(--band-py)` (24px) — never mix with taller Section padding.
 - `Container` is the single source for content width (`--frame-max`) and horizontal padding (`--content-px` 80 wide / `--content-px-narrow` 24). Section/hero/reviews use wide; SiteHeader + Band use narrow. Do not re-apply those pads on children. Do not put the horizontal rules on the Container.
 - Experience sticky header uses `top: calc(var(--site-header-height) + var(--sticky-gap-below-menu))` (48px gap under the menu).
 - Pass `grid` on a Section for soft graph paper on that block only. Case studies: `<BaseLayout width="reading">`.

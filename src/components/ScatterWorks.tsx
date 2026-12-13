@@ -1,7 +1,6 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
-import { getPagePull, subscribePagePull } from "@/lib/page-pull";
 
 export type ScatterWorkItem = {
   title: string;
@@ -22,9 +21,14 @@ type ScatterWorksProps = {
 };
 
 const SQUARE = 148;
+/** Scroll progress at which the flying cards land and real cards take over. */
 const SETTLE_AT = 0.82;
 /** After this fly progress, hero hover/click hands off. */
 const INTERACTIVE_UNTIL = 0.18;
+/** Per-frame share of the gap the displayed progress closes toward scroll. */
+const FOLLOW = 0.2;
+/** Click-to-works scroll length; native smooth scroll is too quick for the fly. */
+const CLICK_SCROLL_MS = 1200;
 
 /** Rest cluster — overlapping, left/right tucked in toward center. */
 const SCATTER = [
@@ -33,7 +37,7 @@ const SCATTER = [
   { x: 62, y: 22, rotate: 9, z: 2 },
 ] as const;
 
-/** Overscroll squeezes the cluster tighter. */
+/** Overscroll squeeze — driven by `--page-pull` on `#page-elastic`. */
 const SCATTER_GATHER = [
   { x: -18, y: 4, rotate: -3 },
   { x: 0, y: -12, rotate: 0 },
@@ -47,10 +51,6 @@ const SCATTER_HOVER = [
   { x: 92, y: 24, rotate: 10 },
 ] as const;
 
-const PAD_START = 4;
-const PAD_END = 4;
-const REST_RADIUS = 16;
-
 function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));
 }
@@ -59,25 +59,52 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-function writeGatherVars(
-  card: HTMLAnchorElement,
-  index: number,
-  gather: number,
-) {
-  const scatter = SCATTER[index] ?? SCATTER[0];
-  const gathered = SCATTER_GATHER[index] ?? SCATTER_GATHER[0];
-  card.style.setProperty(
-    "--gather-x",
-    `${(gathered.x - scatter.x) * gather}px`,
-  );
-  card.style.setProperty(
-    "--gather-y",
-    `${(gathered.y - scatter.y) * gather - gather * 16}px`,
-  );
-  card.style.setProperty(
-    "--gather-r",
-    `${(gathered.rotate - scatter.rotate) * gather}deg`,
-  );
+function smoothstep(t: number): number {
+  return t * t * (3 - 2 * t);
+}
+
+function cssPx(styles: CSSStyleDeclaration, name: string, fallback: number): number {
+  return Number.parseFloat(styles.getPropertyValue(name)) || fallback;
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+/** Eased scroll to `el` (honours its scroll-margin-top); user input cancels it. */
+function slowScrollTo(el: Element, duration: number) {
+  const marginTop = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  const from = window.scrollY;
+  const to = from + el.getBoundingClientRect().top - marginTop;
+  const start = performance.now();
+  let frame = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchstart", stop);
+    window.removeEventListener("keydown", stop);
+  };
+  const step = (now: number) => {
+    const t = clamp((now - start) / duration);
+    window.scrollTo({ top: lerp(from, to, easeInOutCubic(t)), behavior: "instant" });
+    if (t < 1) frame = requestAnimationFrame(step);
+    else stop();
+  };
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchstart", stop, { passive: true });
+  window.addEventListener("keydown", stop);
+  frame = requestAnimationFrame(step);
+}
+
+/** Swap the real card's visibility instantly — its CSS opacity fade caused a blink. */
+function setRealCardVisible(real: HTMLElement, visible: boolean) {
+  const opacity = visible ? "1" : "0";
+  real.style.pointerEvents = visible ? "auto" : "none";
+  if (real.style.opacity === opacity) return;
+  real.style.transition = "none";
+  real.style.opacity = opacity;
+  void real.offsetWidth;
+  real.style.transition = "";
 }
 
 /**
@@ -116,39 +143,58 @@ export function ScatterWorks({
     ).matches;
 
     let frame = 0;
+    let follow = 0;
+    /** Progress the scroll position asks for. */
+    let target = 0;
+    /** Progress currently drawn; glides toward `target`. */
+    let current = -1;
 
     function scrollTop() {
       // Safari overscroll can report negative scrollY; treat as 0.
       return Math.max(0, window.scrollY);
     }
 
-    function measure() {
-      const origin = document.querySelector(originSelector);
-      const slots = Array.from(
-        document.querySelectorAll<HTMLElement>(slotSelector),
-      ).slice(0, items.length);
-
-      if (!origin || slots.length < items.length) return;
-
-      const originRect = origin.getBoundingClientRect();
-      const firstSlot = slots[0].getBoundingClientRect();
+    function readTarget(): number | null {
+      const slots = document.querySelectorAll(slotSelector);
+      const firstSlot = slots[0];
+      if (!document.querySelector(originSelector) || slots.length < items.length || !firstSlot) {
+        return null;
+      }
       const viewportH = window.innerHeight;
-      const y = scrollTop();
-
       // Slot-based fly. At the true page top, always rest (t = 0): the grid
       // can already sit inside the old window, so slot math never reached 0
       // and fast flicks looked stuck mid-fan.
       const slotT = clamp(
-        (viewportH * 1.05 - firstSlot.top) / (viewportH * 0.45),
+        (viewportH * 1.05 - firstSlot.getBoundingClientRect().top) / (viewportH * 0.45),
       );
-      const release = clamp(y / Math.max(48, viewportH * 0.12));
-      const t = reduceMotion ? 1 : slotT * release;
+      const release = clamp(scrollTop() / Math.max(48, viewportH * 0.12));
+      return reduceMotion ? 1 : slotT * release;
+    }
+
+    function apply(t: number) {
+      const origin = document.querySelector(originSelector);
+      const slots = Array.from(
+        document.querySelectorAll<HTMLElement>(slotSelector),
+      ).slice(0, items.length);
+      if (!origin || slots.length < items.length) return;
 
       const settled = t >= SETTLE_AT;
       const interactive = !settled && t < INTERACTIVE_UNTIL;
       setProgress(t);
       setReady(true);
 
+      // Geometry lands exactly on the slot at SETTLE_AT, so the swap to the
+      // real card shows no jump.
+      const g = smoothstep(clamp(t / SETTLE_AT));
+      const rootStyles = getComputedStyle(document.documentElement);
+      const radius = lerp(
+        cssPx(rootStyles, "--radius-2xl", 20),
+        cssPx(rootStyles, "--radius-5xl", 32),
+        g,
+      );
+      const pad = cssPx(rootStyles, "--card-pad", 4);
+
+      const originRect = origin.getBoundingClientRect();
       const originX = originRect.left + originRect.width / 2;
       const originY = originRect.top + originRect.height / 2;
 
@@ -168,45 +214,61 @@ export function ScatterWorks({
         const parentTop = parent?.getBoundingClientRect().top ?? 0;
         const parentLeft = parent?.getBoundingClientRect().left ?? 0;
 
-        const left = lerp(originX + scatter.x - SQUARE / 2, slotRect.left, t);
-        const top = lerp(originY + scatter.y - SQUARE / 2, slotRect.top, t);
-        const width = lerp(SQUARE, slotRect.width, t);
-        const height = lerp(SQUARE, slotRect.height, t);
-        const rotate = lerp(scatter.rotate, 0, t);
-        const radius = REST_RADIUS;
-        const pad = lerp(PAD_START, PAD_END, t);
-        const innerRadius = Math.max(0, radius - pad);
+        const left = lerp(originX + scatter.x - SQUARE / 2, slotRect.left, g);
+        const top = lerp(originY + scatter.y - SQUARE / 2, slotRect.top, g);
+        const width = lerp(SQUARE, slotRect.width, g);
+        const height = lerp(SQUARE, slotRect.height, g);
+        const rotate = lerp(scatter.rotate, 0, g);
 
+        const gathered = SCATTER_GATHER[index] ?? SCATTER_GATHER[0];
         card.style.setProperty("--hover-x", `${(hover.x - scatter.x) * spread}px`);
         card.style.setProperty("--hover-y", `${(hover.y - scatter.y) * spread}px`);
         card.style.setProperty("--hover-r", `${(hover.rotate - scatter.rotate) * spread}deg`);
         card.style.setProperty("--fly-rotate", `${rotate}deg`);
-        writeGatherVars(card, index, getPagePull());
+        card.style.setProperty("--gather-dx", `${gathered.x - scatter.x}px`);
+        card.style.setProperty("--gather-dy", `${gathered.y - scatter.y}px`);
+        card.style.setProperty("--gather-dr", `${gathered.rotate - scatter.rotate}`);
 
         card.style.left = `${left - parentLeft}px`;
         card.style.top = `${top - parentTop}px`;
         card.style.width = `${width}px`;
         card.style.height = `${height}px`;
-        card.style.transform =
-          "translate3d(calc(var(--hover-x, 0px) + var(--gather-x, 0px)), calc(var(--hover-y, 0px) + var(--gather-y, 0px)), 0) rotate(calc(var(--fly-rotate, 0deg) + var(--hover-r, 0deg) + var(--gather-r, 0deg)))";
         card.style.borderRadius = `${radius}px`;
-        card.style.padding = `${pad}px`;
+        const media = card.querySelector<HTMLElement>("[data-scatter-media]");
+        if (media) media.style.borderRadius = `${Math.max(0, radius - pad)}px`;
+        card.style.transform =
+          "translate3d(calc(var(--hover-x, 0px) + var(--gather-dx, 0px) * var(--page-pull, 0)), calc(var(--hover-y, 0px) + var(--gather-dy, 0px) * var(--page-pull, 0)), 0) rotate(calc(var(--fly-rotate, 0deg) + var(--hover-r, 0deg) + var(--gather-dr, 0) * var(--page-pull, 0) * 1deg))";
         card.style.zIndex = settled ? "0" : String(20 + scatter.z);
-        card.style.boxShadow = "var(--shadow-card)";
         card.style.opacity = settled ? "0" : "1";
         card.style.pointerEvents = interactive ? "auto" : "none";
         card.style.cursor = interactive ? "pointer" : "default";
         card.setAttribute("aria-hidden", settled ? "true" : "false");
 
-        const media = card.querySelector<HTMLElement>("[data-scatter-media]");
-        if (media) media.style.borderRadius = `${innerRadius}px`;
-
         const real = slot.querySelector<HTMLElement>("a");
-        if (real) {
-          real.style.opacity = settled ? "1" : "0";
-          real.style.pointerEvents = settled ? "auto" : "none";
-        }
+        if (real) setRealCardVisible(real, settled);
       });
+    }
+
+    function glide() {
+      const next = current + (target - current) * FOLLOW;
+      current = Math.abs(target - next) < 0.001 ? target : next;
+      apply(current);
+      follow = current === target ? 0 : requestAnimationFrame(glide);
+    }
+
+    function measure() {
+      // Bounce owns layout while `--page-pull` is animating — measuring
+      // transformed rects made the cluster flicker and stick mid-fly.
+      if (document.getElementById("page-elastic")?.classList.contains("is-bounce")) {
+        return;
+      }
+      const next = readTarget();
+      if (next === null) return;
+      target = next;
+      if (current < 0 || reduceMotion) current = target;
+      // Re-place at the drawn progress every scroll (slots move with the page).
+      apply(current);
+      if (current !== target && !follow) follow = requestAnimationFrame(glide);
     }
 
     measureRef.current = measure;
@@ -239,16 +301,9 @@ export function ScatterWorks({
         : null;
     if (slotsRoot) observer?.observe(slotsRoot);
 
-    const unsubscribePull = subscribePagePull(() => {
-      const gather = getPagePull();
-      items.forEach((_, index) => {
-        const card = cardRefs.current[index];
-        if (card) writeGatherVars(card, index, gather);
-      });
-    });
-
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(follow);
       cancelAnimationFrame(hoverFrame.current);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("scrollend", onScrollOrResize);
@@ -256,7 +311,6 @@ export function ScatterWorks({
       window.visualViewport?.removeEventListener("scroll", onScrollOrResize);
       window.visualViewport?.removeEventListener("resize", onScrollOrResize);
       observer?.disconnect();
-      unsubscribePull();
     };
   }, [mounted, items, originSelector, slotSelector]);
 
@@ -311,7 +365,12 @@ export function ScatterWorks({
     if (progress >= INTERACTIVE_UNTIL) return;
     event.preventDefault();
     const target = document.querySelector(workSelector);
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!target) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView({ block: "start" });
+    } else {
+      slowScrollTo(target, CLICK_SCROLL_MS);
+    }
   }
 
   if (!mounted || !portalRoot) return null;
@@ -334,16 +393,16 @@ export function ScatterWorks({
             onPointerLeave={interactive ? onCardLeave : undefined}
             onClick={onCardClick}
             className={cn(
-              "fixed overflow-hidden rounded-card bg-fill-basic shadow-card",
+              "absolute overflow-hidden rounded-(--radius-2xl) bg-fill-basic p-(--card-pad) shadow-card",
               !ready && "invisible",
             )}
             style={{
-              willChange: "left, top, width, height, transform, padding, box-shadow",
+              willChange: "left, top, width, height, transform",
             }}
           >
             <div
               data-scatter-media
-              className="relative size-full min-h-0 overflow-hidden"
+              className="relative size-full min-h-0 overflow-hidden rounded-[calc(var(--radius-2xl)-var(--card-pad))]"
             >
               {project.image ? (
                 <img

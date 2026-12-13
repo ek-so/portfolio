@@ -1,9 +1,7 @@
 import * as React from "react";
 import { SlidersHorizontalIcon, XIcon } from "lucide-react";
-import { BerlinStatus } from "@/components/BerlinStatus";
 import { SiteSettings } from "@/components/SiteSettings";
 import { Button } from "@/components/ui/button";
-import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const STRIP_ID = "berlin-strip";
@@ -44,57 +42,7 @@ function useBerlinStripVisible(): {
   return { stripVisible, reduceMotion };
 }
 
-type HeaderBerlinProps = {
-  mapSrc?: string;
-  locationLabel?: string;
-  className?: string;
-};
-
-/** Compact Berlin info beside the logo once the strip scrolls away (md+). */
-export function HeaderBerlin({
-  mapSrc,
-  locationLabel = site.locationLabel,
-  className,
-}: HeaderBerlinProps) {
-  const { stripVisible, reduceMotion } = useBerlinStripVisible();
-  const show = !stripVisible;
-
-  return (
-    <div
-      className={cn(
-        "hidden min-w-0 items-center gap-2 md:flex",
-        reduceMotion
-          ? show
-            ? "opacity-100"
-            : "pointer-events-none absolute opacity-0"
-          : cn(
-              "transition-[opacity,transform] duration-200 ease-out",
-              show
-                ? "translate-x-0 opacity-100"
-                : "pointer-events-none absolute -translate-x-1 opacity-0",
-            ),
-        className,
-      )}
-      aria-hidden={!show}
-    >
-      {mapSrc ? (
-        <img
-          src={mapSrc}
-          alt=""
-          className="size-7 shrink-0 rounded-full border-2 border-background object-cover"
-        />
-      ) : (
-        <span
-          className="size-7 shrink-0 rounded-full border-2 border-background bg-fill-muted"
-          aria-hidden="true"
-        />
-      )}
-      <BerlinStatus locationLabel={locationLabel} />
-    </div>
-  );
-}
-
-/** Sliders control → expands to icon Mode/Sound + close; right of CV. */
+/** Sliders control beside the logo → expands to icon Mode/Sound + close. */
 export function HeaderSettings({ className }: { className?: string }) {
   const { stripVisible, reduceMotion } = useBerlinStripVisible();
   const [open, setOpen] = React.useState(false);
@@ -107,7 +55,7 @@ export function HeaderSettings({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center",
+        "flex shrink-0 items-center [&_button]:text-primary/80",
         reduceMotion
           ? show
             ? "opacity-100"
@@ -122,9 +70,10 @@ export function HeaderSettings({ className }: { className?: string }) {
       )}
       aria-hidden={!show}
     >
+      <span className="mr-2 h-5 w-px shrink-0 bg-outline-hover" aria-hidden="true" />
       {open ? (
         <div
-          className="flex items-center gap-0"
+          className="settings-reveal flex items-center gap-1"
           role="group"
           aria-label="Site settings"
         >
@@ -132,7 +81,7 @@ export function HeaderSettings({ className }: { className?: string }) {
           <Button
             type="button"
             variant="menu"
-            size="icon-sm"
+            size="icon"
             aria-label="Close settings"
             onClick={() => setOpen(false)}
           >
@@ -143,7 +92,7 @@ export function HeaderSettings({ className }: { className?: string }) {
         <Button
           type="button"
           variant="menu"
-          size="icon-sm"
+          size="icon"
           aria-label="Open site settings"
           aria-expanded={false}
           tabIndex={show ? 0 : -1}

@@ -4,7 +4,7 @@ import Container from "@/components/Container.astro";
 import { cn } from "@/lib/utils";
 
 interface Props {
-  /** Narrow notebook rows always use the same vertical padding (32px). */
+  /** Narrow notebook rows always use the same vertical padding (`--band-py`). */
   class?: string;
   contentClass?: string;
   as?: "section" | "footer" | "div";
@@ -35,7 +35,7 @@ const {
   markEdge={border === "top" ? "top" : "bottom"}
   class={className}
 >
-  <Container pad="narrow" class={cn("py-8", contentClass)}>
+  <Container pad="narrow" class={cn("py-(--band-py)", contentClass)}>
     <slot />
   </Container>
 </Block>

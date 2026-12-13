@@ -10,6 +10,7 @@ import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
 import { Experience } from "@/components/Experience";
+import Languages from "@/components/Languages.astro";
 import { ContactHeadline } from "@/components/ContactHeadline";
 import { FooterWordmark } from "@/components/FooterWordmark";
 import { ReviewPins } from "@/components/ReviewPins";
@@ -40,9 +41,9 @@ const colorTokens = [
   { name: "--ink-inverse", swatch: "bg-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
   { name: "--ink-muted", swatch: "bg-muted", light: "oklch(0.55 0 0)", dark: "oklch(0.708 0 0)" },
   { name: "--ink-subtle", swatch: "bg-subtle", light: "oklch(0.42 0 0)", dark: "oklch(0.72 0 0)" },
-  { name: "--accent", swatch: "bg-accent", light: "oklch(0.57 0.25 288)", dark: "oklch(0.75 0.13 288)" },
+  { name: "--accent", swatch: "bg-accent", light: "oklch(0.62 0.2 262)", dark: "oklch(0.76 0.14 262)" },
   { name: "--border-subtle", swatch: "bg-outline", light: "oklch(0.9 0 0)", dark: "oklch(0.30 0 0)" },
-  { name: "--border-focus", swatch: "bg-focus", light: "oklch(0.7 0 0)", dark: "oklch(0.556 0 0)" },
+  { name: "--border-hover", swatch: "bg-outline-hover", light: "oklch(0.84 0 0)", dark: "oklch(0.4 0 0)" },
   { name: "--success", swatch: "bg-success", light: "oklch(0.68 0.2 152)", dark: "oklch(0.72 0.19 152)" },
 ] as const;
 
@@ -212,13 +213,14 @@ const typeSamples: TypeSample[] = [
 const spaceTokens = [
   { name: "--content-px", value: "80px", note: "Wide section pad" },
   { name: "--content-px-narrow", value: "24px", note: "Band / menu pad" },
+  { name: "--band-py", value: "24px", note: "Header / band / marquee vertical pad" },
   { name: "--width-landing", value: "87.5rem / 1400px", note: "Landing frame" },
   { name: "--width-reading", value: "62.5rem / 1000px", note: "Reading frame" },
   { name: "--card-pad", value: "4px", note: "Work/pet chrome inset" },
   { name: "--badge-height", value: "24px", note: "Card glass pill" },
   { name: "--badge-pad-x", value: "10px", note: "Card badge x pad" },
   { name: "--badge-inset", value: "12px", note: "Badge inset on media" },
-  { name: "--card-radius", value: "16px", note: "Work/pet chrome radius" },
+  { name: "--card-radius", value: "var(--radius-5xl)", note: "Work/pet chrome; hero scatter uses 2XL" },
   { name: "--card-media-inset", value: "var(--card-pad)", note: "Alias of --card-pad" },
   { name: "--pet-inset", value: "40px", note: "Pet column inset" },
   { name: "--pet-reveal-gap", value: "20px", note: "Reveal clearance" },
@@ -237,11 +239,15 @@ const spaceTokens = [
 ] as const;
 
 const radiusTokens = [
-  { name: "--radius", value: "1rem", className: "rounded-lg" },
-  { name: "--radius-sm", value: "0.5rem", className: "rounded-sm" },
-  { name: "--radius-2xl", value: "1.5rem", className: "rounded-2xl" },
-  { name: "--card-radius", value: "16px", className: "rounded-card" },
-  { name: "--radius-pill / full", value: "9999px", className: "rounded-pill" },
+  { name: "--radius-s", value: "4px", className: "rounded-s" },
+  { name: "--radius-m", value: "8px", className: "rounded-m" },
+  { name: "--radius-l", value: "12px", className: "rounded-l" },
+  { name: "--radius-xl", value: "16px", className: "rounded-xl" },
+  { name: "--radius-2xl", value: "20px", className: "rounded-2xl" },
+  { name: "--radius-3xl", value: "24px", className: "rounded-3xl" },
+  { name: "--radius-4xl", value: "28px", className: "rounded-4xl" },
+  { name: "--radius-5xl", value: "32px", className: "rounded-5xl" },
+  { name: "--radius-full", value: "9999px", className: "rounded-full" },
 ] as const;
 
 const buttonSamples = [
@@ -570,7 +576,7 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">Band</h3>
         <p class="font-mono text-xs text-muted">
-          py-8 · pad narrow · rails · marks · contentClass
+          py --band-py (24) · pad narrow · rails · marks · contentClass
         </p>
         <Band rails={false} marks={false} border="none">
           <p class="text-sm text-muted">
@@ -629,7 +635,7 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">SocialProof</h3>
         <p class="font-mono text-xs text-muted">
-          mapSrc · BerlinStatus (pin · weather · clock chips) · SiteSettings
+          BerlinStatus (pin · weather · clock chips) · SiteSettings
         </p>
         <div class="overflow-hidden border border-outline">
           <SocialProof />
@@ -694,11 +700,17 @@ const samplePet = petProjects[0]!;
           items · client:visible · 12-col scroll-fill
         </p>
         <div class="overflow-hidden border border-outline p-4">
-          <Experience
-            client:visible
-            items={experience.slice(0, 3)}
-            languages={languages}
-          />
+          <Experience client:visible items={experience.slice(0, 3)} />
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-outline pt-8">
+        <h3 class="font-medium text-primary">Languages</h3>
+        <p class="font-mono text-xs text-muted">
+          languages[] · flag · name · level · static
+        </p>
+        <div class="border border-outline p-4">
+          <Languages languages={languages} />
         </div>
       </article>
 
@@ -752,8 +764,8 @@ const samplePet = petProjects[0]!;
         </p>
         <p class="text-sm text-muted">
           ScatterWorks flies project cards into the work grid. ElasticPage
-          dips page content a little on top overscroll (header stays put);
-          scatter cards squeeze on the same pull. Homepage only.
+          dips the page and squeezes hero cards on top overscroll, then snaps
+          home. Header stays put. Homepage only.
         </p>
       </article>
     </section>

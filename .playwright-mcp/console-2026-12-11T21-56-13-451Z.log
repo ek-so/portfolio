@@ -1,0 +1,48 @@
+[      60ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[      89ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[    4923ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  <ReviewPins reviews={[...]}>
+    <div ref={{current:null}} className="pointer-ev..." data-review-pins="">
+      <div
+        className="pointer-events-auto absolute overflow-visible"
++       style={{left:"24%",top:"24%"}}
+-       style={{left:"22%",top:"26%"}}
+      >
+      <div
+        className="pointer-events-auto absolute overflow-visible"
++       style={{left:"72%",top:"20%"}}
+-       style={{left:"76%",top:"18%"}}
+      >
+      <div
+        className="pointer-events-auto absolute overflow-visible"
++       style={{left:"20%",top:"58%"}}
+-       style={{left:"18%",top:"52%"}}
+      >
+      <div
+        className="pointer-events-auto absolute overflow-visible"
++       style={{left:"78%",top:"50%"}}
+-       style={{left:"82%",top:"46%"}}
+      >
+      <div
+        className="pointer-events-auto absolute overflow-visible"
++       style={{left:"54%",top:"78%"}}
+-       style={{left:"58%",top:"74%"}}
+      >
+ @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:3237
+[   63565ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[   63622ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[   64566ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[   64590ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[   67254ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[   67303ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794

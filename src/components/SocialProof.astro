@@ -2,36 +2,14 @@
 import Band from "@/components/Band.astro";
 import { BerlinStatus } from "@/components/BerlinStatus";
 import { SiteSettings } from "@/components/SiteSettings";
-
-interface Props {
-  /** Optional map image for the location circle; empty placeholder until set. */
-  mapSrc?: string;
-}
-
-const { mapSrc } = Astro.props;
 ---
 
 <Band
   id="berlin-strip"
   contentClass="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
 >
-  <div class="flex items-center gap-3">
-    {
-      mapSrc ? (
-        <img
-          src={mapSrc}
-          alt=""
-          class="size-9 shrink-0 rounded-full border-2 border-background object-cover"
-        />
-      ) : (
-        <span
-          class="size-9 shrink-0 rounded-full border-2 border-background bg-fill-muted"
-          aria-hidden="true"
-        />
-      )
-    }
-    <BerlinStatus client:visible />
-  </div>
-
   <SiteSettings client:load />
+
+  {/* Matches the menu-button inset of the settings on the left edge. */}
+  <BerlinStatus client:visible className="pr-5" />
 </Band>

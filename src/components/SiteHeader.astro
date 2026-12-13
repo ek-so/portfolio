@@ -2,10 +2,7 @@
 import kateAvatar from "@/assets/kate-sosedova.webp";
 import Block from "@/components/Block.astro";
 import Container from "@/components/Container.astro";
-import {
-  HeaderBerlin,
-  HeaderSettings,
-} from "@/components/HeaderStripHandoff";
+import { HeaderSettings } from "@/components/HeaderStripHandoff";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -27,7 +24,7 @@ const logoHref = onHome ? "#top" : "/#top";
 >
   <Container
     pad="narrow"
-    class="relative flex w-full items-center justify-between gap-4 py-6"
+    class="relative flex w-full items-center justify-between gap-4 py-(--band-py)"
   >
     <div class="relative z-10 flex min-w-0 items-center gap-3">
       <a
@@ -43,11 +40,11 @@ const logoHref = onHome ? "#top" : "/#top";
         />
         <span class="truncate text-description-accent">{site.author}</span>
       </a>
-      <HeaderBerlin client:load />
+      <HeaderSettings client:load />
     </div>
 
-    <div class="relative z-10 flex shrink-0 items-center gap-2">
-      <nav class="hidden items-center gap-0 md:flex" aria-label="Primary">
+    <div class="relative z-10 flex shrink-0 items-center gap-1">
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
         {
           site.nav.map((item) => (
             <a
@@ -68,8 +65,6 @@ const logoHref = onHome ? "#top" : "/#top";
         <DownloadIcon className="size-4" strokeWidth={2.25} />
         CV
       </a>
-
-      <HeaderSettings client:load />
     </div>
   </Container>
 </Block>

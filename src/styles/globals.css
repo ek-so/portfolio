@@ -7,13 +7,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: calc(var(--radius) * 0.75);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.25);
-  --radius-2xl: calc(var(--radius) * 1.5);
-  --radius-3xl: calc(var(--radius) * 1.75);
-  --radius-4xl: calc(var(--radius) * 2);
+  --radius-sm: var(--radius-m);
+  --radius-md: var(--radius-l);
+  --radius-lg: var(--radius-xl);
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+  --radius-5xl: 32px;
   --radius-pill: var(--radius-full);
 
   --font-sans: var(--family-sans);
@@ -67,8 +68,8 @@
   --shadow-card: var(--elevation-card);
   --shadow-card-hover: var(--elevation-card-hover);
 
-  --radius-card: var(--card-radius);
-  --radius-card-inner: calc(var(--card-radius) - var(--card-pad));
+  --radius-card: var(--radius-5xl);
+  --radius-card-inner: calc(var(--radius-5xl) - var(--card-pad));
   --color-badge-fill: var(--badge-fill);
   --color-badge-ink: var(--badge-ink);
 
@@ -87,14 +88,23 @@
   --color-subtle: var(--ink-subtle);
   --color-accent: var(--accent);
   --color-outline: var(--border-subtle);
-  --color-focus: var(--border-focus);
+  --color-outline-hover: var(--border-hover);
   --color-success: var(--success);
 }
 
 :root {
   /* Launchfolio-inspired palette: grayscale + one success green */
-  --radius: 1rem;
+  /* S → 5XL, 4px steps. S is the comment-pin bottom-left corner. */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+  --radius-5xl: 32px;
   --radius-full: 9999px;
+  --radius: var(--radius-xl);
 
   /* Same stack as maple.dev — Geist for UI + display, Geist Mono for labels */
   --family-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -127,7 +137,7 @@
   --elevation-card: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
     0 2px 4px 0 rgb(0 0 0 / 0.04);
   /* Hover = custom-hover + paper */
-  --elevation-card-hover: 0 0 0 1px rgb(0 0 0 / 0.08),
+  --elevation-card-hover: 0 0 0 1px var(--border-hover),
     0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06),
     0 1px 3px -1px rgb(0 0 0 / 0.04), 0 8px 24px -6px rgb(0 0 0 / 0.07);
 
@@ -136,7 +146,16 @@
   /* Horizontal inset inside the frame — wide sections vs narrow bands/menu */
   --content-px: 80px;
   --content-px-narrow: 24px;
-  --card-radius: 16px;
+  /* Status emojis (globe / weather / clock): size; globe: one full turn */
+  --status-emoji-size: 18px;
+  --globe-spin: 2.4s;
+  /* link-text dotted underline: dot size + draw (leave) / erase (hover) speed */
+  --link-dot: 1.5px;
+  --link-draw-ms: 420ms;
+  --link-erase-ms: 280ms;
+  /* Vertical pad on narrow rows — header, bands, marquee strip */
+  --band-py: 24px;
+  --card-radius: var(--radius-5xl);
   /* Inner pad between chrome and media (Hamza .wk-frame padding) */
   --card-pad: 4px;
   /* Alias used by ProjectCard rim */
@@ -144,13 +163,15 @@
   /* Hamza .wk-date glass pill on media */
   --badge-height: 24px;
   --badge-pad-x: 10px;
-  --badge-radius: 9999px;
+  --badge-radius: var(--radius-full);
   --badge-size: 12px;
   --badge-fill: rgb(255 255 255 / 0.16);
   --badge-ink: #fff;
   --badge-ring: inset 0 0 0 1px rgb(255 255 255 / 0.22);
   --badge-blur: 10px;
   --badge-inset: 12px;
+  /* Menu button hover — darken what's beneath (header supplies the blur) */
+  --glass-dark-fill: rgb(0 0 0 / 0.07);
   /* Pet column: shared inset from grid lines to image mini-card (~40px to text) */
   --pet-inset: 40px;
   /* Clearance between revealed description and the image frame on hover */
@@ -162,8 +183,8 @@
    * smaller shift only.
    */
   --pet-shift: 114px;
-  /* SiteHeader: py-6 + h-10 control + border-b — keep in sync with SiteHeader.astro */
-  --site-header-height: calc(3rem + 2.5rem + 1px);
+  /* SiteHeader: band pad + h-10 control + border-b — keep in sync with SiteHeader.astro */
+  --site-header-height: calc(var(--band-py) * 2 + 2.5rem + 1px);
   --sticky-gap-below-menu: 48px;
 
   /* Background */
@@ -177,10 +198,10 @@
   --ink-inverse: oklch(0.985 0 0);
   --ink-muted: oklch(0.55 0 0);
   --ink-subtle: oklch(0.42 0 0);
-  --accent: oklch(0.57 0.25 288);
-  /* Outline / focus */
+  --accent: oklch(0.62 0.2 262);
+  /* Outline + hover/focus border */
   --border-subtle: oklch(0.9 0 0);
-  --border-focus: oklch(0.7 0 0);
+  --border-hover: oklch(0.84 0 0);
   --success: oklch(0.68 0.2 152);
 }
 
@@ -193,30 +214,90 @@
   --ink-inverse: oklch(0.205 0 0);
   --ink-muted: oklch(0.708 0 0);
   --ink-subtle: oklch(0.72 0 0);
-  --accent: oklch(0.75 0.13 288);
+  --accent: oklch(0.76 0.14 262);
   /*
     Subtle line on dark paper (~0.30 L): a bit more prominent than a hairline
     against --bg-page 0.16, never near-white.
   */
   --border-subtle: oklch(0.30 0 0);
-  --border-focus: oklch(0.556 0 0);
+  --border-hover: oklch(0.4 0 0);
   --success: oklch(0.72 0.19 152);
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.45);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.3);
   --elevation-card: 0 0 0 1px rgb(255 255 255 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4);
-  --elevation-card-hover: 0 0 0 1px rgb(255 255 255 / 0.15),
+  --elevation-card-hover: 0 0 0 1px var(--border-hover),
     0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4),
     0 1px 3px -1px rgb(0 0 0 / 0.5), 0 8px 24px -6px rgb(0 0 0 / 0.7);
   --badge-fill: rgb(255 255 255 / 0.14);
   --badge-ink: #fff;
   --badge-ring: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  --glass-dark-fill: rgb(0 0 0 / 0.32);
+}
+
+@property --page-pull {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+#page-elastic {
+  --page-pull: 0;
+  transform: translate3d(0, calc(var(--page-pull) * 28px), 0);
+}
+
+#page-elastic.is-bounce {
+  animation: page-bounce 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes page-bounce {
+  0%,
+  100% {
+    --page-pull: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    --page-pull: 1;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+/* Bottom overscroll: footer content rises; FooterWordmark offsets its blur
+   masks by the same --footer-lift so the blur band stays put on screen. */
+@property --footer-lift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.footer-lift {
+  --footer-lift-max: 56px;
+  transform: translate3d(0, calc(var(--footer-lift) * -1), 0);
+}
+
+#page-elastic.is-bounce-footer .footer-lift {
+  animation: footer-lift 0.6s;
+}
+
+/* Rise 0.36s; return 0.24s — same return as the top page-bounce. */
+@keyframes footer-lift {
+  0% {
+    --footer-lift: 0px;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  60% {
+    --footer-lift: var(--footer-lift-max);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    --footer-lift: 0px;
+  }
 }
 
 @layer base {
   * {
-    @apply border-outline outline-focus/50;
+    @apply border-outline outline-outline-hover/50;
   }
 
   html {
@@ -253,24 +334,138 @@
   animation: marquee 32s linear infinite;
 }
 
-/* Inline text links (not buttons / nav) — dotted underline; hover = purple, no line */
+/* Emoji in place of an icon (BerlinStatus weather / clock) */
+.status-emoji {
+  display: inline-block;
+  font-size: var(--status-emoji-size);
+  line-height: 1;
+}
+
+/* Header settings — icons slide/fade in one after another when opened */
+.settings-reveal button {
+  animation: settings-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mode + Sound sit in SiteSettings' wrapper; Close is a direct child. */
+.settings-reveal > :first-child > button:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.settings-reveal > button {
+  animation-delay: 100ms;
+}
+
+@keyframes settings-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-reveal button {
+    animation: none;
+  }
+}
+
+/* SpinningGlobe — three stacked globe emojis, one visible at a time */
+.spinning-globe {
+  position: relative;
+  display: inline-grid;
+  width: 1em;
+  height: 1em;
+  font-size: var(--status-emoji-size);
+  line-height: 1;
+}
+
+.spinning-globe-frame {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: globe-frame var(--globe-spin) steps(1, end) infinite;
+}
+
+.spinning-globe-frame:nth-child(2) {
+  animation-delay: calc(var(--globe-spin) / -3 * 2);
+}
+
+.spinning-globe-frame:nth-child(3) {
+  animation-delay: calc(var(--globe-spin) / -3);
+}
+
+@keyframes globe-frame {
+  0% {
+    opacity: 1;
+  }
+  33.333% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning-globe-frame {
+    animation: none;
+  }
+  .spinning-globe-frame:nth-child(2) {
+    opacity: 1;
+  }
+}
+
+/* WaveHand — pivots at the wrist, three waves */
+.wave-hand {
+  font-size: 0.85em;
+  transform-origin: 70% 80%;
+}
+
+.wave-hand.is-waving {
+  animation: wave-hand 1.5s ease-in-out;
+}
+
+@keyframes wave-hand {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12%,
+  45%,
+  78% {
+    transform: rotate(14deg);
+  }
+  28%,
+  61% {
+    transform: rotate(-8deg);
+  }
+  90% {
+    transform: rotate(-4deg);
+  }
+}
+
+/*
+ * Inline text links (not buttons / nav) — dotted underline drawn as a
+ * left-anchored background: hover erases it right → left, leave redraws it
+ * left → right. Dot period is in px, so shrinking the tile never rescales dots.
+ */
 @utility link-text {
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: max(1px, 0.06em);
-  text-underline-offset: 0.22em;
-  text-decoration-color: currentcolor;
-  transition-property: color, text-decoration-color, text-decoration-line;
-  transition-duration: 180ms;
-  transition-timing-function: ease-out;
+  text-decoration: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    currentcolor 0 var(--link-dot),
+    transparent var(--link-dot) calc(var(--link-dot) * 2)
+  );
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% var(--link-dot);
+  transition:
+    color 180ms ease-out,
+    background-size var(--link-draw-ms) cubic-bezier(0.65, 0, 0.35, 1);
   &:hover,
   &:focus-visible {
     color: var(--accent);
-    text-decoration: none;
-    text-decoration-line: none;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 0;
-    border-bottom-width: 0;
+    background-size: 0% var(--link-dot);
+    transition:
+      color 180ms ease-out,
+      background-size var(--link-erase-ms) cubic-bezier(0.65, 0, 0.35, 1);
   }
 }
 
@@ -280,6 +475,19 @@
   font-size: var(--size-mono);
   line-height: 1.5;
   letter-spacing: 0.02em;
+}
+
+/* Named radius scale — not rounded-s / rounded-l (those are logical sides). */
+@utility rounded-s {
+  border-radius: var(--radius-s);
+}
+
+@utility rounded-m {
+  border-radius: var(--radius-m);
+}
+
+@utility rounded-l {
+  border-radius: var(--radius-l);
 }
 
 /* Hamza .wk-date — glass pill on card media (NDA / tags) */
@@ -304,6 +512,14 @@
   letter-spacing: 0;
   text-transform: none;
   white-space: nowrap;
+}
+
+/*
+ * Darken — menu hover. No own backdrop-filter: the sticky header already
+ * blurs the page, and a nested backdrop-filter makes Chrome flash on hover.
+ */
+@utility glass-dark {
+  background: var(--glass-dark-fill);
 }
 
 /* Mono Caps — uppercase mono labels (section labels, NDA, pin initials) */

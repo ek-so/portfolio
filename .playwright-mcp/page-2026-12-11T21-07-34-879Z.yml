@@ -1,0 +1,277 @@
+- generic [ref=f138e2]:
+  - banner [ref=f138e3]:
+    - generic [ref=f138e4]:
+      - link "KS Kate Sosedova" [ref=f138e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f138e6]: KS
+        - generic [ref=f138e7]: Kate Sosedova
+      - generic [ref=f138e8]:
+        - navigation "Primary" [ref=f138e9]:
+          - link "Works" [ref=f138e10] [cursor=pointer]:
+            - /url: "#work"
+          - link "Experience" [ref=f138e11] [cursor=pointer]:
+            - /url: "#experience"
+          - link "Contacts" [ref=f138e12] [cursor=pointer]:
+            - /url: "#contact"
+        - link "CV" [ref=f138e13] [cursor=pointer]:
+          - /url: /cv.pdf
+  - main [ref=f138e15]:
+    - generic [ref=f138e18]:
+      - heading "Hey there, I'm Kate 👋🏻 Product designer for 12+ years" [level=1] [ref=f138e19]:
+        - generic [ref=f138e20]: Hey there, I'm Kate 👋🏻
+        - generic [ref=f138e21]: Product designer for 12+ years
+      - paragraph [ref=f138e22]:
+        - text: I started in an agency, then moved into product. I've worked on both B2C and B2B, across large companies and small startups. Currently at
+        - link "Elastic" [ref=f138e23] [cursor=pointer]:
+          - /url: https://www.elastic.co/
+        - text: .
+    - generic [ref=f138e26]:
+      - paragraph [ref=f138e29]: 99+ Happy clients
+      - generic [ref=f138e30]:
+        - generic [ref=f138e31]: Luminary
+        - generic [ref=f138e32]: 45 Degrees
+        - generic [ref=f138e33]: Codecraft
+        - generic [ref=f138e34]: Frequencii
+        - generic [ref=f138e35]: Vortex
+    - generic [ref=f138e37]:
+      - generic [ref=f138e39]:
+        - paragraph [ref=f138e40]: Selected work
+        - heading "Latest Projects" [level=2] [ref=f138e41]
+      - generic [ref=f138e42]:
+        - generic [ref=f138e43]:
+          - link "Leapsome NDA Jan 23–Jun 24 · Web App · HRIS Leapsome":
+            - /url: "#work"
+            - generic:
+              - img "Leapsome"
+              - generic: NDA
+              - generic:
+                - paragraph: Jan 23–Jun 24 · Web App · HRIS
+                - heading "Leapsome" [level=3]
+        - generic [ref=f138e44]:
+          - link "Yandex Services NDA Mar 21–Jul 22 · Web & Mobile · On-demand Yandex Services":
+            - /url: "#work"
+            - generic:
+              - img "Yandex Services"
+              - generic: NDA
+              - generic:
+                - paragraph: Mar 21–Jul 22 · Web & Mobile · On-demand
+                - heading "Yandex Services" [level=3]
+        - generic [ref=f138e45]:
+          - link "Mera Performance Aug 20–Mar 21 · Mobile App · Productivity Mera Performance":
+            - /url: "#work"
+            - generic:
+              - img "Mera Performance"
+              - generic:
+                - paragraph: Aug 20–Mar 21 · Mobile App · Productivity
+                - heading "Mera Performance" [level=3]
+        - link [ref=f138e46] [cursor=pointer]:
+          - /url: "#work"
+          - generic [ref=f138e47]:
+            - img "Sberdisk" [ref=f138e48]
+            - generic: NDA
+            - generic:
+              - paragraph: Sep 20–Jan 21 · Web & Mobile · Cloud
+              - heading "Sberdisk" [level=3]
+        - link [ref=f138e49] [cursor=pointer]:
+          - /url: "#work"
+          - generic [ref=f138e50]:
+            - img "Plastic Surgery Institute" [ref=f138e51]
+            - generic: NDA
+            - generic:
+              - paragraph: Dec 19–Jun 20 · Mobile App · Medicine
+              - heading "Plastic Surgery Institute" [level=3]
+        - link [ref=f138e52] [cursor=pointer]:
+          - /url: "#work"
+          - generic [ref=f138e53]:
+            - img "Rival CrossFit" [ref=f138e54]
+            - generic:
+              - paragraph: Oct 19 · Mobile App · Sport
+              - heading "Rival CrossFit" [level=3]
+        - link [ref=f138e55] [cursor=pointer]:
+          - /url: "#work"
+          - generic [ref=f138e56]:
+            - img "Otkritie Bank" [ref=f138e57]
+            - generic:
+              - paragraph: Dec 18–Aug 19 · Mobile App · Finance
+              - heading "Otkritie Bank" [level=3]
+    - link "View all my projects" [ref=f138e60] [cursor=pointer]:
+      - /url: "#work"
+    - generic [ref=f138e65]:
+      - tablist "Reviews" [ref=f138e66]:
+        - tab "Show review 01" [selected] [ref=f138e67]: "01"
+        - generic [ref=f138e68]: "|"
+        - tab "Show review 02" [ref=f138e69]: "02"
+        - generic [ref=f138e70]: "|"
+        - tab "Show review 03" [ref=f138e71]: "03"
+        - generic [ref=f138e72]: "|"
+        - link "more" [ref=f138e73] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/ekso/details/recommendations/
+      - figure [ref=f138e74]:
+        - blockquote [ref=f138e75]: Kate is an exceptionally passionate and consistently demonstrating a keen focus on delighting users through thorough UX research and the creation of intuitive UI and user experiences. Her commitment to excellence is evident in the multiple initiatives she has led and driven including design system and feature designs which result in substantial improvements to platform navigation and overall user experience.
+        - generic [ref=f138e77]:
+          - paragraph [ref=f138e78]: Head of Product
+          - paragraph [ref=f138e79]: Leapsome
+    - generic "Skills and tools" [ref=f138e81]:
+      - generic [ref=f138e82]:
+        - generic [ref=f138e83]: Figma
+        - generic [ref=f138e84]: Framer
+        - generic [ref=f138e85]: Webflow
+        - generic [ref=f138e86]: Rive
+        - generic [ref=f138e87]: Blender
+        - generic [ref=f138e88]: ChatGPT
+        - generic [ref=f138e89]: Claude
+        - generic [ref=f138e90]: Framer Development
+        - generic [ref=f138e91]: Brand Design
+        - generic [ref=f138e92]: Web Apps
+        - generic [ref=f138e93]: Landing Pages
+        - generic [ref=f138e94]: Motion Graphics
+        - generic [ref=f138e95]: 3D Design
+        - generic [ref=f138e96]: UX / UI Consultation
+        - generic [ref=f138e97]: Figma
+        - generic [ref=f138e98]: Framer
+        - generic [ref=f138e99]: Webflow
+        - generic [ref=f138e100]: Rive
+        - generic [ref=f138e101]: Blender
+        - generic [ref=f138e102]: ChatGPT
+        - generic [ref=f138e103]: Claude
+        - generic [ref=f138e104]: Framer Development
+        - generic [ref=f138e105]: Brand Design
+        - generic [ref=f138e106]: Web Apps
+        - generic [ref=f138e107]: Landing Pages
+        - generic [ref=f138e108]: Motion Graphics
+        - generic [ref=f138e109]: 3D Design
+        - generic [ref=f138e110]: UX / UI Consultation
+    - generic [ref=f138e115]:
+      - generic [ref=f138e116]:
+        - paragraph [ref=f138e117]: Experience
+        - heading "Where I've worked" [level=2] [ref=f138e118]
+      - list [ref=f138e119]:
+        - listitem [ref=f138e120]:
+          - paragraph [ref=f138e122]: 2011–2014
+          - heading [level=3] [ref=f138e123]:
+            - link "Freelance" [ref=f138e124] [cursor=pointer]:
+              - /url: "#"
+          - paragraph [ref=f138e125]: Graphic Designer, Freelancer
+          - paragraph [ref=f138e126]: Diverse range of clients, including travel agencies, food retail businesses, online shops, and more.
+        - listitem [ref=f138e127]:
+          - paragraph [ref=f138e129]: 2015–2017
+          - heading [level=3] [ref=f138e130]:
+            - link "TBWA" [ref=f138e131] [cursor=pointer]:
+              - /url: https://tbwa.com/
+          - paragraph [ref=f138e132]: Digital Designer
+          - paragraph [ref=f138e133]: Global advertising agency with offices in Asia Pacific, Europe, North America, and other regions.
+        - listitem [ref=f138e134]:
+          - paragraph [ref=f138e136]: 2017–2018
+          - heading [level=3] [ref=f138e137]:
+            - link "Sber" [ref=f138e138] [cursor=pointer]:
+              - /url: https://www.sberbank.com/about
+          - paragraph [ref=f138e139]: Product Designer
+          - paragraph [ref=f138e140]: The largest bank in Russia, with over 70 million MAU on its mobile app alone at the time I worked there.
+        - listitem [ref=f138e141]:
+          - paragraph [ref=f138e143]: 2018–2021
+          - heading [level=3] [ref=f138e144]:
+            - link "Redmadrobot" [ref=f138e145] [cursor=pointer]:
+              - /url: https://www.redmadrobot.com/
+          - paragraph [ref=f138e146]: Senior UX/UI designer
+          - paragraph [ref=f138e147]: Design agency offering full-cycle mobile and web development for major clients like Beeline, Otkritie Bank, AlfaStrakhovanie etc.
+        - listitem [ref=f138e148]:
+          - paragraph [ref=f138e150]: 2021–2022
+          - heading [level=3] [ref=f138e151]:
+            - link "Yandex" [ref=f138e152] [cursor=pointer]:
+              - /url: https://yandex.com/
+          - paragraph [ref=f138e153]: Senior Product Designer
+          - paragraph [ref=f138e154]: Russia’s largest search engine, along with on-demand delivery, media streaming, navigation, cloud services, and more.
+        - listitem [ref=f138e155]:
+          - paragraph [ref=f138e157]: 2023–2024
+          - heading [level=3] [ref=f138e158]:
+            - link "Leapsome" [ref=f138e159] [cursor=pointer]:
+              - /url: https://www.leapsome.com/
+          - paragraph [ref=f138e160]: Senior Product Designer, Founding Designer
+          - paragraph [ref=f138e161]: All-in-one HR platform for performance management, employee engagement, OKRs, payroll, and learning.
+        - listitem [ref=f138e162]:
+          - paragraph [ref=f138e164]: Since 2024
+          - heading [level=3] [ref=f138e165]:
+            - link "Elastic" [ref=f138e166] [cursor=pointer]:
+              - /url: https://www.elastic.co/
+          - paragraph [ref=f138e167]: Senior Product Designer
+          - paragraph [ref=f138e168]: Search AI Platform to store, analyze, and protect data with powerful solutions for Search, Observability, and Security.
+    - generic [ref=f138e169]:
+      - generic [ref=f138e171]:
+        - paragraph [ref=f138e172]: Pet projects
+        - heading "Things I build on the side." [level=2] [ref=f138e173]
+      - generic [ref=f138e176]:
+        - link [ref=f138e178] [cursor=pointer]:
+          - /url: https://github.com/ek-so
+          - generic [ref=f138e180]:
+            - generic:
+              - heading "AI sketch companion" [level=3]
+              - paragraph: A lightweight prototype for turning rough sketches into structured UI flows with AI.
+            - img "AI sketch companion" [ref=f138e183]
+        - link [ref=f138e185] [cursor=pointer]:
+          - /url: https://www.figma.com/@ekso
+          - generic [ref=f138e187]:
+            - generic:
+              - heading "Weekend UI experiments" [level=3]
+              - paragraph: Small Figma explorations testing layout systems, motion, and interaction patterns.
+            - img "Weekend UI experiments" [ref=f138e190]
+        - link [ref=f138e192] [cursor=pointer]:
+          - /url: https://dribbble.com/ekso
+          - generic [ref=f138e194]:
+            - generic:
+              - heading "Craft & motion studies" [level=3]
+              - paragraph: Personal motion and craft studies — short loops exploring timing, weight, and detail.
+            - img "Craft & motion studies" [ref=f138e197]
+    - link "More pet projects" [ref=f138e200] [cursor=pointer]:
+      - /url: "#pet-projects"
+    - generic [ref=f138e202]:
+      - generic [ref=f138e204]:
+        - paragraph [ref=f138e205]: FAQ
+        - heading "Your questions answered." [level=2] [ref=f138e206]
+      - generic [ref=f138e209]:
+        - heading [level=3] [ref=f138e211]:
+          - button "01 How long does a typical project take to complete?" [ref=f138e212]:
+            - generic [ref=f138e213]:
+              - generic [ref=f138e214]: "01"
+              - generic [ref=f138e215]: How long does a typical project take to complete?
+        - heading [level=3] [ref=f138e217]:
+          - button "02 Can you work with my existing brand and designs?" [ref=f138e218]:
+            - generic [ref=f138e219]:
+              - generic [ref=f138e220]: "02"
+              - generic [ref=f138e221]: Can you work with my existing brand and designs?
+        - heading [level=3] [ref=f138e223]:
+          - button "03 What makes your design process unique?" [ref=f138e224]:
+            - generic [ref=f138e225]:
+              - generic [ref=f138e226]: "03"
+              - generic [ref=f138e227]: What makes your design process unique?
+        - heading [level=3] [ref=f138e229]:
+          - button "04 Do you offer ongoing support after the project is completed?" [ref=f138e230]:
+            - generic [ref=f138e231]:
+              - generic [ref=f138e232]: "04"
+              - generic [ref=f138e233]: Do you offer ongoing support after the project is completed?
+        - heading [level=3] [ref=f138e235]:
+          - button "05 How do you handle confidentiality and intellectual property rights?" [ref=f138e236]:
+            - generic [ref=f138e237]:
+              - generic [ref=f138e238]: "05"
+              - generic [ref=f138e239]: How do you handle confidentiality and intellectual property rights?
+    - generic [ref=f138e241]:
+      - heading "Let's design incredible things together" [level=2] [ref=f138e243]:
+        - generic [ref=f138e244]:
+          - text: Let's
+          - generic [ref=f138e245]: design
+        - generic [ref=f138e247]: incredible things together
+        - generic: design
+        - generic: craft
+        - generic: build
+        - generic: imagine
+        - generic: plan
+        - generic: ship
+        - generic: shape
+        - generic: transform
+        - generic: launch
+        - generic: invent
+      - generic [ref=f138e250]:
+        - generic: Kate Sosedova
+        - paragraph: Kate Sosedova
+        - paragraph: Kate Sosedova
+        - paragraph: Kate Sosedova
+        - paragraph: Kate Sosedova

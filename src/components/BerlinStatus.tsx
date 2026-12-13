@@ -1,16 +1,5 @@
 import * as React from "react";
-import {
-  ClockIcon,
-  CloudFogIcon,
-  CloudIcon,
-  CloudLightningIcon,
-  CloudRainIcon,
-  CloudSnowIcon,
-  CloudSunIcon,
-  MapPinIcon,
-  SunIcon,
-} from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { SpinningGlobe } from "@/components/SpinningGlobe";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -63,29 +52,22 @@ function kindFromWeatherCode(code: number): WeatherKind {
   return "cloud";
 }
 
-function WeatherIcon({
-  kind,
-  className,
-}: {
-  kind: WeatherKind;
-  className?: string;
-}) {
-  const props = { className, strokeWidth: 2.25, "aria-hidden": true as const };
+function weatherEmoji(kind: WeatherKind): string {
   switch (kind) {
     case "sun":
-      return <SunIcon {...props} />;
+      return "☀️";
     case "partly":
-      return <CloudSunIcon {...props} />;
+      return "🌤️";
     case "cloud":
-      return <CloudIcon {...props} />;
+      return "☁️";
     case "rain":
-      return <CloudRainIcon {...props} />;
+      return "🌧️";
     case "snow":
-      return <CloudSnowIcon {...props} />;
+      return "🌨️";
     case "storm":
-      return <CloudLightningIcon {...props} />;
+      return "⛈️";
     case "fog":
-      return <CloudFogIcon {...props} />;
+      return "🌫️";
     default: {
       const _exhaustive: never = kind;
       return _exhaustive;
@@ -93,11 +75,18 @@ function WeatherIcon({
   }
 }
 
-/** Same rest look as Mode/Sound menu chips; display-only, no hover. */
-const chipClass = cn(
-  buttonVariants({ variant: "menu", size: "default" }),
-  "pointer-events-none text-description-accent hover:bg-transparent hover:text-subtle",
-);
+/** Clock-face emoji for "HH:MM", rounded to the nearest half hour (🕐…🕛, 🕜…🕧). */
+function clockEmoji(time: string): string {
+  const [hours = 0, minutes = 0] = time.split(":").map(Number);
+  const halfHours = Math.round((hours * 60 + minutes) / 30);
+  const hour12 = Math.floor(halfHours / 2) % 12 || 12;
+  const base = halfHours % 2 === 0 ? 0x1f550 : 0x1f55c;
+  return String.fromCodePoint(base + hour12 - 1);
+}
+
+/** Display-only status entry — menu text look, no button padding. */
+const chipClass =
+  "inline-flex h-10 items-center gap-2 whitespace-nowrap text-description-accent text-subtle";
 
 type BerlinStatusProps = {
   className?: string;
@@ -170,23 +159,27 @@ export function BerlinStatus({
   }, []);
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn("flex items-center gap-5", className)}>
       <span className={chipClass}>
-        <MapPinIcon className="size-4" strokeWidth={2.25} aria-hidden />
+        <SpinningGlobe />
         {locationLabel}
       </span>
       <span className={chipClass} aria-live="polite">
         <span className="inline-flex min-w-[2.75rem] items-center justify-center gap-2">
           {weather ? (
             <>
-              <WeatherIcon kind={weather.kind} className="size-4 shrink-0" />
+              <span className="status-emoji" aria-hidden="true">
+                {weatherEmoji(weather.kind)}
+              </span>
               {`${Math.round(weather.tempC)}°`}
             </>
           ) : null}
         </span>
       </span>
       <time className={chipClass} dateTime={`T${time}`}>
-        <ClockIcon className="size-4" strokeWidth={2.25} aria-hidden />
+        <span className="status-emoji" aria-hidden="true">
+          {clockEmoji(time)}
+        </span>
         {time}
       </time>
     </div>

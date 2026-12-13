@@ -132,8 +132,8 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 setOpenIndex((current) => (current === index ? null : index));
               }}
               className={cn(
-                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_4px] bg-fill-basic p-0.5 shadow-pill",
-                "outline-none focus-visible:ring-[3px] focus-visible:ring-focus/50",
+                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_var(--radius-s)] bg-fill-basic p-0.5 shadow-pill",
+                "outline-none focus-visible:ring-[3px] focus-visible:ring-outline-hover/50",
                 !reduceMotion &&
                   "transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:scale-105",
                 open && !reduceMotion && "-translate-y-0.5 scale-105",
@@ -191,7 +191,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                         type="button"
                         aria-label="Close review"
                         onClick={() => setOpenIndex(null)}
-                        className="shrink-0 rounded-pill p-1 text-muted outline-none hover:bg-fill-muted hover:text-primary focus-visible:ring-[3px] focus-visible:ring-focus/50"
+                        className="shrink-0 rounded-pill p-1 text-muted outline-none hover:bg-fill-muted hover:text-primary focus-visible:ring-[3px] focus-visible:ring-outline-hover/50"
                       >
                         <XIcon className="size-3.5" strokeWidth={2.25} />
                       </button>

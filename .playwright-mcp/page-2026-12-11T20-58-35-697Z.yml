@@ -1,0 +1,535 @@
+- generic [active] [ref=f112e1]:
+  - generic [ref=f112e3]:
+    - navigation [ref=f112e6] [cursor=pointer]:
+      - link [ref=f112e8]:
+        - /url: ./
+        - img "Headshot of *Designer Name*" [ref=f112e12]
+        - paragraph [ref=f112e14]: Joseph Alexander
+      - generic [ref=f112e17]:
+        - paragraph [ref=f112e19]:
+          - link "Work" [ref=f112e20]:
+            - /url: ./projects
+        - paragraph [ref=f112e22]:
+          - link "Services" [ref=f112e23]:
+            - /url: ./#services
+        - paragraph [ref=f112e25]:
+          - link "Pricing" [ref=f112e26]:
+            - /url: ./#pricing
+        - paragraph [ref=f112e28]:
+          - link "Blog" [ref=f112e29]:
+            - /url: ./blog
+        - button "Contact Form" [ref=f112e31]:
+          - paragraph [ref=f112e34]: Contact
+    - generic [ref=f112e35]:
+      - generic [ref=f112e36]:
+        - generic [ref=f112e37]:
+          - generic [ref=f112e38]:
+            - paragraph [ref=f112e46]: Available for August'25
+            - generic [ref=f112e47]:
+              - heading "Design that delivers results." [level=1] [ref=f112e49]:
+                - generic [ref=f112e50]:
+                  - generic [ref=f112e51]: Design
+                  - generic [ref=f112e52]: that
+                - generic [ref=f112e53]:
+                  - generic [ref=f112e54]: delivers
+                  - generic [ref=f112e55]: results.
+              - paragraph [ref=f112e57]:
+                - strong [ref=f112e58]: Strategic design that drives growth, not just looks good.
+                - text: I create everything your brand needs to attract customers and turn them into sales.
+          - link "Button" [ref=f112e61] [cursor=pointer]:
+            - /url: https://cal.com
+            - generic [ref=f112e62]:
+              - img "Headshot of *Designer Name*" [ref=f112e66]
+              - button "Open" [ref=f112e68]
+              - paragraph [ref=f112e73]: You
+            - generic:
+              - paragraph: Book a call with me
+        - generic [ref=f112e75]:
+          - generic "View my testimonials" [ref=f112e77]:
+            - paragraph [ref=f112e127]: 99+ Happy clients
+          - list [ref=f112e133]:
+            - listitem [ref=f112e134]
+            - listitem [ref=f112e140]
+            - listitem [ref=f112e146]
+            - listitem [ref=f112e152]
+            - listitem [ref=f112e158]
+            - listitem [ref=f112e164]
+            - listitem [ref=f112e170]
+            - listitem [ref=f112e176]
+            - listitem [ref=f112e182]
+            - listitem [ref=f112e188]
+            - listitem [ref=f112e194]
+            - listitem [ref=f112e200]
+      - main [ref=f112e206]:
+        - generic [ref=f112e208]:
+          - heading "Latest Projects" [level=2] [ref=f112e212]:
+            - generic [ref=f112e213]: Latest
+            - generic [ref=f112e214]: Projects
+          - generic [ref=f112e215]:
+            - generic [ref=f112e216]:
+              - link "Mango Branding / Packaging View Project" [ref=f112e221]:
+                - /url: ./projects/mango
+                - generic [ref=f112e225]:
+                  - generic [ref=f112e226]:
+                    - paragraph [ref=f112e228]: Mango
+                    - paragraph [ref=f112e230]: Branding / Packaging
+                  - paragraph [ref=f112e237]: View Project
+              - link "Kora Branding / Merchandise View Project" [ref=f112e242]:
+                - /url: ./projects/kora
+                - generic [ref=f112e246]:
+                  - generic [ref=f112e247]:
+                    - paragraph [ref=f112e249]: Kora
+                    - paragraph [ref=f112e251]: Branding / Merchandise
+                  - paragraph [ref=f112e258]: View Project
+            - generic [ref=f112e259]:
+              - link "Adèle Roche Branding / Print View Project" [ref=f112e264]:
+                - /url: ./projects/adele-roche
+                - generic [ref=f112e268]:
+                  - generic [ref=f112e269]:
+                    - paragraph [ref=f112e271]: Adèle Roche
+                    - paragraph [ref=f112e273]: Branding / Print
+                  - paragraph [ref=f112e280]: View Project
+              - link "The Rocha Branding / Packaging View Project" [ref=f112e285]:
+                - /url: ./projects/the-rocha
+                - generic [ref=f112e289]:
+                  - generic [ref=f112e290]:
+                    - paragraph [ref=f112e292]: The Rocha
+                    - paragraph [ref=f112e294]: Branding / Packaging
+                  - paragraph [ref=f112e301]: View Project
+          - link [ref=f112e303] [cursor=pointer]:
+            - /url: ./projects
+            - paragraph [ref=f112e306]: View all my projects
+        - generic [ref=f112e315]:
+          - paragraph [ref=f112e318]:
+            - text: "\"Working with Joseph felt like having a seasoned design partner"
+            - strong [ref=f112e319]: who truly understood our vision for KYMA
+            - text: and brought it to life in ways we hadn't even imagined."
+          - generic [ref=f112e324]:
+            - paragraph [ref=f112e326]: Thomas Weber
+            - paragraph [ref=f112e328]: Co-founder of KYMA
+        - generic [ref=f112e330]:
+          - generic [ref=f112e331]:
+            - heading "Services that supercharge your business." [level=2] [ref=f112e333]:
+              - generic [ref=f112e334]:
+                - generic [ref=f112e335]: Services
+                - generic [ref=f112e336]: that
+              - generic [ref=f112e337]: supercharge
+              - generic [ref=f112e338]: your
+              - generic [ref=f112e339]: business.
+            - generic [ref=f112e340]:
+              - paragraph [ref=f112e342]: My tech stack
+              - generic [ref=f112e343]:
+                - generic [ref=f112e345]:
+                  - generic:
+                    - generic:
+                      - paragraph: Figma
+                - generic [ref=f112e349]:
+                  - generic:
+                    - generic:
+                      - paragraph: Framer
+                - generic [ref=f112e353]:
+                  - generic:
+                    - generic:
+                      - paragraph: Webflow
+                - generic [ref=f112e357]:
+                  - generic:
+                    - generic:
+                      - paragraph: Rive
+                - generic [ref=f112e361]:
+                  - generic:
+                    - generic:
+                      - paragraph: Blender
+                - generic [ref=f112e365]:
+                  - generic:
+                    - generic:
+                      - paragraph: Trello
+                - generic [ref=f112e369]:
+                  - generic:
+                    - generic:
+                      - paragraph: ChatGPT
+                - generic [ref=f112e373]:
+                  - generic:
+                    - generic:
+                      - paragraph: Claude
+          - generic [ref=f112e376]:
+            - paragraph [ref=f112e382]: Framer Development
+            - paragraph [ref=f112e388]: Brand Design
+            - paragraph [ref=f112e394]: Web Apps
+            - paragraph [ref=f112e400]: Landing Pages
+            - paragraph [ref=f112e406]: Motion Graphics
+            - paragraph [ref=f112e412]: 3D Design
+            - paragraph [ref=f112e418]: UX / UI Consultation
+        - generic [ref=f112e420]:
+          - heading "Designing experiences that solve real problems." [level=2] [ref=f112e422]:
+            - generic [ref=f112e423]:
+              - generic [ref=f112e424]: Designing
+              - generic [ref=f112e425]: experiences
+            - generic [ref=f112e426]: that
+            - generic [ref=f112e427]: solve
+            - generic [ref=f112e428]: real
+            - generic [ref=f112e429]: problems.
+          - generic [ref=f112e430]:
+            - generic [ref=f112e431]:
+              - generic [ref=f112e432]:
+                - generic [ref=f112e434]:
+                  - img "Portrait of Joseph Alexander" [ref=f112e436]
+                  - generic [ref=f112e438]:
+                    - link "X / Twitter Link" [ref=f112e439] [cursor=pointer]:
+                      - /url: https://x.com/JosephAlexWeb
+                      - paragraph [ref=f112e442]: 1,214
+                    - link "Threads Link" [ref=f112e443] [cursor=pointer]:
+                      - /url: https://www.instagram.com
+                    - link "Dribbble Link" [ref=f112e445] [cursor=pointer]:
+                      - /url: https://dribbble.com/
+                    - link "Behance Link" [ref=f112e451] [cursor=pointer]:
+                      - /url: https://www.behance.net/
+                    - link "Linkedin Link" [ref=f112e457] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                - generic [ref=f112e459]:
+                  - paragraph [ref=f112e461]: Joseph Alexander
+                  - paragraph [ref=f112e463]: Full-stack Designer
+              - generic [ref=f112e464]:
+                - paragraph [ref=f112e466]: My work history
+                - generic [ref=f112e469] [cursor=pointer]:
+                  - generic [ref=f112e470]:
+                    - generic [ref=f112e473]:
+                      - generic [ref=f112e474]:
+                        - paragraph [ref=f112e476]: KYMA
+                        - paragraph [ref=f112e478]: Full-Stack Designer
+                      - paragraph [ref=f112e480]: 2012-2024
+                    - generic [ref=f112e483]:
+                      - generic [ref=f112e484]:
+                        - paragraph [ref=f112e486]: Mugen
+                        - paragraph [ref=f112e488]: Staff Product Designer
+                      - paragraph [ref=f112e490]: 2020-2022
+                    - generic [ref=f112e493]:
+                      - generic [ref=f112e494]:
+                        - paragraph [ref=f112e496]: Axiom
+                        - paragraph [ref=f112e498]: Designer
+                      - paragraph [ref=f112e500]: 2016-2020
+                  - paragraph [ref=f112e503]: Show all
+            - generic [ref=f112e510]:
+              - paragraph [ref=f112e511]:
+                - strong [ref=f112e512]: I love turning ideas into something real through design.
+                - text: What started as a hobby turned into a career when I discovered how design can make things both look great and work better.
+              - paragraph [ref=f112e513]:
+                - strong [ref=f112e514]: I focus on creating user interfaces that serve a real purpose
+                - text: – making sure they're not just pretty, but actually solve problems. Whether I'm working on a mobile app or a website, my goal is to make something that feels natural and easy to use.
+              - paragraph [ref=f112e515]:
+                - strong [ref=f112e516]: I'm a bit of a perfectionist when it comes to the small stuff,
+                - text: but I think that's what makes good design great. This attention to detail helps me build strong relationships with clients, as they know I'll put the same care into their project that they would.
+        - generic [ref=f112e522]:
+          - generic [ref=f112e523]:
+            - heading "Simple pricing. Standout designs." [level=2] [ref=f112e525]:
+              - generic [ref=f112e526]:
+                - generic [ref=f112e527]: Simple
+                - generic [ref=f112e528]: pricing.
+              - generic [ref=f112e529]: Standout
+              - generic [ref=f112e530]: designs.
+            - paragraph [ref=f112e532]:
+              - strong [ref=f112e533]: Clear costs, no hidden fees.
+              - generic [ref=f112e534]:
+                - strong
+                - text: Select from monthly subscriptions or individual project rates.
+          - generic [ref=f112e535]:
+            - generic [ref=f112e536]:
+              - generic [ref=f112e540]:
+                - paragraph [ref=f112e544]:
+                  - strong [ref=f112e545]: Subscribe
+                - paragraph [ref=f112e547]: Subscribe via stripe & start requesting through my trello board.
+              - generic [ref=f112e551]:
+                - paragraph [ref=f112e555]:
+                  - strong [ref=f112e556]: Request
+                - paragraph [ref=f112e558]: Request whatever service I offer, from branding to web design.
+              - generic [ref=f112e562]:
+                - paragraph [ref=f112e566]:
+                  - strong [ref=f112e567]: Receive
+                - paragraph [ref=f112e569]: Receive your design within 48 hours on average.
+            - generic [ref=f112e570]:
+              - generic [ref=f112e571]:
+                - generic [ref=f112e572]:
+                  - generic [ref=f112e573]:
+                    - generic [ref=f112e574]:
+                      - paragraph [ref=f112e578]: Pause or cancel anytime
+                      - paragraph [ref=f112e581]: Subscription design services for brands who move fast.
+                    - img "Lightning Bolt" [ref=f112e584]
+                  - paragraph [ref=f112e592]: Slots available
+                  - generic [ref=f112e593]:
+                    - heading "Hire me today" [level=3] [ref=f112e595]
+                    - paragraph [ref=f112e597]: Skip the agency markup and work directly with an experienced designer.
+                - generic [ref=f112e598]:
+                  - generic [ref=f112e599]:
+                    - generic [ref=f112e600]:
+                      - heading "Unlimited Design" [level=3] [ref=f112e602]
+                      - paragraph [ref=f112e604]: One flat monthly rate for unlimited design requests. Ideal for ongoing design requirements.
+                    - generic [ref=f112e606]:
+                      - paragraph [ref=f112e608]: $8,000
+                      - paragraph [ref=f112e610]: / month
+                    - generic [ref=f112e611]:
+                      - paragraph [ref=f112e617]: No contracts or commitments
+                      - paragraph [ref=f112e623]: Pause or cancel anytime
+                      - paragraph [ref=f112e629]: Multiple Brands
+                      - paragraph [ref=f112e635]: Unlimited requests
+                      - paragraph [ref=f112e641]: Avg 48 hour turnaround
+                      - paragraph [ref=f112e647]: Framer development
+                  - link "Button" [ref=f112e651] [cursor=pointer]:
+                    - /url: https://stripe.com
+                    - paragraph [ref=f112e655]: Get Started
+              - generic [ref=f112e661]:
+                - heading "Single Project" [level=3] [ref=f112e664]
+                - generic [ref=f112e665]:
+                  - paragraph [ref=f112e667]: Comprehensive design services for any project scope. Ideal for one-time design needs or individual tasks.
+                  - generic [ref=f112e668]:
+                    - paragraph [ref=f112e674]: Clearly defined scope
+                    - paragraph [ref=f112e680]: Fixed timeline
+                    - paragraph [ref=f112e686]: 3 revision rounds
+                    - paragraph [ref=f112e692]: Milestone updates
+                  - button "Contact Form" [ref=f112e695] [cursor=pointer]:
+                    - paragraph [ref=f112e699]: Get quote
+        - generic [ref=f112e701]:
+          - paragraph [ref=f112e704]:
+            - text: Trusted by
+            - strong [ref=f112e706]: many
+          - list [ref=f112e711]:
+            - listitem [ref=f112e712]
+            - listitem [ref=f112e718]
+            - listitem [ref=f112e724]
+            - listitem [ref=f112e730]
+            - listitem [ref=f112e736]
+            - listitem [ref=f112e742]
+        - generic [ref=f112e749]:
+          - generic [ref=f112e750]:
+            - heading "Hear from what my clients have to say." [level=2] [ref=f112e752]:
+              - generic [ref=f112e753]:
+                - generic [ref=f112e754]: Hear
+                - generic [ref=f112e755]: from
+                - generic [ref=f112e756]: what
+                - generic [ref=f112e757]: my
+              - generic [ref=f112e758]: clients
+              - generic [ref=f112e759]: have
+              - generic [ref=f112e760]: to
+              - generic [ref=f112e761]: say.
+            - generic "View my testimonials" [ref=f112e763]:
+              - paragraph [ref=f112e813]: 99+ Happy clients
+          - generic [ref=f112e814]:
+            - generic [ref=f112e818]:
+              - paragraph [ref=f112e825]:
+                - text: The new UI design
+                - strong [ref=f112e826]: cut our customer support tickets in half.
+                - text: It's been a game-changer for us.
+              - generic [ref=f112e831]:
+                - paragraph [ref=f112e833]: Martina Martinez
+                - paragraph [ref=f112e835]: Customer Manager at SupportEase
+            - generic [ref=f112e839]:
+              - paragraph [ref=f112e846]:
+                - text: Working with Joseph felt like having a seasoned design partner
+                - strong [ref=f112e847]: who truly understood our vision for Zazzle
+                - text: and brought it to life in ways we hadn't even imagined.
+              - generic [ref=f112e852]:
+                - paragraph [ref=f112e854]: Thomas Weber
+                - paragraph [ref=f112e856]: Co-founder of KYMA
+            - generic [ref=f112e860]:
+              - paragraph [ref=f112e867]:
+                - text: Our website
+                - strong [ref=f112e868]: conversion rate improved significantly
+                - text: thanks to Joseph's expertise.
+              - generic [ref=f112e873]:
+                - paragraph [ref=f112e875]: Ben Harper
+                - paragraph [ref=f112e877]: CTO of Nexus
+            - generic [ref=f112e881]:
+              - paragraph [ref=f112e888]: Joseph's design approach brought clarity to our complex data visualizations. Our users are thrilled!
+              - generic [ref=f112e893]:
+                - paragraph [ref=f112e895]: Michael Wong
+                - paragraph [ref=f112e897]: Data Scientist at DataSphere
+            - generic [ref=f112e901]:
+              - paragraph [ref=f112e908]:
+                - text: The rebranding exceeded our expectations.
+                - strong [ref=f112e909]: It's given us a competitive edge in our industry.
+              - generic [ref=f112e914]:
+                - paragraph [ref=f112e916]: Natalie Rivera
+                - paragraph [ref=f112e918]: Brand Manager at UnityBrands
+            - generic [ref=f112e922]:
+              - paragraph [ref=f112e929]:
+                - text: The redesign transformed our brand image.
+                - strong [ref=f112e930]: We've seen a 30% increase in engagement
+                - text: since launch.
+              - generic [ref=f112e935]:
+                - paragraph [ref=f112e937]: Emma Kraft
+                - paragraph [ref=f112e939]: CMO of TechVista
+        - generic [ref=f112e941]:
+          - generic [ref=f112e942]:
+            - heading "Your questions answered." [level=2] [ref=f112e945]:
+              - generic [ref=f112e946]: Your
+              - generic [ref=f112e947]: questions
+              - generic [ref=f112e948]: answered.
+            - generic [ref=f112e950]:
+              - generic [ref=f112e953] [cursor=pointer]:
+                - generic [ref=f112e954]:
+                  - paragraph [ref=f112e956]: "01"
+                  - paragraph [ref=f112e958]:
+                    - strong [ref=f112e959]: How long does a typical project take to complete?
+                  - button "Close" [ref=f112e961]
+                - paragraph [ref=f112e966]: Project timelines vary based on complexity. A simple project might take 2-3 weeks, while more comprehensive designs can take 1-2 months. I will provide a specific estimate after our initial consultation.
+              - generic [ref=f112e969] [cursor=pointer]:
+                - generic [ref=f112e970]:
+                  - paragraph [ref=f112e972]: "02"
+                  - paragraph [ref=f112e974]:
+                    - strong [ref=f112e975]: Can you work with my existing brand and designs?
+                  - button "Open" [ref=f112e977]
+                - paragraph [ref=f112e982]: Absolutely! I'm experienced in working with established brands. I will ensure all new designs align perfectly with your existing brand identity and style.
+              - generic [ref=f112e985] [cursor=pointer]:
+                - generic [ref=f112e986]:
+                  - paragraph [ref=f112e988]: "03"
+                  - paragraph [ref=f112e990]:
+                    - strong [ref=f112e991]: What makes your design process unique?
+                  - button "Open" [ref=f112e993]
+                - paragraph [ref=f112e998]: My process stands out due to our collaborative approach. I involve you at every stage, ensuring the final product truly reflects your vision while benefiting from my expertise.
+              - generic [ref=f112e1001] [cursor=pointer]:
+                - generic [ref=f112e1002]:
+                  - paragraph [ref=f112e1004]: "04"
+                  - paragraph [ref=f112e1006]:
+                    - strong [ref=f112e1007]: Do you offer ongoing support after the project is completed?
+                  - button "Open" [ref=f112e1009]
+                - paragraph [ref=f112e1014]: Yes, I provide post-project support. This includes minor adjustments and answering questions about your new designs for up to 30 days after delivery. If there's a need for longer support, we can discuss a retainer.
+              - generic [ref=f112e1017] [cursor=pointer]:
+                - generic [ref=f112e1018]:
+                  - paragraph [ref=f112e1020]: "05"
+                  - paragraph [ref=f112e1022]:
+                    - strong [ref=f112e1023]: How do you handle confidentiality and intellectual property rights?
+                  - button "Open" [ref=f112e1025]
+                - paragraph [ref=f112e1030]: I take confidentiality seriously. All client information and project details are kept strictly confidential. Upon project completion, you'll own full intellectual property rights to the final designs.
+          - generic [ref=f112e1031]:
+            - generic [ref=f112e1032]:
+              - img "Headshot of *Designer Name*" [ref=f112e1036]
+              - generic [ref=f112e1037]:
+                - heading "Still not sure? Book a free discovery call." [level=3] [ref=f112e1040]: Still not sure?Book a free discovery call.
+                - paragraph [ref=f112e1043]: Learn more about how I work and how I can help you and your business take the next step.
+            - link "Button" [ref=f112e1047] [cursor=pointer]:
+              - /url: https://cal.com
+              - paragraph [ref=f112e1051]: Schedule Now
+        - generic [ref=f112e1057]:
+          - generic [ref=f112e1058]:
+            - heading "From my blog, design insights." [level=2] [ref=f112e1060]:
+              - generic [ref=f112e1061]:
+                - generic [ref=f112e1062]: From
+                - generic [ref=f112e1063]: my
+                - generic [ref=f112e1064]: blog,
+              - generic [ref=f112e1065]: design
+              - generic [ref=f112e1066]: insights.
+            - link [ref=f112e1068] [cursor=pointer]:
+              - /url: ./blog
+              - paragraph [ref=f112e1071]: View All
+          - generic [ref=f112e1076]:
+            - link [ref=f112e1079] [cursor=pointer]:
+              - /url: ./blog/how-designers-and-developers-can-actually-collaborate
+              - img "Black ink shape spreading across a white background." [ref=f112e1083]
+              - generic [ref=f112e1085]:
+                - generic [ref=f112e1086]:
+                  - heading "How designers and developers can actually collaborate." [level=2] [ref=f112e1088]
+                  - generic [ref=f112e1089]:
+                    - paragraph [ref=f112e1091]:
+                      - time [ref=f112e1092]: Mar 6, 2025
+                    - paragraph [ref=f112e1094]: By Joseph Alexander
+                - paragraph [ref=f112e1096]: Discover proven strategies to bridge the designer-developer gap. Learn how top teams eliminate handoff friction and ship better products faster through true collaboration.
+            - link [ref=f112e1099] [cursor=pointer]:
+              - /url: ./blog/why-faster-isn-t-always-better
+              - img "Orange race car blurred by speed on a dark track." [ref=f112e1103]
+              - generic [ref=f112e1106]:
+                - heading "Why faster isn't always better." [level=3] [ref=f112e1108]
+                - generic [ref=f112e1109]:
+                  - paragraph [ref=f112e1111]:
+                    - time [ref=f112e1112]: Apr 22, 2025
+                  - paragraph [ref=f112e1114]: By Joseph Alexander
+            - link [ref=f112e1117] [cursor=pointer]:
+              - /url: ./blog/designing-for-human-connection
+              - img "Woman with a black bob and red lips reflected in layered glass." [ref=f112e1121]
+              - generic [ref=f112e1124]:
+                - heading "Designing for human connection." [level=3] [ref=f112e1126]
+                - generic [ref=f112e1127]:
+                  - paragraph [ref=f112e1129]:
+                    - time [ref=f112e1130]: Apr 1, 2025
+                  - paragraph [ref=f112e1132]: By Joseph Alexander
+      - navigation [ref=f112e1135]:
+        - generic:
+          - generic:
+            - paragraph: Speak to me
+          - generic:
+            - paragraph: Email or book a call
+        - generic [ref=f112e1136]:
+          - button "Contact Form" [ref=f112e1137] [cursor=pointer]:
+            - paragraph [ref=f112e1144]: Contact
+          - link "Book a call" [ref=f112e1145] [cursor=pointer]:
+            - /url: https://cal.com
+            - paragraph [ref=f112e1152]: Book a call
+    - contentinfo [ref=f112e1155]:
+      - generic [ref=f112e1156]:
+        - generic [ref=f112e1157]:
+          - generic [ref=f112e1158]:
+            - generic [ref=f112e1159]:
+              - paragraph [ref=f112e1161]: Let’s
+              - generic [ref=f112e1163]:
+                - paragraph [ref=f112e1165]: design
+                - paragraph [ref=f112e1167]: build
+                - paragraph [ref=f112e1169]: create
+            - paragraph [ref=f112e1171]: incredible work together.
+          - generic [ref=f112e1172]:
+            - generic [ref=f112e1173]:
+              - paragraph [ref=f112e1175]: Email
+              - paragraph [ref=f112e1177]:
+                - link "joseph@launchnow.design" [ref=f112e1178] [cursor=pointer]:
+                  - /url: mailto:joseph@launchnow.design
+            - generic [ref=f112e1179]:
+              - paragraph [ref=f112e1181]: Call Me
+              - paragraph [ref=f112e1183]:
+                - link "Book Now" [ref=f112e1184] [cursor=pointer]:
+                  - /url: https://cal.com
+            - generic [ref=f112e1185]:
+              - paragraph [ref=f112e1187]: Social
+              - generic [ref=f112e1189]:
+                - link "X / Twitter Link" [ref=f112e1190] [cursor=pointer]:
+                  - /url: https://x.com/JosephAlexWeb
+                  - paragraph [ref=f112e1193]: 1,214
+                - link "Threads Link" [ref=f112e1194] [cursor=pointer]:
+                  - /url: https://www.instagram.com
+                - link "Dribbble Link" [ref=f112e1196] [cursor=pointer]:
+                  - /url: https://dribbble.com/
+                - link "Behance Link" [ref=f112e1202] [cursor=pointer]:
+                  - /url: https://www.behance.net/
+                - link "Linkedin Link" [ref=f112e1208] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/
+        - generic [ref=f112e1211]:
+          - generic [ref=f112e1212]:
+            - paragraph [ref=f112e1214]: Menu
+            - generic [ref=f112e1215]:
+              - paragraph [ref=f112e1217]:
+                - link "Work" [ref=f112e1218] [cursor=pointer]:
+                  - /url: ./projects
+              - paragraph [ref=f112e1220]:
+                - link "Services" [ref=f112e1221] [cursor=pointer]:
+                  - /url: ./#services
+              - paragraph [ref=f112e1223]:
+                - link "Pricing" [ref=f112e1224] [cursor=pointer]:
+                  - /url: ./#pricing
+              - paragraph [ref=f112e1226]:
+                - link "Blog" [ref=f112e1227] [cursor=pointer]:
+                  - /url: ./blog
+          - paragraph [ref=f112e1229]: © 2026 Joseph Alexander
+        - generic [ref=f112e1230]:
+          - img:
+            - generic:
+              - paragraph: JOSEPH
+    - generic [ref=f112e1236]:
+      - img "Launchfolio free portfolio Framer template hero section" [ref=f112e1239]
+      - link [ref=f112e1241] [cursor=pointer]:
+        - /url: https://buy.polar.sh/polar_cl_ljlxX8jU13bsSgK9Ugat8aATcidET8nK9lGXU4ALT95?utm_medium=buybutton
+        - generic [ref=f112e1242]:
+          - paragraph [ref=f112e1244]: Unlock for Free
+          - paragraph [ref=f112e1246]: All Access
+      - link [ref=f112e1260] [cursor=pointer]:
+        - /url: https://launchnow.design/?utm_source=launchfolio
+        - generic [ref=f112e1261]:
+          - paragraph [ref=f112e1263]: More templates
+          - paragraph [ref=f112e1265]: More Templates
+  - link [ref=f112e1268] [cursor=pointer]:
+    - /url: https://www.framer.com
+    - paragraph [ref=f112e1273]: Create a free website with Framer, the website builder loved by startups, designers and agencies.

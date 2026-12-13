@@ -1,3 +1,5 @@
+import { site } from "@/config/site";
+
 /** Real ekso.framer.website/projects — images from Framer CDN for now (test). */
 export const projects = [
   {
@@ -16,7 +18,7 @@ export const projects = [
   },
   {
     title: "Mera Performance",
-    meta: "Aug 20–Mar 21 · Mobile App · Productivity",
+    meta: "Aug 20–Mar 21 · Productivity",
     image:
       "https://framerusercontent.com/images/cQfA33T7as5MqfqhBJPY4aeDKA.png?width=1800&height=1140",
     nda: false,
@@ -30,7 +32,7 @@ export const projects = [
   },
   {
     title: "Plastic Surgery Institute",
-    meta: "Dec 19–Jun 20 · Mobile App · Medicine",
+    meta: "Dec 19–Jun 20 · Medicine",
     image:
       "https://framerusercontent.com/images/ituKf4SYpm0GXOkJeDFb1zgqtrA.png?width=1800&height=1140",
     nda: true,
@@ -51,11 +53,25 @@ export const projects = [
   },
 ] as const;
 
-/** Languages under Experience “Where I worked” (edit order/names here). */
+/** Languages in the Contacts block (edit order/names here). */
 export const languages = [
-  { name: "English", flagSrc: "/flags/us.svg" },
-  { name: "Russian", flagSrc: "/flags/ru.svg" },
-  { name: "German", flagSrc: "/flags/de.svg" },
+  { name: "English", level: "C1", flagSrc: "/flags/us.svg" },
+  { name: "Russian", level: "C2", flagSrc: "/flags/ru.svg" },
+  { name: "German", level: "B1", flagSrc: "/flags/de.svg" },
+] as const;
+
+/** Contacts block before the footer. `external` opens in a new tab. */
+export const contacts = [
+  { label: "Email", value: site.email, href: `mailto:${site.email}`, external: false },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/ekso",
+    href: "https://www.linkedin.com/in/ekso/",
+    external: true,
+  },
+  { label: "GitHub", value: "github.com/ek-so", href: "https://github.com/ek-so", external: true },
+  { label: "Dribbble", value: "dribbble.com/ekso", href: "https://dribbble.com/ekso", external: true },
+  { label: "CV", value: "Download PDF", href: site.cvUrl, external: true },
 ] as const;
 
 export const services = [

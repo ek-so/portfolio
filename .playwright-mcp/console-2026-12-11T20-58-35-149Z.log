@@ -1,0 +1,212 @@
+[    1121ms] [LOG] [Framer On-Page Editing] Unavailable because not on a `framer.app` subdomain and access status is no-auth @ https://app.framerstatic.com/editorbar.373W25V5.mjs:0
+[   14859ms] [LOG] [Framer On-Page Editing] Unavailable because not on a `framer.app` subdomain and access status is no-auth @ https://app.framerstatic.com/editorbar.373W25V5.mjs:0
+[   28036ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[   28103ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[   39117ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[   39174ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  154369ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  154443ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  160121ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  160221ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  160275ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <div data-slot="accordion" className="rounded-2x..." data-orientation="vertical" onKeyDown={function handleEvent} ...>
+      ...
+        <CollapsibleProvider scope={{...}} disabled={undefined} contentId="radix-_r11..." open={false} ...>
+          <Primitive.div data-state="closed" data-disabled={undefined} data-orientation="vertical" ...>
+            <div data-state="closed" data-disabled={undefined} data-orientation="vertical" data-slot="accordion-..." ...>
+              <AccordionTrigger className="py-5 text-...">
+                <AccordionHeader className="flex">
+                  <Primitive.h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} ...>
+                    <h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} className="flex" ...>
+                      <AccordionTrigger data-slot="accordion-..." className={"flex fle..."}>
+                        <AccordionCollectionItemSlot scope={undefined}>
+                          <AccordionCollectionItemSlot.Slot data-radix-collection-item="" ref={function}>
+                            <CollapsibleTrigger aria-disabled={undefined} data-orientation="vertical" id="radix-_r11..." ...>
+                              <Primitive.button type="button" aria-controls={undefined} aria-expanded={false} ...>
+                                <button
+                                  type="button"
+                                  aria-controls={undefined}
+                                  aria-expanded={false}
+                                  data-state="closed"
+                                  data-disabled={undefined}
+                                  disabled={undefined}
+                                  aria-disabled={undefined}
+                                  data-orientation="vertical"
+                                  id="radix-_r11R_1_"
+                                  data-slot="accordion-trigger"
++                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+-                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+                                  data-radix-collection-item=""
+                                  onClick={function handleEvent}
+                                  ref={function}
+                                >
+              ...
+      ...
+        <CollapsibleProvider scope={{...}} disabled={undefined} contentId="radix-_r11..." open={false} ...>
+          <Primitive.div data-state="closed" data-disabled={undefined} data-orientation="vertical" ...>
+            <div data-state="closed" data-disabled={undefined} data-orientation="vertical" data-slot="accordion-..." ...>
+              <AccordionTrigger className="py-5 text-...">
+                <AccordionHeader className="flex">
+                  <Primitive.h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} ...>
+                    <h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} className="flex" ...>
+                      <AccordionTrigger data-slot="accordion-..." className={"flex fle..."}>
+                        <AccordionCollectionItemSlot scope={undefined}>
+                          <AccordionCollectionItemSlot.Slot data-radix-collection-item="" ref={function}>
+                            <CollapsibleTrigger aria-disabled={undefined} data-orientation="vertical" id="radix-_r11..." ...>
+                              <Primitive.button type="button" aria-controls={undefined} aria-expanded={false} ...>
+                                <button
+                                  type="button"
+                                  aria-controls={undefined}
+                                  aria-expanded={false}
+                                  data-state="closed"
+                                  data-disabled={undefined}
+                                  disabled={undefined}
+                                  aria-disabled={undefined}
+                                  data-orientation="vertical"
+                                  id="radix-_r11R_2_"
+                                  data-slot="accordion-trigger"
++                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+-                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+                                  data-radix-collection-item=""
+                                  onClick={function handleEvent}
+                                  ref={function}
+                                >
+              ...
+      ...
+        <CollapsibleProvider scope={{...}} disabled={undefined} contentId="radix-_r11..." open={false} ...>
+          <Primitive.div data-state="closed" data-disabled={undefined} data-orientation="vertical" ...>
+            <div data-state="closed" data-disabled={undefined} data-orientation="vertical" data-slot="accordion-..." ...>
+              <AccordionTrigger className="py-5 text-...">
+                <AccordionHeader className="flex">
+                  <Primitive.h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} ...>
+                    <h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} className="flex" ...>
+                      <AccordionTrigger data-slot="accordion-..." className={"flex fle..."}>
+                        <AccordionCollectionItemSlot scope={undefined}>
+                          <AccordionCollectionItemSlot.Slot data-radix-collection-item="" ref={function}>
+                            <CollapsibleTrigger aria-disabled={undefined} data-orientation="vertical" id="radix-_r11..." ...>
+                              <Primitive.button type="button" aria-controls={undefined} aria-expanded={false} ...>
+                                <button
+                                  type="button"
+                                  aria-controls={undefined}
+                                  aria-expanded={false}
+                                  data-state="closed"
+                                  data-disabled={undefined}
+                                  disabled={undefined}
+                                  aria-disabled={undefined}
+                                  data-orientation="vertical"
+                                  id="radix-_r11R_3_"
+                                  data-slot="accordion-trigger"
++                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+-                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+                                  data-radix-collection-item=""
+                                  onClick={function handleEvent}
+                                  ref={function}
+                                >
+              ...
+      ...
+        <CollapsibleProvider scope={{...}} disabled={undefined} contentId="radix-_r11..." open={false} ...>
+          <Primitive.div data-state="closed" data-disabled={undefined} data-orientation="vertical" ...>
+            <div data-state="closed" data-disabled={undefined} data-orientation="vertical" data-slot="accordion-..." ...>
+              <AccordionTrigger className="py-5 text-...">
+                <AccordionHeader className="flex">
+                  <Primitive.h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} ...>
+                    <h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} className="flex" ...>
+                      <AccordionTrigger data-slot="accordion-..." className={"flex fle..."}>
+                        <AccordionCollectionItemSlot scope={undefined}>
+                          <AccordionCollectionItemSlot.Slot data-radix-collection-item="" ref={function}>
+                            <CollapsibleTrigger aria-disabled={undefined} data-orientation="vertical" id="radix-_r11..." ...>
+                              <Primitive.button type="button" aria-controls={undefined} aria-expanded={false} ...>
+                                <button
+                                  type="button"
+                                  aria-controls={undefined}
+                                  aria-expanded={false}
+                                  data-state="closed"
+                                  data-disabled={undefined}
+                                  disabled={undefined}
+                                  aria-disabled={undefined}
+                                  data-orientation="vertical"
+                                  id="radix-_r11R_4_"
+                                  data-slot="accordion-trigger"
++                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+-                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+                                  data-radix-collection-item=""
+                                  onClick={function handleEvent}
+                                  ref={function}
+                                >
+              ...
+      ...
+        <CollapsibleProvider scope={{...}} disabled={undefined} contentId="radix-_r11..." open={false} ...>
+          <Primitive.div data-state="closed" data-disabled={undefined} data-orientation="vertical" ...>
+            <div data-state="closed" data-disabled={undefined} data-orientation="vertical" data-slot="accordion-..." ...>
+              <AccordionTrigger className="py-5 text-...">
+                <AccordionHeader className="flex">
+                  <Primitive.h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} ...>
+                    <h3 data-orientation="vertical" data-state="closed" data-disabled={undefined} className="flex" ...>
+                      <AccordionTrigger data-slot="accordion-..." className={"flex fle..."}>
+                        <AccordionCollectionItemSlot scope={undefined}>
+                          <AccordionCollectionItemSlot.Slot data-radix-collection-item="" ref={function}>
+                            <CollapsibleTrigger aria-disabled={undefined} data-orientation="vertical" id="radix-_r11..." ...>
+                              <Primitive.button type="button" aria-controls={undefined} aria-expanded={false} ...>
+                                <button
+                                  type="button"
+                                  aria-controls={undefined}
+                                  aria-expanded={false}
+                                  data-state="closed"
+                                  data-disabled={undefined}
+                                  disabled={undefined}
+                                  aria-disabled={undefined}
+                                  data-orientation="vertical"
+                                  id="radix-_r11R_5_"
+                                  data-slot="accordion-trigger"
++                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+-                                 className={"flex flex-1 items-start justify-between gap-4 rounded-md transition-all..."}
+                                  data-radix-collection-item=""
+                                  onClick={function handleEvent}
+                                  ref={function}
+                                >
+              ...
+ @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:3237
+[  160787ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  160835ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  161504ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  161568ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  162269ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  162310ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  162622ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  162696ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  163132ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  163171ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  165742ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  165795ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  167628ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  167651ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  170847ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  170875ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  217974ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  218048ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  222567ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  222606ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  253210ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  253275ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  262808ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  262867ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  263829ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  263871ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  296518ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  296577ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  322513ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  322582ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794
+[  323411ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep) @ http://localhost:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js:0
+[  323467ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=70dde968:15794

@@ -1,0 +1,30 @@
+---
+/** 👋🏻 that waves three times each time it scrolls into view. */
+---
+
+<span class="wave-hand inline-block" data-wave-hand role="img" aria-label="waving hand">👋🏻</span>
+
+<script>
+  const hands = document.querySelectorAll<HTMLElement>("[data-wave-hand]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduceMotion && hands.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const hand = entry.target as HTMLElement;
+          hand.classList.remove("is-waving");
+          void hand.offsetWidth;
+          hand.classList.add("is-waving");
+        }
+      },
+      { threshold: 0.6 },
+    );
+
+    for (const hand of hands) {
+      hand.addEventListener("animationend", () => hand.classList.remove("is-waving"));
+      observer.observe(hand);
+    }
+  }
+</script>

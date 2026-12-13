@@ -1,0 +1,129 @@
+[     163ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  115976ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  116746ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  117359ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  118110ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  118806ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  123879ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  137720ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  139907ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  141415ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  158516ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  214887ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  216187ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  287883ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  293724ms] ReferenceError: getPagePull is not defined
+    at measure (http://localhost:4321/src/components/ScatterWorks.tsx?t=1797189555566:127:19)
+    at http://localhost:4321/src/components/ScatterWorks.tsx?t=1797189555566:188:3
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14169:13)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListMount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6895:153)
+    at commitHookPassiveMountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6930:55)
+    at commitPassiveMountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8307:22)
+    at recursivelyTraversePassiveMountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8294:313)
+    at commitPassiveMountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8316:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9574:5)
+[  293723ms] [WARNING] %s
+
+%s
+ An error occurred in the <ScatterWorks> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  294331ms] ReferenceError: getPagePull is not defined
+    at measure (http://localhost:4321/src/components/ScatterWorks.tsx?t=1797189556184:109:19)
+    at http://localhost:4321/src/components/ScatterWorks.tsx?t=1797189556184:170:3
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14169:13)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListMount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6895:153)
+    at commitHookPassiveMountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6930:55)
+    at commitPassiveMountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8307:22)
+    at recursivelyTraversePassiveMountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8294:313)
+    at commitPassiveMountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8316:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9574:5)
+[  294331ms] [WARNING] %s
+
+%s
+ An error occurred in the <ScatterWorks> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  296183ms] ReferenceError: subscribePagePull is not defined
+    at http://localhost:4321/src/components/ScatterWorks.tsx?t=1797189558031:177:27
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14169:13)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListMount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6895:153)
+    at commitHookPassiveMountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6930:55)
+    at commitPassiveMountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8307:22)
+    at recursivelyTraversePassiveMountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8294:313)
+    at commitPassiveMountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8316:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9574:5)
+    at http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9306:5
+[  296183ms] [WARNING] %s
+
+%s
+ An error occurred in the <ScatterWorks> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  297731ms] ReferenceError: setPagePull is not defined
+    at http://localhost:4321/src/components/ElasticPage.tsx?t=1797189558717:224:4
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14173:5)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListUnmount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6920:149)
+    at commitHookPassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6933:55)
+    at commitPassiveUnmountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8502:35)
+    at recursivelyTraversePassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8493:103)
+    at commitPassiveUnmountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8506:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9570:5)
+    at flushPendingEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9535:11)
+[  297731ms] [WARNING] %s
+
+%s
+ An error occurred in the <ElasticPage> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  297733ms] ReferenceError: setPagePull is not defined
+    at http://localhost:4321/src/components/ElasticPage.tsx?t=1797189559584:224:4
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14173:5)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListUnmount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6920:149)
+    at commitHookPassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6933:55)
+    at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8568:7)
+    at recursivelyTraversePassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8487:6)
+    at commitPassiveUnmountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8506:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9570:5)
+    at flushPendingEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9535:11)
+[  297731ms] [WARNING] %s
+
+%s
+ An error occurred in the <ElasticPage> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  298213ms] ReferenceError: setPagePull is not defined
+    at http://localhost:4321/src/components/ElasticPage.tsx?t=1797189559703:224:4
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14173:5)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListUnmount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6920:149)
+    at commitHookPassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6933:55)
+    at commitPassiveUnmountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8502:35)
+    at recursivelyTraversePassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8493:103)
+    at commitPassiveUnmountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8506:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9570:5)
+    at flushPendingEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9535:11)
+[  298213ms] [WARNING] %s
+
+%s
+ An error occurred in the <ElasticPage> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  298214ms] ReferenceError: setPagePull is not defined
+    at http://localhost:4321/src/components/ElasticPage.tsx?t=1797189560071:223:4
+    at Object.react_stack_bottom_frame (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:14173:5)
+    at runWithFiberInDEV (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:942:66)
+    at commitHookEffectListUnmount (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6920:149)
+    at commitHookPassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:6933:55)
+    at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8568:7)
+    at recursivelyTraversePassiveUnmountEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8487:6)
+    at commitPassiveUnmountOnFiber (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:8506:6)
+    at flushPassiveEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9570:5)
+    at flushPendingEffects (http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:9535:11)
+[  298213ms] [WARNING] %s
+
+%s
+ An error occurred in the <ElasticPage> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:4321/@vite/client:363
+[  304255ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  306066ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[  307466ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794

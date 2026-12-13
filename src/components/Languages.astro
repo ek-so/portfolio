@@ -1,0 +1,30 @@
+---
+interface Props {
+  languages: readonly { name: string; level: string; flagSrc: string }[];
+}
+
+const { languages } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-x-10 gap-y-4">
+  {
+    languages.map((lang) => (
+      <li class="text-body inline-flex items-center gap-2 text-subtle">
+        <span
+          class="inline-flex h-3 w-4 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-outline/60"
+          aria-hidden="true"
+        >
+          <img
+            src={lang.flagSrc}
+            alt=""
+            width={16}
+            height={12}
+            class="size-full object-cover"
+            loading="lazy"
+          />
+        </span>
+        {lang.name} · {lang.level}
+      </li>
+    ))
+  }
+</ul>

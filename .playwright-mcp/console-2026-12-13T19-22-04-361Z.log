@@ -1,0 +1,10 @@
+[     221ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794
+[   12156ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/src/components/ElasticPage.tsx?t=1797189736516:0
+[   12158ms] [ERROR] [vite] Failed to reload /src/components/ElasticPage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:4321/@vite/client:363
+[   12258ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/src/components/ElasticPage.tsx?t=1797189736617:0
+[   12258ms] [ERROR] [vite] Failed to reload /src/components/ElasticPage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:4321/@vite/client:363
+[   12330ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/:0
+[   12351ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4321/favicon.ico:0
+[   20153ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/:0
+[   21186ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/:0
+[   28830ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:4321/node_modules/.vite/deps/client-CxK76EGf.js?v=38ce8041:15794

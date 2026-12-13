@@ -1,0 +1,40 @@
+---
+import Languages from "@/components/Languages.astro";
+import { ArrowUpRightIcon } from "lucide-react";
+
+interface Props {
+  contacts: readonly { label: string; value: string; href: string; external: boolean }[];
+  languages: readonly { name: string; level: string; flagSrc: string }[];
+}
+
+const { contacts, languages } = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-6">
+  <div class="space-y-5 md:col-span-7">
+    <p class="text-mono-caps text-muted">Get in touch</p>
+    <ul class="flex flex-col gap-4">
+      {
+        contacts.map((contact) => (
+          <li class="text-body grid grid-cols-[6rem_1fr] items-baseline gap-4">
+            <span class="text-muted">{contact.label}</span>
+            <a
+              href={contact.href}
+              class="link-text inline-flex w-fit items-center gap-1 whitespace-nowrap text-primary"
+              {...(contact.external ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              {contact.value}
+              {contact.external && (
+                <ArrowUpRightIcon className="size-4 text-muted" strokeWidth={2.25} />
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="space-y-5 md:col-span-5">
+    <p class="text-mono-caps text-muted">Languages</p>
+    <Languages languages={languages} />
+  </div>
+</div>

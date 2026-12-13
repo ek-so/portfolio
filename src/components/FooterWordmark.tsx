@@ -1,20 +1,27 @@
 import * as React from "react";
 
-const SHARP_MASK =
-  "linear-gradient(to bottom, #000 0%, #000 42%, transparent 72%)";
+/**
+ * Gradient stop pushed down by the footer bounce lift (`--footer-lift`), so
+ * masks and fade stay put on screen while the text rises through them.
+ */
+function at(percent: number): string {
+  return `calc(${percent}% + var(--footer-lift, 0px))`;
+}
+
+const SHARP_MASK = `linear-gradient(to bottom, #000 0%, #000 ${at(42)}, transparent ${at(72)})`;
 
 const BLUR_LAYERS = [
   {
     blur: 4,
-    mask: "linear-gradient(to bottom, transparent 28%, #000 48%, #000 70%, transparent 90%)",
+    mask: `linear-gradient(to bottom, transparent ${at(28)}, #000 ${at(48)}, #000 ${at(70)}, transparent ${at(90)})`,
   },
   {
     blur: 12,
-    mask: "linear-gradient(to bottom, transparent 50%, #000 70%, #000 90%, transparent 100%)",
+    mask: `linear-gradient(to bottom, transparent ${at(50)}, #000 ${at(70)}, #000 ${at(90)}, transparent ${at(100)})`,
   },
   {
     blur: 24,
-    mask: "linear-gradient(to bottom, transparent 68%, #000 85%, #000 100%)",
+    mask: `linear-gradient(to bottom, transparent ${at(68)}, #000 ${at(85)}, #000 ${at(100)})`,
   },
 ] as const;
 
@@ -26,8 +33,7 @@ const N = MAX_BLUR * 3;
  * Pure white → transparent text fill. Top stays #fff; blur layers share the
  * same falloff so they never grey the top.
  */
-const TEXT_FADE =
-  "linear-gradient(to bottom, #fff 0%, #fff 35%, rgba(255, 255, 255, 0) 100%)";
+const TEXT_FADE = `linear-gradient(to bottom, #fff 0%, #fff ${at(35)}, rgba(255, 255, 255, 0) ${at(100)})`;
 /**
  * Nudge baseline past the block bottom (~28% of cap height: prior ~20% + another
  * ~8%) so more of the faded bottom is cropped by the footer edge.

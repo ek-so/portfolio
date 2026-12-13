@@ -8,6 +8,8 @@ import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
+import WaveHand from "@/components/WaveHand.astro";
+import Contacts from "@/components/Contacts.astro";
 import { Experience } from "@/components/Experience";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
@@ -18,6 +20,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
 import {
+  contacts,
   experience,
   languages,
   petProjects,
@@ -65,7 +68,7 @@ const projectLayouts = [
       <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
         <div class="relative z-20 w-full space-y-6">
           <h1 class="text-h1 text-balance">
-            <span class="block text-muted">Hey there, I'm Kate 👋🏻</span>
+            <span class="block text-muted">Hey there, I'm Kate <WaveHand /></span>
             <span class="block text-primary">
               Product designer for 12+ years
             </span>
@@ -148,7 +151,7 @@ const projectLayouts = [
 
     <!-- Experience — header tops align with first years; copy TBD -->
     <Section id="experience">
-      <Experience client:visible items={experience} languages={languages} />
+      <Experience client:visible items={experience} />
     </Section>
 
     <!-- Skills strip between Experience and Kind words (rails continuous). -->
@@ -252,7 +255,8 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    <Band contentClass="flex justify-center">
+    {/* Marks off on the bottom edge so the dark footer owns the shared GridSquares. */}
+    <Band marks={false} contentClass="flex justify-center">
       <a
         href="#pet-projects"
         class={cn(buttonVariants({ variant: "outline", size: "default" }))}
@@ -262,21 +266,7 @@ const projectLayouts = [
       </a>
     </Band>
 
-    {/*
-      Placeholder until content is ready — replace eyebrow/title and fill the slot.
-      Marks off on the bottom edge so the dark footer owns the shared GridSquares.
-    */}
-    <Section
-      id="coming-soon"
-      eyebrow="Section"
-      title="Coming soon"
-      marks={false}
-      class="min-h-[32rem] md:min-h-[40rem]"
-    >
-      {/* Content TBD */}
-    </Section>
-
-    <!-- Contact + footer: dark band; rails + top/bottom marks (dark corners on shared top edge).
+    <!-- Contacts + footer: dark band; rails + top/bottom marks (dark corners on shared top edge).
          Overflow clip stays on the inner shell so GridSquares can sit on the top rule. -->
     <Block
       as="footer"
@@ -290,10 +280,14 @@ const projectLayouts = [
       class="dark scroll-mt-28 text-primary"
     >
       <div class="overflow-hidden">
-        <Container class="flex flex-col pt-16 md:pt-24">
+        <Container class="footer-lift flex flex-col pt-16 md:pt-24">
+          <p class="text-mono-caps mb-3 text-muted">Contacts</p>
           <ContactHeadline client:visible />
+          <div class="mt-16 md:mt-24">
+            <Contacts contacts={contacts} languages={languages} />
+          </div>
           <p
-            class="text-description mt-6 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))] md:mt-8"
+            class="text-description mt-16 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))] md:mt-24"
           >
             ❤️ Made with love in 2027 by me and agents
           </p>

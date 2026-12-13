@@ -60,6 +60,22 @@ function notifyPreferences() {
   window.dispatchEvent(new Event(PREFERENCES_EVENT));
 }
 
+/** Visible label for the current theme on the strip button. */
+function themeText(theme: ThemePreference): string {
+  switch (theme) {
+    case "light":
+      return "Light mode";
+    case "dark":
+      return "Dark mode";
+    case "system":
+      return "Device mode";
+    default: {
+      const _exhaustive: never = theme;
+      return _exhaustive;
+    }
+  }
+}
+
 /** Shared Appearance + Sound preference state (localStorage + sync event). */
 export function useSitePreferences() {
   const [theme, setTheme] = React.useState<ThemePreference>("system");
@@ -128,7 +144,7 @@ export function useSitePreferences() {
 type SiteSettingsProps = {
   className?: string;
   /**
-   * `strip` — menu buttons with Mode / Sound labels (Berlin band).
+   * `strip` — menu buttons labelled with the current mode / sound state (Berlin band).
    * `icons` — icon-only menu buttons (header settings cluster).
    */
   variant?: "strip" | "icons";
@@ -147,11 +163,11 @@ export function SiteSettings({
 
   if (variant === "icons") {
     return (
-      <div className={cn("flex items-center gap-1.5", className)}>
+      <div className={cn("flex items-center gap-1", className)}>
         <Button
           type="button"
           variant="menu"
-          size="icon-sm"
+          size="icon"
           aria-label={themeLabel(theme)}
           title={themeLabel(theme)}
           onClick={onThemeClick}
@@ -161,7 +177,7 @@ export function SiteSettings({
         <Button
           type="button"
           variant="menu"
-          size="icon-sm"
+          size="icon"
           aria-label={soundLabel}
           title={soundLabel}
           aria-pressed={sound === "on"}
@@ -178,7 +194,7 @@ export function SiteSettings({
   }
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn("flex items-center gap-1", className)}>
       <Button
         type="button"
         variant="menu"
@@ -189,7 +205,7 @@ export function SiteSettings({
         onClick={onThemeClick}
       >
         <ThemeIcon theme={theme} />
-        Mode
+        {themeText(theme)}
       </Button>
       <Button
         type="button"
@@ -206,7 +222,7 @@ export function SiteSettings({
         ) : (
           <VolumeXIcon className="size-4" strokeWidth={2.25} aria-hidden />
         )}
-        Sound
+        {sound === "on" ? "Sound on" : "Sound off"}
       </Button>
     </div>
   );

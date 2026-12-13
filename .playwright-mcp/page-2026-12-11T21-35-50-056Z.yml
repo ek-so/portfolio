@@ -1,0 +1,451 @@
+- generic [ref=f203e2]:
+  - banner [ref=f203e3]:
+    - generic [ref=f203e4]:
+      - link "KS Kate Sosedova" [ref=f203e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f203e6]: KS
+        - generic [ref=f203e7]: Kate Sosedova
+      - generic [ref=f203e8]:
+        - navigation "Primary" [ref=f203e9]:
+          - link "Works" [ref=f203e10] [cursor=pointer]:
+            - /url: "#work"
+          - link "Experience" [ref=f203e11] [cursor=pointer]:
+            - /url: "#experience"
+          - link "Contacts" [ref=f203e12] [cursor=pointer]:
+            - /url: "#contact"
+          - link "Components" [ref=f203e13] [cursor=pointer]:
+            - /url: /components
+        - link "CV" [ref=f203e14] [cursor=pointer]:
+          - /url: /cv.pdf
+  - main [ref=f203e16]:
+    - generic [ref=f203e18]:
+      - generic [ref=f203e19]:
+        - paragraph [ref=f203e20]: Debug
+        - heading "Component library" [level=1] [ref=f203e21]
+        - paragraph [ref=f203e22]: Live renders of the pieces used on the homepage today. Each block lists its file path and key props. The header “Components” link is temporary — remove it with this page when done.
+      - navigation "Component index" [ref=f203e23]:
+        - link "Color tokens" [ref=f203e24] [cursor=pointer]:
+          - /url: "#tokens-color"
+        - link "Type & eyebrow" [ref=f203e25] [cursor=pointer]:
+          - /url: "#tokens-type"
+        - link "Spacing tokens" [ref=f203e26] [cursor=pointer]:
+          - /url: "#tokens-space"
+        - link "Block" [ref=f203e27] [cursor=pointer]:
+          - /url: "#block"
+        - link "Section" [ref=f203e28] [cursor=pointer]:
+          - /url: "#section"
+        - link "Band" [ref=f203e29] [cursor=pointer]:
+          - /url: "#band"
+        - link "GridSquare / FrameEdgeMarks" [ref=f203e30] [cursor=pointer]:
+          - /url: "#marks"
+        - link "SiteHeader" [ref=f203e31] [cursor=pointer]:
+          - /url: "#site-header"
+        - link "Hero" [ref=f203e32] [cursor=pointer]:
+          - /url: "#hero"
+        - link "Buttons" [ref=f203e33] [cursor=pointer]:
+          - /url: "#buttons"
+        - link "ProjectCard" [ref=f203e34] [cursor=pointer]:
+          - /url: "#project-card"
+        - link "Pet projects grid" [ref=f203e35] [cursor=pointer]:
+          - /url: "#pet-grid"
+        - link "Reviews" [ref=f203e36] [cursor=pointer]:
+          - /url: "#reviews"
+        - link "Kind words grid" [ref=f203e37] [cursor=pointer]:
+          - /url: "#kind-words"
+        - link "Experience" [ref=f203e38] [cursor=pointer]:
+          - /url: "#experience"
+        - link "ServiceTags" [ref=f203e39] [cursor=pointer]:
+          - /url: "#service-tags"
+        - link "SocialProof" [ref=f203e40] [cursor=pointer]:
+          - /url: "#social-proof"
+        - link "ContactHeadline" [ref=f203e41] [cursor=pointer]:
+          - /url: "#contact-headline"
+        - link "FooterWordmark" [ref=f203e42] [cursor=pointer]:
+          - /url: "#footer-wordmark"
+    - generic [ref=f203e43]:
+      - generic [ref=f203e44]:
+        - heading "Color tokens" [level=2] [ref=f203e45]
+        - paragraph [ref=f203e46]: src/styles/globals.css
+        - paragraph [ref=f203e47]: :root + .dark → @theme inline (--color-*). Swatch rows below show light (default) and dark (.dark).
+      - generic [ref=f203e49]:
+        - generic [ref=f203e50]:
+          - paragraph [ref=f203e51]: Light
+          - generic [ref=f203e52]:
+            - paragraph [ref=f203e55]: "--background"
+            - paragraph [ref=f203e58]: "--foreground"
+            - paragraph [ref=f203e61]: "--surface"
+            - paragraph [ref=f203e64]: "--surface-muted"
+            - paragraph [ref=f203e67]: "--muted"
+            - paragraph [ref=f203e70]: "--muted-foreground"
+            - paragraph [ref=f203e73]: "--border"
+            - paragraph [ref=f203e76]: "--primary"
+            - paragraph [ref=f203e79]: "--primary-foreground"
+            - paragraph [ref=f203e82]: "--secondary"
+            - paragraph [ref=f203e85]: "--accent"
+            - paragraph [ref=f203e88]: "--ink-subtle"
+            - paragraph [ref=f203e91]: "--status"
+            - paragraph [ref=f203e94]: "--destructive"
+        - generic [ref=f203e95]:
+          - paragraph [ref=f203e96]: Dark
+          - generic [ref=f203e97]:
+            - paragraph [ref=f203e100]: "--background"
+            - paragraph [ref=f203e103]: "--foreground"
+            - paragraph [ref=f203e106]: "--surface"
+            - paragraph [ref=f203e109]: "--surface-muted"
+            - paragraph [ref=f203e112]: "--muted"
+            - paragraph [ref=f203e115]: "--muted-foreground"
+            - paragraph [ref=f203e118]: "--border"
+            - paragraph [ref=f203e121]: "--primary"
+            - paragraph [ref=f203e124]: "--primary-foreground"
+            - paragraph [ref=f203e127]: "--secondary"
+            - paragraph [ref=f203e130]: "--accent"
+            - paragraph [ref=f203e133]: "--ink-subtle"
+            - paragraph [ref=f203e136]: "--status"
+            - paragraph [ref=f203e139]: "--destructive"
+    - generic [ref=f203e140]:
+      - generic [ref=f203e141]:
+        - heading "Eyebrow, headings & type scale" [level=2] [ref=f203e142]
+        - paragraph [ref=f203e143]: src/styles/globals.css (+ Section eyebrow markup)
+        - paragraph [ref=f203e144]: text-display / text-title / text-lead / body; eyebrow = font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground
+      - generic [ref=f203e146]:
+        - generic [ref=f203e147]:
+          - paragraph [ref=f203e148]: Reviews
+          - heading "Section title (text-title)" [level=2] [ref=f203e149]
+        - heading "Display (text-display)" [level=1] [ref=f203e150]
+        - paragraph [ref=f203e151]: Lead copy uses text-lead — supporting sentence under a title.
+        - paragraph [ref=f203e152]: Body text — default size, foreground on background.
+        - paragraph [ref=f203e153]: Small / muted — captions and meta.
+        - paragraph [ref=f203e154]: Mono label — Geist Mono for technical asides.
+    - generic [ref=f203e155]:
+      - generic [ref=f203e156]:
+        - heading "Spacing tokens" [level=2] [ref=f203e157]
+        - paragraph [ref=f203e158]: src/styles/globals.css
+        - paragraph [ref=f203e159]: "--content-px 80 · --content-px-narrow 24 · --frame-max · Band py-8 · Section py-16/md:py-24 · --site-header-height · --sticky-gap-below-menu"
+      - generic [ref=f203e161]:
+        - paragraph [ref=f203e164]: "--content-px"
+        - paragraph [ref=f203e167]: "--content-px-narrow"
+        - paragraph [ref=f203e170]: Band py-8 (32px)
+        - paragraph [ref=f203e173]: Section py-16 (64px)
+        - paragraph [ref=f203e176]: Section md:py-24 (96px)
+    - generic [ref=f203e177]:
+      - generic [ref=f203e178]:
+        - heading "Block" [level=2] [ref=f203e179]
+        - paragraph [ref=f203e180]: src/components/Block.astro
+        - paragraph [ref=f203e181]: "rails · marks · markEdge top|bottom|both · markStops · topBorder · bottomBorder · railTone light|dark · background. Note: bleed was reverted — not a current prop."
+      - generic [ref=f203e183]:
+        - paragraph [ref=f203e186]: rails + marks + bottomBorder (light)
+        - paragraph [ref=f203e189]: rails off · marks off
+        - paragraph [ref=f203e192]: dark band · rails · markEdge="both" (top + bottom squares)
+        - paragraph [ref=f203e195]: background="bg-surface" · py-16 padding
+    - generic [ref=f203e196]:
+      - generic [ref=f203e197]:
+        - heading "Section" [level=2] [ref=f203e198]
+        - paragraph [ref=f203e199]: src/components/Section.astro
+        - paragraph [ref=f203e200]: eyebrow · title · actionHref/actionLabel · grid · rails · marks · last · contentClass — wraps Block + Container
+      - generic [ref=f203e201]:
+        - generic [ref=f203e203]:
+          - generic [ref=f203e205]:
+            - paragraph [ref=f203e206]: Example
+            - heading "Section with rails + header." [level=2] [ref=f203e207]
+          - generic [ref=f203e208]: Default rails/marks; py-16 md:py-24 from Section.
+        - generic [ref=f203e210]:
+          - generic [ref=f203e212]:
+            - paragraph [ref=f203e213]: Grid
+            - heading "Section with soft graph paper." [level=2] [ref=f203e214]
+          - generic [ref=f203e215]: grid · rails off · marks off (Kind words pattern).
+    - generic [ref=f203e216]:
+      - generic [ref=f203e217]:
+        - heading "Band" [level=2] [ref=f203e218]
+        - paragraph [ref=f203e219]: src/components/Band.astro
+        - paragraph [ref=f203e220]: border bottom|top|none · rails · marks · contentClass — always py-8, Container pad=narrow
+      - generic [ref=f203e221]:
+        - link "Default band (rails + bottom marks)" [ref=f203e224] [cursor=pointer]:
+          - /url: "#band"
+        - generic [ref=f203e225]: marks=false (rails stay; used above the dark footer)
+    - generic [ref=f203e228]:
+      - generic [ref=f203e229]:
+        - heading "GridSquare / FrameEdgeMarks" [level=2] [ref=f203e230]
+        - paragraph [ref=f203e231]: src/components/GridSquare.astro · FrameEdgeMarks.astro
+        - paragraph [ref=f203e232]: "FrameEdgeMarks: edge top|bottom · stops number[] (0 and 1 always). GridSquare: absolute size-1.5 bg-border centered on a crossing."
+      - paragraph [ref=f203e236]: Top marks at 0, ⅓, ⅔, 1 · bottom marks at frame edges only
+    - generic [ref=f203e237]:
+      - generic [ref=f203e238]:
+        - heading "SiteHeader" [level=2] [ref=f203e239]
+        - paragraph [ref=f203e240]: src/components/SiteHeader.astro
+        - paragraph [ref=f203e241]: "Sticky Block: rails · marks · bottomBorder · bg-background/90 backdrop-blur. Nav from site.nav + CV outline button. Temporary Components debug link lives here."
+      - paragraph [ref=f203e244]:
+        - text: The live sticky header at the top of this page is the real
+        - code [ref=f203e245]: SiteHeader
+        - text: . Scroll to pin it; the muted “Components” item is the temporary debug link.
+    - generic [ref=f203e246]:
+      - generic [ref=f203e247]:
+        - heading "Hero (homepage composition + HeroStack)" [level=2] [ref=f203e248]
+        - paragraph [ref=f203e249]: src/pages/index.astro (hero Block) · src/components/HeroStack.astro
+        - paragraph [ref=f203e250]: Homepage hero is inline Block markup (display + lead). HeroStack = stacked project images (poses). ScatterWorks is the interactive settle — not duplicated here.
+      - generic [ref=f203e253]:
+        - generic [ref=f203e254]:
+          - heading "Hey there, I'm Kate 👋🏻 Product designer for 12+ years" [level=2] [ref=f203e255]:
+            - generic [ref=f203e256]: Hey there, I'm Kate 👋🏻
+            - generic [ref=f203e257]: Product designer for 12+ years
+          - paragraph [ref=f203e258]: Compact hero sample — same type roles as the homepage opener.
+        - generic [ref=f203e259]:
+          - img "Leapsome" [ref=f203e261]
+          - img "Yandex Services" [ref=f203e263]
+          - img "Mera Performance" [ref=f203e265]
+    - generic [ref=f203e266]:
+      - generic [ref=f203e267]:
+        - heading "Button" [level=2] [ref=f203e268]
+        - paragraph [ref=f203e269]: src/components/ui/button.tsx
+        - paragraph [ref=f203e270]: "variant: default|outline|secondary|ghost|soft|menu|link · size: default|sm|lg|icon. Prefer buttonVariants() on <a> for SSR links."
+      - generic [ref=f203e272]:
+        - button "Primary" [ref=f203e273]
+        - button "Outline" [ref=f203e274]
+        - button "Secondary" [ref=f203e275]
+        - button "Soft" [ref=f203e276]
+        - button "Ghost" [ref=f203e277]
+        - button "Menu" [ref=f203e278]
+        - button "Link" [ref=f203e279]
+        - button "Small" [ref=f203e280]
+        - button "Large" [ref=f203e281]
+        - link "Anchor + outline" [ref=f203e282] [cursor=pointer]:
+          - /url: "#buttons"
+    - generic [ref=f203e283]:
+      - generic [ref=f203e284]:
+        - heading "ProjectCard" [level=2] [ref=f203e285]
+        - paragraph [ref=f203e286]: src/components/ProjectCard.astro
+        - paragraph [ref=f203e287]: caption top|bottom (work) · stack copy-first|media-first (pet) · hover media|card · nda · description
+      - generic [ref=f203e289]:
+        - generic [ref=f203e290]:
+          - paragraph [ref=f203e291]: work · caption="bottom"
+          - link [ref=f203e292] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f203e293]:
+              - img "Leapsome" [ref=f203e294]
+              - generic: NDA
+              - generic:
+                - paragraph: Jan 23–Jun 24 · Web App · HRIS
+                - heading "Leapsome" [level=3]
+        - generic [ref=f203e295]:
+          - paragraph [ref=f203e296]: work · caption="top"
+          - link [ref=f203e297] [cursor=pointer]:
+            - /url: "#work"
+            - generic [ref=f203e298]:
+              - img "Yandex Services" [ref=f203e299]
+              - generic: NDA
+              - generic:
+                - paragraph: Mar 21–Jul 22 · Web & Mobile · On-demand
+                - heading "Yandex Services" [level=3]
+        - generic [ref=f203e300]:
+          - paragraph [ref=f203e301]: pet · stack="copy-first" · hover="card"
+          - link [ref=f203e303] [cursor=pointer]:
+            - /url: https://github.com/ek-so
+            - generic [ref=f203e305]:
+              - generic:
+                - heading "AI sketch companion" [level=3]
+                - paragraph: A lightweight prototype for turning rough sketches into structured UI flows with AI.
+              - img "AI sketch companion" [ref=f203e308]
+        - generic [ref=f203e309]:
+          - paragraph [ref=f203e310]: pet · stack="media-first" · hover="card"
+          - link [ref=f203e312] [cursor=pointer]:
+            - /url: https://www.figma.com/@ekso
+            - generic [ref=f203e314]:
+              - generic:
+                - heading "Weekend UI experiments" [level=3]
+                - paragraph: Small Figma explorations testing layout systems, motion, and interaction patterns.
+              - img "Weekend UI experiments" [ref=f203e317]
+    - generic [ref=f203e318]:
+      - generic [ref=f203e319]:
+        - heading "Pet projects grid" [level=2] [ref=f203e320]
+        - paragraph [ref=f203e321]: src/pages/index.astro (#pet-projects Block)
+        - paragraph [ref=f203e322]: 3-col grid · border-r between cells · markStops [1/3,2/3] · ProjectCard stack checkerboard
+      - generic [ref=f203e326]:
+        - link [ref=f203e328] [cursor=pointer]:
+          - /url: https://github.com/ek-so
+          - generic [ref=f203e330]:
+            - generic:
+              - heading "AI sketch companion" [level=3]
+              - paragraph: A lightweight prototype for turning rough sketches into structured UI flows with AI.
+            - img "AI sketch companion" [ref=f203e333]
+        - link [ref=f203e335] [cursor=pointer]:
+          - /url: https://www.figma.com/@ekso
+          - generic [ref=f203e337]:
+            - generic:
+              - heading "Weekend UI experiments" [level=3]
+              - paragraph: Small Figma explorations testing layout systems, motion, and interaction patterns.
+            - img "Weekend UI experiments" [ref=f203e340]
+        - link [ref=f203e342] [cursor=pointer]:
+          - /url: https://dribbble.com/ekso
+          - generic [ref=f203e344]:
+            - generic:
+              - heading "Craft & motion studies" [level=3]
+              - paragraph: Personal motion and craft studies — short loops exploring timing, weight, and detail.
+            - img "Craft & motion studies" [ref=f203e347]
+    - generic [ref=f203e348]:
+      - generic [ref=f203e349]:
+        - heading "Reviews (ReviewsStories)" [level=2] [ref=f203e350]
+        - paragraph [ref=f203e351]: src/components/ReviewsStories.tsx
+        - paragraph [ref=f203e352]: reviews[] · client:visible — numbered switcher + centered quote
+      - generic [ref=f203e358]:
+        - tablist "Reviews" [ref=f203e359]:
+          - tab "Show review 01" [selected] [ref=f203e360]: "01"
+          - generic [ref=f203e361]: "|"
+          - tab "Show review 02" [ref=f203e362]: "02"
+          - generic [ref=f203e363]: "|"
+          - tab "Show review 03" [ref=f203e364]: "03"
+          - generic [ref=f203e365]: "|"
+          - link "more" [ref=f203e366] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/ekso/details/recommendations/
+        - figure [ref=f203e367]:
+          - blockquote [ref=f203e368]: Kate is an exceptionally passionate and consistently demonstrating a keen focus on delighting users through thorough UX research and the creation of intuitive UI and user experiences. Her commitment to excellence is evident in the multiple initiatives she has led and driven including design system and feature designs which result in substantial improvements to platform navigation and overall user experience.
+          - generic [ref=f203e370]:
+            - paragraph [ref=f203e371]: Head of Product
+            - paragraph [ref=f203e372]: Leapsome
+    - generic [ref=f203e373]:
+      - generic [ref=f203e374]:
+        - heading "Kind words grid block" [level=2] [ref=f203e375]
+        - paragraph [ref=f203e376]: src/pages/index.astro (#thoughts)
+        - paragraph [ref=f203e377]: "Block h-[560px] (10×56 cells) · bg-grid · rails={false} · marks={false} · centered eyebrow + text-title"
+      - generic [ref=f203e381]:
+        - paragraph [ref=f203e382]: Reviews
+        - heading "Kind words from my colleagues" [level=2] [ref=f203e383]
+    - generic [ref=f203e384]:
+      - generic [ref=f203e385]:
+        - heading "Experience timeline" [level=2] [ref=f203e386]
+        - paragraph [ref=f203e387]: src/components/Experience.tsx
+        - paragraph [ref=f203e388]: items · eyebrow · title · client:visible — 12-col scroll-fill (header 5 / entries 7)
+      - generic [ref=f203e394]:
+        - generic [ref=f203e395]:
+          - paragraph [ref=f203e396]: Experience
+          - heading "Where I've worked" [level=2] [ref=f203e397]
+        - list [ref=f203e398]:
+          - listitem [ref=f203e399]:
+            - paragraph [ref=f203e401]: 2011–2014
+            - heading [level=3] [ref=f203e402]:
+              - link "Freelance" [ref=f203e403] [cursor=pointer]:
+                - /url: "#"
+            - paragraph [ref=f203e404]: Graphic Designer, Freelancer
+            - paragraph [ref=f203e405]: Diverse range of clients, including travel agencies, food retail businesses, online shops, and more.
+          - listitem [ref=f203e406]:
+            - paragraph [ref=f203e408]: 2015–2017
+            - heading [level=3] [ref=f203e409]:
+              - link "TBWA" [ref=f203e410] [cursor=pointer]:
+                - /url: https://tbwa.com/
+            - paragraph [ref=f203e411]: Digital Designer
+            - paragraph [ref=f203e412]: Global advertising agency with offices in Asia Pacific, Europe, North America, and other regions.
+          - listitem [ref=f203e413]:
+            - paragraph [ref=f203e415]: 2017–2018
+            - heading [level=3] [ref=f203e416]:
+              - link "Sber" [ref=f203e417] [cursor=pointer]:
+                - /url: https://www.sberbank.com/about
+            - paragraph [ref=f203e418]: Product Designer
+            - paragraph [ref=f203e419]: The largest bank in Russia, with over 70 million MAU on its mobile app alone at the time I worked there.
+          - listitem [ref=f203e420]:
+            - paragraph [ref=f203e422]: 2018–2021
+            - heading [level=3] [ref=f203e423]:
+              - link "Redmadrobot" [ref=f203e424] [cursor=pointer]:
+                - /url: https://www.redmadrobot.com/
+            - paragraph [ref=f203e425]: Senior UX/UI designer
+            - paragraph [ref=f203e426]: Design agency offering full-cycle mobile and web development for major clients like Beeline, Otkritie Bank, AlfaStrakhovanie etc.
+          - listitem [ref=f203e427]:
+            - paragraph [ref=f203e429]: 2021–2022
+            - heading [level=3] [ref=f203e430]:
+              - link "Yandex" [ref=f203e431] [cursor=pointer]:
+                - /url: https://yandex.com/
+            - paragraph [ref=f203e432]: Senior Product Designer
+            - paragraph [ref=f203e433]: Russia’s largest search engine, along with on-demand delivery, media streaming, navigation, cloud services, and more.
+          - listitem [ref=f203e434]:
+            - paragraph [ref=f203e436]: 2023–2024
+            - heading [level=3] [ref=f203e437]:
+              - link "Leapsome" [ref=f203e438] [cursor=pointer]:
+                - /url: https://www.leapsome.com/
+            - paragraph [ref=f203e439]: Senior Product Designer, Founding Designer
+            - paragraph [ref=f203e440]: All-in-one HR platform for performance management, employee engagement, OKRs, payroll, and learning.
+          - listitem [ref=f203e441]:
+            - paragraph [ref=f203e443]: Since 2024
+            - heading [level=3] [ref=f203e444]:
+              - link "Elastic" [ref=f203e445] [cursor=pointer]:
+                - /url: https://www.elastic.co/
+            - paragraph [ref=f203e446]: Senior Product Designer
+            - paragraph [ref=f203e447]: Search AI Platform to store, analyze, and protect data with powerful solutions for Search, Observability, and Security.
+    - generic [ref=f203e448]:
+      - generic [ref=f203e449]:
+        - heading "ServiceTags" [level=2] [ref=f203e450]
+        - paragraph [ref=f203e451]: src/components/ServiceTags.astro
+        - paragraph [ref=f203e452]: Block rails+marks · bg-surface · marquee of services from home.ts
+      - generic "Skills and tools" [ref=f203e455]:
+        - generic [ref=f203e456]:
+          - generic [ref=f203e457]: Figma
+          - generic [ref=f203e458]: Framer
+          - generic [ref=f203e459]: Webflow
+          - generic [ref=f203e460]: Rive
+          - generic [ref=f203e461]: Blender
+          - generic [ref=f203e462]: ChatGPT
+          - generic [ref=f203e463]: Claude
+          - generic [ref=f203e464]: Framer Development
+          - generic [ref=f203e465]: Brand Design
+          - generic [ref=f203e466]: Web Apps
+          - generic [ref=f203e467]: Landing Pages
+          - generic [ref=f203e468]: Motion Graphics
+          - generic [ref=f203e469]: 3D Design
+          - generic [ref=f203e470]: UX / UI Consultation
+          - generic [ref=f203e471]: Figma
+          - generic [ref=f203e472]: Framer
+          - generic [ref=f203e473]: Webflow
+          - generic [ref=f203e474]: Rive
+          - generic [ref=f203e475]: Blender
+          - generic [ref=f203e476]: ChatGPT
+          - generic [ref=f203e477]: Claude
+          - generic [ref=f203e478]: Framer Development
+          - generic [ref=f203e479]: Brand Design
+          - generic [ref=f203e480]: Web Apps
+          - generic [ref=f203e481]: Landing Pages
+          - generic [ref=f203e482]: Motion Graphics
+          - generic [ref=f203e483]: 3D Design
+          - generic [ref=f203e484]: UX / UI Consultation
+    - generic [ref=f203e485]:
+      - generic [ref=f203e486]:
+        - heading "SocialProof" [level=2] [ref=f203e487]
+        - paragraph [ref=f203e488]: src/components/SocialProof.astro
+        - paragraph [ref=f203e489]: Band with avatars + logo strip · site.clientsLabel
+      - generic [ref=f203e492]:
+        - paragraph [ref=f203e495]: 99+ Happy clients
+        - generic [ref=f203e496]:
+          - generic [ref=f203e497]: Luminary
+          - generic [ref=f203e498]: 45 Degrees
+          - generic [ref=f203e499]: Codecraft
+          - generic [ref=f203e500]: Frequencii
+          - generic [ref=f203e501]: Vortex
+    - generic [ref=f203e502]:
+      - generic [ref=f203e503]:
+        - heading "ContactHeadline (rotating word)" [level=2] [ref=f203e504]
+        - paragraph [ref=f203e505]: src/components/ContactHeadline.tsx
+        - paragraph [ref=f203e506]: client:visible · WORDS rotation · strut imagine · className
+      - heading "Let's design incredible things together" [level=2] [ref=f203e511]:
+        - generic [ref=f203e512]:
+          - text: Let's
+          - generic [ref=f203e513]: design
+        - generic [ref=f203e515]: incredible things together
+        - generic: design
+        - generic: craft
+        - generic: build
+        - generic: imagine
+        - generic: plan
+        - generic: ship
+        - generic: shape
+        - generic: make
+        - generic: launch
+        - generic: invent
+    - generic [ref=f203e516]:
+      - generic [ref=f203e517]:
+        - heading "FooterWordmark" [level=2] [ref=f203e518]
+        - paragraph [ref=f203e519]: src/components/FooterWordmark.tsx
+        - paragraph [ref=f203e520]: client:visible · ink-fit · TEXT_FADE · blur overlays · CROP_NUDGE — needs dark footer + overflow clip
+      - generic [ref=f203e526]:
+        - generic: Kate Sosedova
+        - paragraph: Kate Sosedova
+        - generic:
+          - paragraph: Kate Sosedova
+        - generic:
+          - paragraph: Kate Sosedova
+        - generic:
+          - paragraph: Kate Sosedova

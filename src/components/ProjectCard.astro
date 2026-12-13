@@ -165,11 +165,11 @@ const workBadgePos =
 
         <div
           class={cn(
-            "project-card-caption absolute inset-x-0 z-10 px-5 py-4",
+            "project-card-caption absolute inset-x-0 z-10 flex flex-col gap-1 px-5 py-4",
             caption === "top" ? "top-0" : "bottom-0",
           )}
         >
-          <p class="text-description text-muted">{meta}</p>
+          <p class="truncate text-description text-muted">{meta}</p>
           <h3 class="text-h4 text-primary">
             {title}
           </h3>

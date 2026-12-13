@@ -26,11 +26,11 @@ const SETTLE_AT = 0.82;
 /** After this fly progress, hero hover/click hands off. */
 const INTERACTIVE_UNTIL = 0.18;
 
-/** Rest cluster — overlapping. */
+/** Rest cluster — overlapping, left/right tucked in toward center. */
 const SCATTER = [
-  { x: -72, y: 18, rotate: -10, z: 1 },
+  { x: -56, y: 18, rotate: -10, z: 1 },
   { x: 4, y: 0, rotate: 3, z: 3 },
-  { x: 78, y: 22, rotate: 9, z: 2 },
+  { x: 62, y: 22, rotate: 9, z: 2 },
 ] as const;
 
 /** Overscroll squeezes the cluster tighter. */
@@ -56,10 +56,6 @@ function clamp(value: number, min = 0, max = 1): number {
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
-}
-
-function easeOutCubic(t: number): number {
-  return 1 - Math.pow(1 - t, 3);
 }
 
 /**
@@ -99,6 +95,11 @@ export function ScatterWorks({
 
     let frame = 0;
 
+    function scrollTop() {
+      // Safari overscroll can report negative scrollY; treat as 0.
+      return Math.max(0, window.scrollY);
+    }
+
     function measure() {
       const origin = document.querySelector(originSelector);
       const slots = Array.from(
@@ -110,11 +111,16 @@ export function ScatterWorks({
       const originRect = origin.getBoundingClientRect();
       const firstSlot = slots[0].getBoundingClientRect();
       const viewportH = window.innerHeight;
+      const y = scrollTop();
 
-      // Settle a bit earlier — lock in while the grid is still lower on screen.
-      const t = reduceMotion
-        ? 1
-        : clamp((viewportH * 1.05 - firstSlot.top) / (viewportH * 0.45));
+      // Slot-based fly. At the true page top, always rest (t = 0): the grid
+      // can already sit inside the old window, so slot math never reached 0
+      // and fast flicks looked stuck mid-fan.
+      const slotT = clamp(
+        (viewportH * 1.05 - firstSlot.top) / (viewportH * 0.45),
+      );
+      const release = clamp(y / Math.max(48, viewportH * 0.12));
+      const t = reduceMotion ? 1 : slotT * release;
 
       const settled = t >= SETTLE_AT;
       const interactive = !settled && t < INTERACTIVE_UNTIL;
@@ -124,8 +130,10 @@ export function ScatterWorks({
       const originX = originRect.left + originRect.width / 2;
       const originY = originRect.top + originRect.height / 2;
 
-      const gather = easeOutCubic(getPagePull());
+      // Follow page pull 1:1 — extra easing lagged the spring home.
+      const gather = getPagePull();
       const bounceUp = gather * 20;
+      // Hover lives on CSS vars so pull/scroll measure cannot zero it.
       const spread = interactive ? hoverAmount.current : 0;
 
       items.forEach((_, index) => {
@@ -146,24 +154,26 @@ export function ScatterWorks({
         const gatheredY = lerp(scatter.y, gathered.y, gather) - bounceUp;
         const gatheredR = lerp(scatter.rotate, gathered.rotate, gather);
 
-        const sx = lerp(gatheredX, hover.x, spread);
-        const sy = lerp(gatheredY, hover.y - bounceUp * 0.35, spread);
-        const sRotate = lerp(gatheredR, hover.rotate, spread);
-
-        const left = lerp(originX + sx - SQUARE / 2, slotRect.left, t);
-        const top = lerp(originY + sy - SQUARE / 2, slotRect.top, t);
+        const left = lerp(originX + gatheredX - SQUARE / 2, slotRect.left, t);
+        const top = lerp(originY + gatheredY - SQUARE / 2, slotRect.top, t);
         const width = lerp(SQUARE, slotRect.width, t);
         const height = lerp(SQUARE, slotRect.height, t);
-        const rotate = lerp(sRotate, 0, t);
+        const rotate = lerp(gatheredR, 0, t);
         const radius = lerp(22, 32, t);
         const pad = lerp(PAD_START, PAD_END, t);
         const innerRadius = Math.max(0, radius - pad);
+
+        card.style.setProperty("--hover-x", `${(hover.x - scatter.x) * spread}px`);
+        card.style.setProperty("--hover-y", `${(hover.y - scatter.y) * spread}px`);
+        card.style.setProperty("--hover-r", `${(hover.rotate - scatter.rotate) * spread}deg`);
+        card.style.setProperty("--fly-rotate", `${rotate}deg`);
 
         card.style.left = `${left - parentLeft}px`;
         card.style.top = `${top - parentTop}px`;
         card.style.width = `${width}px`;
         card.style.height = `${height}px`;
-        card.style.transform = `rotate(${rotate}deg)`;
+        card.style.transform =
+          "translate3d(var(--hover-x, 0px), var(--hover-y, 0px), 0) rotate(calc(var(--fly-rotate, 0deg) + var(--hover-r, 0deg)))";
         card.style.borderRadius = `${radius}px`;
         card.style.padding = `${pad}px`;
         card.style.zIndex = settled ? "0" : String(20 + scatter.z);
@@ -173,7 +183,7 @@ export function ScatterWorks({
         card.style.cursor = interactive ? "pointer" : "default";
         card.setAttribute("aria-hidden", settled ? "true" : "false");
 
-        const media = card.firstElementChild as HTMLElement | null;
+        const media = card.querySelector<HTMLElement>("[data-scatter-media]");
         if (media) media.style.borderRadius = `${innerRadius}px`;
 
         const real = slot.querySelector<HTMLElement>("a");
@@ -188,7 +198,11 @@ export function ScatterWorks({
 
     function onScrollOrResize() {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
+      frame = requestAnimationFrame(() => {
+        measure();
+        // Second frame catches layout after bounce / elastic transform clear.
+        frame = requestAnimationFrame(measure);
+      });
     }
 
     measure();
@@ -198,7 +212,10 @@ export function ScatterWorks({
     });
 
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("scrollend", onScrollOrResize);
     window.addEventListener("resize", onScrollOrResize);
+    window.visualViewport?.addEventListener("scroll", onScrollOrResize);
+    window.visualViewport?.addEventListener("resize", onScrollOrResize);
 
     const slotsRoot = document.getElementById("work");
     const observer =
@@ -207,21 +224,33 @@ export function ScatterWorks({
         : null;
     if (slotsRoot) observer?.observe(slotsRoot);
 
-    // Re-measure whenever ElasticPage updates overscroll pull.
-    const unsubscribePull = subscribePagePull(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    });
+    // Same frame as ElasticPage so cards spring with the page, not a tick later.
+    const unsubscribePull = subscribePagePull(measure);
 
     return () => {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(hoverFrame.current);
       window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("scrollend", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
+      window.visualViewport?.removeEventListener("scroll", onScrollOrResize);
+      window.visualViewport?.removeEventListener("resize", onScrollOrResize);
       observer?.disconnect();
       unsubscribePull();
     };
   }, [mounted, items, originSelector, slotSelector]);
+
+  function writeHoverVars(amount: number) {
+    items.forEach((_, index) => {
+      const card = cardRefs.current[index];
+      if (!card) return;
+      const scatter = SCATTER[index] ?? SCATTER[0];
+      const hover = SCATTER_HOVER[index] ?? SCATTER_HOVER[0];
+      card.style.setProperty("--hover-x", `${(hover.x - scatter.x) * amount}px`);
+      card.style.setProperty("--hover-y", `${(hover.y - scatter.y) * amount}px`);
+      card.style.setProperty("--hover-r", `${(hover.rotate - scatter.rotate) * amount}deg`);
+    });
+  }
 
   function animateHover() {
     cancelAnimationFrame(hoverFrame.current);
@@ -231,11 +260,11 @@ export function ScatterWorks({
         (hoverTarget.current - hoverAmount.current) * 0.18;
       if (Math.abs(hoverTarget.current - next) < 0.01) {
         hoverAmount.current = hoverTarget.current;
-        measureRef.current();
+        writeHoverVars(hoverAmount.current);
         return;
       }
       hoverAmount.current = next;
-      measureRef.current();
+      writeHoverVars(hoverAmount.current);
       hoverFrame.current = requestAnimationFrame(step);
     };
     hoverFrame.current = requestAnimationFrame(step);
@@ -294,7 +323,10 @@ export function ScatterWorks({
               willChange: "left, top, width, height, transform, padding, box-shadow",
             }}
           >
-            <div className="relative size-full min-h-0 overflow-hidden">
+            <div
+              data-scatter-media
+              className="relative size-full min-h-0 overflow-hidden"
+            >
               {project.image ? (
                 <img
                   src={project.image}

@@ -9,7 +9,6 @@ export function getPagePull(): number {
 
 export function setPagePull(next: number): void {
   const value = Math.min(1, Math.max(0, next));
-  // Always notify — ElasticPage may re-apply the same pull while holding.
   const changed = value !== pull;
   pull = value;
   if (changed) {

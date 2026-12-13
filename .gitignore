@@ -19,3 +19,7 @@ pnpm-debug.log*
 
 # macOS
 .DS_Store
+
+# Playwright / agent screenshots and logs — never commit
+.playwright-mcp/
+/*.png

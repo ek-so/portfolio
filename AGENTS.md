@@ -82,6 +82,9 @@ Import with the `@/` alias (`@/components/ui/button`), not long relative paths.
 
 ## Rules
 
+### Git
+- Never commit or merge Playwright output: `.playwright-mcp/` logs/snapshots and screenshot PNGs in the repo root (both gitignored). Save test screenshots outside the repo (e.g. `/tmp`).
+
 ### Scope
 - Build only what was asked. No extra pages, features, config or dependencies "for later".
 - State assumptions. If something is unclear, ask.

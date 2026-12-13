@@ -36,9 +36,13 @@
   /* Hero + section intros; case-study intros */
   --text-lead: var(--size-lead);
   --text-lead--line-height: 1.625;
-  /* Experience entries, card descriptions, SocialProof logos; ~1rem under lead */
+  /* Experience entries, card descriptions; ~1rem under lead */
   --text-body: var(--size-body);
   --text-body--line-height: 1.5;
+  /* SocialProof strip — same size/lh as Body, weight 500 */
+  --text-body-bold: var(--size-body);
+  --text-body-bold--line-height: 1.5;
+  --text-body-bold--font-weight: 500;
 
   --shadow-soft: var(--elevation-soft);
   --shadow-float: var(--elevation-float);
@@ -106,7 +110,7 @@
   --size-h4: clamp(1rem, 0.96rem + 0.35vw, 1.125rem);
   /* Matches former hero `text-lg`; slightly smaller on narrow viewports */
   --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
-  /* Body — card descriptions; ~logo wordmark size, under lead */
+  /* Body / Body Bold — card descriptions + SocialProof strip; under lead */
   --size-body: 1rem;
 
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);

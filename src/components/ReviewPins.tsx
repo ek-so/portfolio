@@ -196,7 +196,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                         <XIcon className="size-3.5" strokeWidth={2.25} />
                       </button>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground">
+                    <p className="text-description mt-2 text-foreground">
                       {review.body}
                     </p>
                   </div>

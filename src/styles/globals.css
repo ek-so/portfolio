@@ -26,7 +26,7 @@
   --text-title: var(--size-title);
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.03em;
-  /* Intros, work/project descriptions, future case-study body */
+  /* Hero + section intros/subheaders, work descriptions, case-study body */
   --text-lead: var(--size-lead);
   --text-lead--line-height: 1.625;
 

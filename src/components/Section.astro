@@ -7,6 +7,8 @@ interface Props {
   id?: string;
   eyebrow?: string;
   title?: string;
+  /** Intro under the title — same `text-lead` token as the hero. */
+  description?: string;
   actionHref?: string;
   actionLabel?: string;
   /** Soft grid background for this block only. */
@@ -27,6 +29,7 @@ const {
   id,
   eyebrow,
   title,
+  description,
   actionHref,
   actionLabel,
   grid = false,
@@ -50,7 +53,7 @@ const {
 >
   <Container>
     {
-      (eyebrow || title || actionLabel) && (
+      (eyebrow || title || description || actionLabel) && (
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
           <div class="min-w-0 flex-1 space-y-3">
             {eyebrow && (
@@ -62,6 +65,11 @@ const {
               <h2 class="text-display text-foreground text-pretty">
                 {title}
               </h2>
+            )}
+            {description && (
+              <p class="text-lead max-w-2xl text-muted-foreground">
+                {description}
+              </p>
             )}
           </div>
           {actionHref && actionLabel && (

@@ -176,7 +176,7 @@ const typeSamples = [
     className: "text-title",
     spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium · −0.03em",
     kind: "token",
-    note: "text-title — Kind words heading",
+    note: "text-title — next step below hero display (Kind words heading)",
     sample: "Kind words from my colleagues",
   },
   {
@@ -184,7 +184,7 @@ const typeSamples = [
     className: "text-lead",
     spec: "clamp(1rem…1.125rem) · lh 1.625 · regular",
     kind: "token",
-    note: "text-lead — hero intro, work/project descriptions, case study body",
+    note: "text-lead — hero + section intros/subheaders, Experience copy, work/pet descriptions, case study body",
     sample: "I started in an agency, then moved into product.",
   },
   {
@@ -232,19 +232,11 @@ const typeSamples = [
     sample: "Luminary",
   },
   {
-    name: "Body / description",
-    className: "text-sm leading-relaxed md:text-base",
-    spec: "0.875rem → md 1rem · lh relaxed",
-    kind: "one-off",
-    note: "Experience entry copy (work/pet body uses text-lead)",
-    sample: "Diverse range of clients across travel and retail.",
-  },
-  {
     name: "UI / nav / button",
     className: "text-sm font-medium",
     spec: "0.875rem · medium",
     kind: "one-off",
-    note: "buttonVariants default, nav, author, SocialProof, tags",
+    note: "buttonVariants default, nav, author name, ServiceTags",
     sample: "Download CV",
   },
   {
@@ -638,7 +630,7 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-border pt-8">
         <h3 class="font-medium text-foreground">Section</h3>
         <p class="font-mono text-xs text-muted-foreground">
-          eyebrow · title · contentClass · rails · marks · grid
+          eyebrow · title · description (text-lead) · contentClass · rails · marks · grid
         </p>
         <Section
           rails={false}
@@ -646,6 +638,7 @@ const samplePet = petProjects[0]!;
           last
           eyebrow="Eyebrow"
           title="Section title"
+          description="Intro under the heading — same text-lead as the hero."
           class="!py-0"
         >
           <p class="text-sm text-muted-foreground">

@@ -613,3 +613,52 @@
   /* Nudge 1px up so the first grid rule doesn’t sit on the block’s top border. */
   background-position: center -1px;
 }
+
+/* Square dot paper on ::before so the fade mask never touches the block’s content.
+   `dots-fade` fades in towards the bottom edge (anchored there);
+   `dots-fade-out` starts full at the top edge and fades away, so the two
+   continue one grid across a shared border. */
+@utility dots-fade {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* 1.5px square dot in each tile's top-left corner. */
+    background-image: conic-gradient(
+      from 270deg at 1.5px 1.5px,
+      var(--ink-muted) 25%,
+      transparent 0
+    );
+    background-size: 12px 12px;
+    background-position: center bottom;
+    opacity: 0.5;
+    mask-image: linear-gradient(to bottom, transparent 30%, black 75%),
+      linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+@utility dots-fade-out {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: conic-gradient(
+      from 270deg at 1.5px 1.5px,
+      var(--ink-muted) 25%,
+      transparent 0
+    );
+    background-size: 12px 12px;
+    background-position: center top;
+    opacity: 0.3;
+    mask-image: linear-gradient(to bottom, black, transparent 360px),
+      linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    mask-composite: intersect;
+  }
+}

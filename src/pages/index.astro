@@ -255,8 +255,8 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    {/* Marks off on the bottom edge so the dark footer owns the shared GridSquares. */}
-    <Band marks={false} contentClass="flex justify-center">
+    {/* Owns the light GridSquares on the shared edge; z-[1] keeps their lower half above the dark footer. */}
+    <Band class="dots-fade z-[1]" contentClass="flex justify-center pb-56">
       <a
         href="#pet-projects"
         class={cn(buttonVariants({ variant: "outline", size: "default" }))}
@@ -266,28 +266,28 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Contacts + footer: dark band; rails + top/bottom marks (dark corners on shared top edge).
-         Overflow clip stays on the inner shell so GridSquares can sit on the top rule. -->
+    <!-- Contacts + footer: dark band; rails + bottom marks (the band above owns the shared top edge).
+         Overflow clip stays on the inner shell. -->
     <Block
       as="footer"
       id="contact"
       rails
       marks
-      markEdge="both"
+      markEdge="bottom"
       bottomBorder
       railTone="dark"
       background="bg-page"
-      class="dark scroll-mt-28 text-primary"
+      class="dark dots-fade-out scroll-mt-28 text-primary"
     >
       <div class="overflow-hidden">
         <Container class="footer-lift flex flex-col pt-16 md:pt-24">
           <p class="text-mono-caps mb-3 text-muted">Contacts</p>
           <ContactHeadline client:visible />
-          <div class="mt-16 md:mt-24">
+          <div class="mt-16 rounded-(--radius-2xl) bg-fill-basic p-8 shadow-card md:mt-24 md:p-10">
             <Contacts contacts={contacts} languages={languages} />
           </div>
           <p
-            class="text-description mt-16 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))] md:mt-24"
+            class="text-description mt-8 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))]"
           >
             ❤️ Made with love in 2027 by me and agents
           </p>

@@ -14,7 +14,7 @@ import { Experience } from "@/components/Experience";
 import { ScatterWorks } from "@/components/ScatterWorks";
 import { ElasticPage } from "@/components/ElasticPage";
 import { ContactHeadline } from "@/components/ContactHeadline";
-import { FooterWordmark } from "@/components/FooterWordmark";
+import { Handwriting } from "@/components/Handwriting";
 import { ReviewPins } from "@/components/ReviewPins";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -176,9 +176,12 @@ const projectLayouts = [
             >
               Reviews
             </p>
-            <h2 class="text-h2 text-primary">
-              Kind words from my colleagues
-            </h2>
+            <Handwriting
+              client:visible
+              as="h2"
+              text="Kind words from my colleagues"
+              className="text-[calc(var(--size-h2)*1.4)] text-primary"
+            />
           </div>
           <a
             href={reviewsMoreHref}
@@ -291,9 +294,13 @@ const projectLayouts = [
           >
             ❤️ Made with love in 2027 by me and agents
           </p>
-          {/* Extra space below credit (prior mt-24 + ~16–24px); no divider */}
-          <div class="mt-28 md:mt-[7.5rem]">
-            <FooterWordmark client:visible />
+          {/* Negative bottom margin sinks the name past the footer edge so it's cropped. */}
+          <div class="mt-2">
+            <Handwriting
+              client:visible
+              text="Kate Sosedova"
+              className="-mb-[0.35em] text-[clamp(4rem,11vw,9rem)] text-primary"
+            />
           </div>
         </Container>
       </div>

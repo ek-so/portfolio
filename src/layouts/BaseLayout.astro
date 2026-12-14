@@ -1,5 +1,6 @@
 ---
 import "@/styles/globals.css";
+import BottomBlur from "@/components/BottomBlur.astro";
 import PageFrame from "@/components/PageFrame.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import { NatureSound } from "@/components/NatureSound";
@@ -42,6 +43,7 @@ const { title, description, width = "landing" } = Astro.props;
       <SiteHeader slot="header" />
       <slot />
     </PageFrame>
+    <BottomBlur />
     <NatureSound client:idle />
   </body>
 </html>

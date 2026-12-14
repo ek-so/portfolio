@@ -1,0 +1,23 @@
+---
+/*
+  Fixed progressive blur along the bottom of the viewport: stacked
+  backdrop-filter layers, each masked to a band, stronger towards the edge.
+*/
+const layers = [
+  { blur: 1, mask: "linear-gradient(to bottom, transparent 0%, #000 25%, #000 50%, transparent 75%)" },
+  { blur: 2, mask: "linear-gradient(to bottom, transparent 25%, #000 50%, #000 75%, transparent 100%)" },
+  { blur: 4, mask: "linear-gradient(to bottom, transparent 50%, #000 75%, #000 100%)" },
+  { blur: 8, mask: "linear-gradient(to bottom, transparent 75%, #000 100%)" },
+];
+---
+
+<div aria-hidden="true" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24">
+  {
+    layers.map(({ blur, mask }) => (
+      <div
+        class="absolute inset-0"
+        style={`backdrop-filter: blur(${blur}px); -webkit-backdrop-filter: blur(${blur}px); mask-image: ${mask}; -webkit-mask-image: ${mask};`}
+      />
+    ))
+  }
+</div>

@@ -9,6 +9,7 @@ Personal portfolio and case studies.
 | Site framework | [Astro 7](https://docs.astro.build) | Pages, layouts, Markdown/MDX content collections, zero JS by default |
 | Interactive UI | [React 19](https://react.dev) + TypeScript | Islands for anything interactive (`client:*` directives) |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com) + [shadcn/ui](https://ui.shadcn.com) | Utility classes, design tokens as CSS variables, components we own |
+| Handwriting | [Tegaki](https://tegaki.ink) | Kind words heading and footer name written stroke by stroke (bundled Caveat font) |
 | Content | Astro content collections + MDX | Case studies as files in the repo, images next to them |
 | Hosting | [Vercel](https://vercel.com) via `@astrojs/vercel` | Static by default, on-demand routes when needed |
 

@@ -64,7 +64,9 @@ Compose pages from these instead of one-off markup:
 | NatureSound | `NatureSound.tsx` | Plays the loop picked in the Sound menu (Berlin weather → rain / wind / birds from live Berlin weather; or birds / waterfall / ocean / melody; `public/sounds/`), in BaseLayout (`client:idle`) |
 | WaveHand | `WaveHand.astro` | 👋🏻 that waves 3× each time it scrolls into view (tiny inline script) |
 | ContactHeadline | `ContactHeadline.tsx` | Contact CTA with rotating verb (`client:visible`) |
-| FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (`client:visible`) |
+| BottomBlur | `BottomBlur.astro` | Fixed progressive backdrop blur along the viewport bottom (in BaseLayout, no JS) |
+| Handwriting | `Handwriting.tsx` | Text hand-written stroke by stroke by Tegaki (Caveat): Kind words heading + footer name (`client:visible`) |
+| FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (components page only) |
 | Button / Card / Popover | `components/ui/` | shadcn primitives, pill + soft-shadow styled (Popover: `bg-page` + `shadow-card`, options `rounded-md`) |
 | Icons | `lucide-react` | Lucide only — use `*Icon` exports |
 

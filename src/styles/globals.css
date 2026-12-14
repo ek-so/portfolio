@@ -263,8 +263,8 @@
   }
 }
 
-/* Bottom overscroll: footer content rises; FooterWordmark offsets its blur
-   masks by the same --footer-lift so the blur band stays put on screen. */
+/* Bottom overscroll: footer content rises by --footer-lift (FooterWordmark,
+   where used, offsets its blur masks by the same amount so the blur stays put). */
 @property --footer-lift {
   syntax: "<length>";
   inherits: true;

@@ -1,6 +1,9 @@
 import * as React from "react";
-import { SlidersHorizontalIcon, XIcon } from "lucide-react";
+import { ChevronsLeftIcon, ChevronsRightIcon } from "lucide-react";
+import { useBerlinTime } from "@/components/BerlinClock";
 import { SiteSettings } from "@/components/SiteSettings";
+import { SpinningGlobe } from "@/components/SpinningGlobe";
+import { site } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -42,10 +45,11 @@ function useBerlinStripVisible(): {
   return { stripVisible, reduceMotion };
 }
 
-/** Sliders control beside the logo → expands to icon Mode/Sound + close. */
+/** After the logo once the Berlin strip scrolls away: ⋯ → Berlin (time) + icon Mode/Sound + close. */
 export function HeaderSettings({ className }: { className?: string }) {
   const { stripVisible, reduceMotion } = useBerlinStripVisible();
   const [open, setOpen] = React.useState(false);
+  const time = useBerlinTime();
   const show = !stripVisible;
 
   React.useEffect(() => {
@@ -70,13 +74,19 @@ export function HeaderSettings({ className }: { className?: string }) {
       )}
       aria-hidden={!show}
     >
-      <span className="mr-2 h-5 w-px shrink-0 bg-outline-hover" aria-hidden="true" />
       {open ? (
         <div
           className="settings-reveal flex items-center gap-1"
           role="group"
           aria-label="Site settings"
         >
+          <span
+            data-reveal=""
+            className="mr-1 inline-flex h-10 items-center gap-2 px-2 whitespace-nowrap text-description-accent text-subtle"
+          >
+            <SpinningGlobe />
+            {time ? `${site.locationLabel} (${time})` : site.locationLabel}
+          </span>
           <SiteSettings variant="icons" />
           <Button
             type="button"
@@ -85,7 +95,7 @@ export function HeaderSettings({ className }: { className?: string }) {
             aria-label="Close settings"
             onClick={() => setOpen(false)}
           >
-            <XIcon className="size-4" strokeWidth={2.25} aria-hidden />
+            <ChevronsLeftIcon className="size-4" strokeWidth={2.25} aria-hidden />
           </Button>
         </div>
       ) : (
@@ -93,12 +103,13 @@ export function HeaderSettings({ className }: { className?: string }) {
           type="button"
           variant="menu"
           size="icon"
-          aria-label="Open site settings"
+          aria-label="Open Berlin time and site settings"
           aria-expanded={false}
           tabIndex={show ? 0 : -1}
+          className="text-muted! hover:text-primary!"
           onClick={() => setOpen(true)}
         >
-          <SlidersHorizontalIcon
+          <ChevronsRightIcon
             className="size-4"
             strokeWidth={2.25}
             aria-hidden

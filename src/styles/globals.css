@@ -337,18 +337,23 @@
   line-height: 1;
 }
 
-/* Header settings — icons slide/fade in one after another when opened */
-.settings-reveal button {
+/* Header settings — Berlin, then icons slide/fade in one after another when opened */
+.settings-reveal button,
+.settings-reveal > [data-reveal] {
   animation: settings-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Mode + Sound sit in SiteSettings' wrapper; Close is a direct child. */
-.settings-reveal > :first-child > button:nth-child(2) {
+/* Berlin label first; Mode + Sound sit in SiteSettings' wrapper; Close is a direct child. */
+.settings-reveal > div > button:nth-child(1) {
   animation-delay: 50ms;
 }
 
-.settings-reveal > button {
+.settings-reveal > div > button:nth-child(2) {
   animation-delay: 100ms;
+}
+
+.settings-reveal > button {
+  animation-delay: 150ms;
 }
 
 @keyframes settings-reveal {
@@ -359,7 +364,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .settings-reveal button {
+  .settings-reveal button,
+  .settings-reveal > [data-reveal] {
     animation: none;
   }
 }

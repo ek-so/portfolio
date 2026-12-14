@@ -1,56 +1,13 @@
 import * as React from "react";
+import { BerlinClock } from "@/components/BerlinClock";
 import { SpinningGlobe } from "@/components/SpinningGlobe";
 import { site } from "@/config/site";
+import {
+  fetchBerlinWeather,
+  type BerlinWeather,
+  type WeatherKind,
+} from "@/lib/berlin-weather";
 import { cn } from "@/lib/utils";
-
-const BERLIN = { lat: 52.52, lon: 13.405 } as const;
-const OPEN_METEO = `https://api.open-meteo.com/v1/forecast?latitude=${BERLIN.lat}&longitude=${BERLIN.lon}&current=temperature_2m,weather_code`;
-
-type WeatherKind =
-  | "sun"
-  | "partly"
-  | "cloud"
-  | "rain"
-  | "snow"
-  | "storm"
-  | "fog";
-
-type WeatherState = {
-  tempC: number;
-  kind: WeatherKind;
-};
-
-function formatBerlinTime(now = new Date()): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Berlin",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(now);
-}
-
-function msUntilNextMinute(now = new Date()): number {
-  return 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds());
-}
-
-/** WMO Weather interpretation codes → simple icon kinds. */
-function kindFromWeatherCode(code: number): WeatherKind {
-  if (code === 0) return "sun";
-  if (code === 1 || code === 2) return "partly";
-  if (code === 3) return "cloud";
-  if (code === 45 || code === 48) return "fog";
-  if (
-    (code >= 51 && code <= 67) ||
-    (code >= 80 && code <= 82)
-  ) {
-    return "rain";
-  }
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
-    return "snow";
-  }
-  if (code >= 95 && code <= 99) return "storm";
-  return "cloud";
-}
 
 function weatherEmoji(kind: WeatherKind): string {
   switch (kind) {
@@ -75,13 +32,28 @@ function weatherEmoji(kind: WeatherKind): string {
   }
 }
 
-/** Clock-face emoji for "HH:MM", rounded to the nearest half hour (🕐…🕛, 🕜…🕧). */
-function clockEmoji(time: string): string {
-  const [hours = 0, minutes = 0] = time.split(":").map(Number);
-  const halfHours = Math.round((hours * 60 + minutes) / 30);
-  const hour12 = Math.floor(halfHours / 2) % 12 || 12;
-  const base = halfHours % 2 === 0 ? 0x1f550 : 0x1f55c;
-  return String.fromCodePoint(base + hour12 - 1);
+/** Short condition word shown after the temperature. */
+function weatherLabel(kind: WeatherKind): string {
+  switch (kind) {
+    case "sun":
+      return "Sunny";
+    case "partly":
+      return "Partly cloudy";
+    case "cloud":
+      return "Cloudy";
+    case "rain":
+      return "Rainy";
+    case "snow":
+      return "Snowy";
+    case "storm":
+      return "Stormy";
+    case "fog":
+      return "Foggy";
+    default: {
+      const _exhaustive: never = kind;
+      return _exhaustive;
+    }
+  }
 }
 
 /** Display-only status entry — menu text look, no button padding. */
@@ -94,94 +66,50 @@ type BerlinStatusProps = {
 };
 
 /**
- * Live Berlin clock + Open-Meteo weather as three menu-styled chips.
- * Time always shows; weather reserves space and hides content on fetch failure.
+ * Berlin location + live clock + Open-Meteo weather as menu-styled chips.
+ * Weather hides on fetch failure.
  */
 export function BerlinStatus({
   className,
   locationLabel = site.locationLabel,
 }: BerlinStatusProps) {
-  const [time, setTime] = React.useState(formatBerlinTime);
-  const [weather, setWeather] = React.useState<WeatherState | null>(null);
-
-  React.useEffect(() => {
-    let timeoutId = 0;
-    let intervalId = 0;
-
-    const tick = () => setTime(formatBerlinTime());
-
-    timeoutId = window.setTimeout(() => {
-      tick();
-      intervalId = window.setInterval(tick, 60_000);
-    }, msUntilNextMinute());
-
-    return () => {
-      window.clearTimeout(timeoutId);
-      window.clearInterval(intervalId);
-    };
-  }, []);
+  const [weather, setWeather] = React.useState<BerlinWeather | null>(null);
 
   React.useEffect(() => {
     let cancelled = false;
 
-    const load = async () => {
-      try {
-        const res = await fetch(OPEN_METEO);
-        if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
-        const data: unknown = await res.json();
-        if (
-          typeof data !== "object" ||
-          data === null ||
-          !("current" in data) ||
-          typeof (data as { current: unknown }).current !== "object" ||
-          (data as { current: unknown }).current === null
-        ) {
-          throw new Error("Open-Meteo: missing current");
-        }
-        const current = (data as { current: Record<string, unknown> }).current;
-        const temp = current.temperature_2m;
-        const code = current.weather_code;
-        if (typeof temp !== "number" || typeof code !== "number") {
-          throw new Error("Open-Meteo: bad fields");
-        }
-        if (!cancelled) {
-          setWeather({ tempC: temp, kind: kindFromWeatherCode(code) });
-        }
-      } catch {
+    fetchBerlinWeather().then(
+      (next) => {
+        if (!cancelled) setWeather(next);
+      },
+      () => {
         if (!cancelled) setWeather(null);
-      }
-    };
-
-    void load();
+      },
+    );
     return () => {
       cancelled = true;
     };
   }, []);
 
   return (
-    <div className={cn("flex items-center gap-5", className)}>
+    <div className={cn("flex items-center gap-6", className)}>
       <span className={chipClass}>
         <SpinningGlobe />
         {locationLabel}
       </span>
+      <BerlinClock />
       <span className={chipClass} aria-live="polite">
-        <span className="inline-flex min-w-[2.75rem] items-center justify-center gap-2">
+        <span className="inline-flex items-center gap-2">
           {weather ? (
             <>
               <span className="status-emoji" aria-hidden="true">
                 {weatherEmoji(weather.kind)}
               </span>
-              {`${Math.round(weather.tempC)}°`}
+              {`${Math.round(weather.tempC)}° · ${weatherLabel(weather.kind)}`}
             </>
           ) : null}
         </span>
       </span>
-      <time className={chipClass} dateTime={`T${time}`}>
-        <span className="status-emoji" aria-hidden="true">
-          {clockEmoji(time)}
-        </span>
-        {time}
-      </time>
     </div>
   );
 }

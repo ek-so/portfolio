@@ -8,8 +8,8 @@ import { SiteSettings } from "@/components/SiteSettings";
   id="berlin-strip"
   contentClass="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
 >
-  <SiteSettings client:load />
+  {/* Matches the menu-button inset of the settings on the right edge. */}
+  <BerlinStatus client:visible className="pl-5" />
 
-  {/* Matches the menu-button inset of the settings on the left edge. */}
-  <BerlinStatus client:visible className="pr-5" />
+  <SiteSettings client:load />
 </Band>

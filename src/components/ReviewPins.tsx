@@ -1,6 +1,7 @@
 import * as React from "react";
 import { XIcon } from "lucide-react";
 import type { Review } from "@/components/ReviewsStories";
+import { useCloseOnScroll } from "@/lib/use-close-on-scroll";
 import { cn } from "@/lib/utils";
 
 /** First 5 reviews only — pin layout is authored for up to five. */
@@ -56,13 +57,14 @@ function displayName(review: Review): string {
 
 /**
  * Figma-style comment pins over the Kind words grid: teardrop avatar
- * markers open one thread card at a time (Esc / outside click to close).
+ * markers open one thread card at a time (Esc / outside click / scroll to close).
  */
 export function ReviewPins({ reviews, className }: ReviewPinsProps) {
   const pins = reviews.slice(0, MAX_PINS);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = React.useState<number | null>(null);
   const [reduceMotion, setReduceMotion] = React.useState(false);
+  useCloseOnScroll(openIndex !== null, () => setOpenIndex(null));
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");

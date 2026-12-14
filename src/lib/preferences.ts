@@ -1,15 +1,33 @@
 export const THEME_STORAGE_KEY = "theme";
 export const SOUND_STORAGE_KEY = "sound";
+/** Fired on window when theme / sound preferences change in this tab. */
+export const PREFERENCES_EVENT = "portfolio-preferences";
 
 export type ThemePreference = "system" | "light" | "dark";
-export type SoundPreference = "on" | "off";
+/** Loops in `public/sounds/<name>.mp3`. */
+export type SoundTrack = "rain" | "wind" | "birds" | "waterfall" | "ocean" | "melody";
+/** Menu choices not tied to the weather. */
+export type AmbientSound = "birds" | "waterfall" | "ocean" | "melody";
+/** `weather` picks rain / wind / birds from live Berlin weather. */
+export type SoundPreference = "off" | "weather" | AmbientSound;
+
+export const AMBIENT_SOUNDS: readonly AmbientSound[] = [
+  "birds",
+  "waterfall",
+  "ocean",
+  "melody",
+];
 
 export function isThemePreference(value: string | null): value is ThemePreference {
   return value === "system" || value === "light" || value === "dark";
 }
 
 export function isSoundPreference(value: string | null): value is SoundPreference {
-  return value === "on" || value === "off";
+  return (
+    value === "off" ||
+    value === "weather" ||
+    AMBIENT_SOUNDS.some((sound) => sound === value)
+  );
 }
 
 export function readThemePreference(): ThemePreference {
@@ -24,9 +42,11 @@ export function readThemePreference(): ThemePreference {
 export function readSoundPreference(): SoundPreference {
   try {
     const raw = localStorage.getItem(SOUND_STORAGE_KEY);
-    return isSoundPreference(raw) ? raw : "on";
+    // Older builds stored on/off, then rain / wind as direct picks.
+    if (raw === "on" || raw === "rain" || raw === "wind") return "weather";
+    return isSoundPreference(raw) ? raw : "off";
   } catch {
-    return "on";
+    return "off";
   }
 }
 

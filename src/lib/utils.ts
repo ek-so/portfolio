@@ -28,6 +28,8 @@ export const cn = createCn({
           ],
         },
       ],
+      /** Custom radius token, so `rounded-md` etc. can override the button's `rounded-pill`. */
+      rounded: [{ rounded: ["pill"] }],
     },
   },
 });

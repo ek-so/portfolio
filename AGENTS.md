@@ -59,11 +59,13 @@ Compose pages from these instead of one-off markup:
 | ElasticPage | `ElasticPage.tsx` | Top overscroll rubber-bands `#page-elastic` (`client:load`) |
 | Languages | `Languages.astro` | Flag · name · level row (static) |
 | Contacts | `Contacts.astro` | Contact links (label · link) + Languages, inside the dark footer under ContactHeadline |
+| BerlinClock | `BerlinClock.tsx` | Live Berlin time (emoji clock + HH:MM), last chip in BerlinStatus |
 | SpinningGlobe | `SpinningGlobe.tsx` | Emoji globe 🌏🌍🌎 stepping in a loop (CSS only) |
+| NatureSound | `NatureSound.tsx` | Plays the loop picked in the Sound menu (Berlin weather → rain / wind / birds from live Berlin weather; or birds / waterfall / ocean / melody; `public/sounds/`), in BaseLayout (`client:idle`) |
 | WaveHand | `WaveHand.astro` | 👋🏻 that waves 3× each time it scrolls into view (tiny inline script) |
 | ContactHeadline | `ContactHeadline.tsx` | Contact CTA with rotating verb (`client:visible`) |
 | FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (`client:visible`) |
-| Button / Card | `components/ui/` | shadcn primitives, pill + soft-shadow styled |
+| Button / Card / Popover | `components/ui/` | shadcn primitives, pill + soft-shadow styled (Popover: `bg-page` + `shadow-card`, options `rounded-md`) |
 | Icons | `lucide-react` | Lucide only — use `*Icon` exports |
 
 Page layout (notebook):

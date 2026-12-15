@@ -1,4 +1,15 @@
 import * as React from "react";
+import clearNight from "@/assets/weather/clear-night.png";
+import cloudy from "@/assets/weather/cloudy.png";
+import heavyRain from "@/assets/weather/heavy-rain.png";
+import partlyCloudyDay from "@/assets/weather/partly-cloudy-day.png";
+import partlyCloudyNight from "@/assets/weather/partly-cloudy-night.png";
+import rainAndSnow from "@/assets/weather/rain-and-snow.png";
+import rain from "@/assets/weather/rain.png";
+import snowDay from "@/assets/weather/snow-day.png";
+import snowNight from "@/assets/weather/snow-night.png";
+import sunny from "@/assets/weather/sunny.png";
+import thunderstorm from "@/assets/weather/thunderstorm.png";
 import { BerlinClock } from "@/components/BerlinClock";
 import { SpinningGlobe } from "@/components/SpinningGlobe";
 import { site } from "@/config/site";
@@ -9,22 +20,26 @@ import {
 } from "@/lib/berlin-weather";
 import { cn } from "@/lib/utils";
 
-function weatherEmoji(kind: WeatherKind): string {
+/** 3D weather icon; day/night variants where the set has them (no fog icon → cloudy). */
+function weatherIcon(kind: WeatherKind, isDay: boolean): ImageMetadata {
   switch (kind) {
     case "sun":
-      return "☀️";
+      return isDay ? sunny : clearNight;
     case "partly":
-      return "🌤️";
+      return isDay ? partlyCloudyDay : partlyCloudyNight;
     case "cloud":
-      return "☁️";
-    case "rain":
-      return "🌧️";
-    case "snow":
-      return "🌨️";
-    case "storm":
-      return "⛈️";
     case "fog":
-      return "🌫️";
+      return cloudy;
+    case "rain":
+      return rain;
+    case "heavy-rain":
+      return heavyRain;
+    case "sleet":
+      return rainAndSnow;
+    case "snow":
+      return isDay ? snowDay : snowNight;
+    case "storm":
+      return thunderstorm;
     default: {
       const _exhaustive: never = kind;
       return _exhaustive;
@@ -33,16 +48,20 @@ function weatherEmoji(kind: WeatherKind): string {
 }
 
 /** Short condition word shown after the temperature. */
-function weatherLabel(kind: WeatherKind): string {
+function weatherLabel(kind: WeatherKind, isDay: boolean): string {
   switch (kind) {
     case "sun":
-      return "Sunny";
+      return isDay ? "Sunny" : "Clear";
     case "partly":
       return "Partly cloudy";
     case "cloud":
       return "Cloudy";
     case "rain":
       return "Rainy";
+    case "heavy-rain":
+      return "Heavy rain";
+    case "sleet":
+      return "Sleet";
     case "snow":
       return "Snowy";
     case "storm":
@@ -102,10 +121,13 @@ export function BerlinStatus({
         <span className="inline-flex items-center gap-2">
           {weather ? (
             <>
-              <span className="status-emoji" aria-hidden="true">
-                {weatherEmoji(weather.kind)}
-              </span>
-              {`${Math.round(weather.tempC)}° · ${weatherLabel(weather.kind)}`}
+              <img
+                src={weatherIcon(weather.kind, weather.isDay).src}
+                alt=""
+                aria-hidden="true"
+                className="h-auto w-(--weather-icon-size)"
+              />
+              {`${Math.round(weather.tempC)}° · ${weatherLabel(weather.kind, weather.isDay)}`}
             </>
           ) : null}
         </span>

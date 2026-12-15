@@ -12,11 +12,16 @@ import ServiceTags from "@/components/ServiceTags.astro";
 import { Experience } from "@/components/Experience";
 import Languages from "@/components/Languages.astro";
 import { ContactHeadline } from "@/components/ContactHeadline";
-import { FooterWordmark } from "@/components/FooterWordmark";
+import Contacts from "@/components/Contacts.astro";
+import { Handwriting } from "@/components/Handwriting";
+import WaveHand from "@/components/WaveHand.astro";
 import { ReviewPins } from "@/components/ReviewPins";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import {
+  contactForm,
+  contacts,
+  iconLinks,
   experience,
   languages,
   petProjects,
@@ -41,10 +46,12 @@ const colorTokens = [
   { name: "--ink-inverse", swatch: "bg-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
   { name: "--ink-muted", swatch: "bg-muted", light: "oklch(0.55 0 0)", dark: "oklch(0.708 0 0)" },
   { name: "--ink-subtle", swatch: "bg-subtle", light: "oklch(0.42 0 0)", dark: "oklch(0.72 0 0)" },
-  { name: "--accent", swatch: "bg-accent", light: "oklch(0.62 0.2 262)", dark: "oklch(0.76 0.14 262)" },
   { name: "--border-subtle", swatch: "bg-outline", light: "oklch(0.9 0 0)", dark: "oklch(0.30 0 0)" },
   { name: "--border-hover", swatch: "bg-outline-hover", light: "oklch(0.84 0 0)", dark: "oklch(0.4 0 0)" },
   { name: "--success", swatch: "bg-success", light: "oklch(0.68 0.2 152)", dark: "oklch(0.72 0.19 152)" },
+  { name: "--badge-fill", swatch: "bg-badge-fill", light: "rgb(255 255 255 / 0.16)", dark: "rgb(255 255 255 / 0.14)" },
+  { name: "--badge-ink", swatch: "bg-badge-ink", light: "#fff", dark: "#fff" },
+  { name: "--glass-dark-fill", swatch: "bg-[var(--glass-dark-fill)]", light: "rgb(0 0 0 / 0.07)", dark: "rgb(0 0 0 / 0.32)" },
 ] as const;
 
 const shadowTokens = [
@@ -75,8 +82,8 @@ const shadowTokens = [
   {
     name: "--shadow-card-hover",
     className: "shadow-card-hover",
-    light: "rest + paper 0 8px 24px / 0.07",
-    dark: "rest + paper 0 8px 24px / 0.7",
+    light: "ring --border-hover + 0 1px 2px / 0.08 + 0 2px 4px / 0.06 + paper 0 8px 24px / 0.07",
+    dark: "ring --border-hover + 0 1px 2px / 0.5 + 0 2px 4px / 0.4 + paper 0 8px 24px / 0.7",
   },
 ] as const;
 
@@ -88,7 +95,7 @@ const shadowTokens = [
 type TypeSample = {
   name: string;
   /** Element used on the live site for this style. */
-  tag: "h1" | "h2" | "h3" | "p" | "span" | "a";
+  tag: "h1" | "h2" | "h3" | "p" | "span" | "a" | "handwriting";
   className: string;
   spec: string;
   sample: string;
@@ -106,8 +113,8 @@ const typeSamples: TypeSample[] = [
     name: "Heading 2",
     tag: "h2",
     className: "text-h2 text-primary",
-    spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium (heading base) · −0.03em",
-    sample: "Kind words from my colleagues",
+    spec: "clamp(1.75rem, 3vw, 2.625rem) · lh 1.15 · medium (heading base) · −0.03em · not used live (Kind words is Handwriting)",
+    sample: "Section heading",
   },
   {
     name: "Heading 3",
@@ -194,18 +201,17 @@ const typeSamples: TypeSample[] = [
     sample: "Components",
   },
   {
-    name: "Footer wordmark",
-    tag: "p",
-    className:
-      "font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em] text-primary",
-    spec: "fit-to-width (JS) · lh 1 · medium · −0.04em",
-    sample: "Kate Sosedova",
+    name: "Handwriting",
+    tag: "handwriting",
+    className: "text-[calc(var(--size-h2)*1.4)] text-primary",
+    spec: "Caveat (Tegaki bundle) · stroke-by-stroke · lh 1 · Kind words = h2 × 1.4 · footer = clamp(4rem, 11vw, 9rem)",
+    sample: "Kind words",
   },
   {
     name: "Inline link",
     tag: "a",
     className: "link-text text-primary",
-    spec: "dotted underline · hover hides line · accent",
+    spec: "dotted underline (--link-dot) · hover/focus erases it right → left and turns --ink-muted",
     sample: "Elastic",
   },
 ];
@@ -228,7 +234,7 @@ const spaceTokens = [
   { name: "--pet-shift", value: "114px", note: "Pet image Y shift" },
   {
     name: "--site-header-height",
-    value: "calc(3rem + 2.5rem + 1px)",
+    value: "calc(var(--band-py) * 2 + 2.5rem + 1px)",
     note: "Sticky header",
   },
   {
@@ -236,6 +242,15 @@ const spaceTokens = [
     value: "48px",
     note: "Experience sticky gap",
   },
+  { name: "--badge-size", value: "12px", note: "Card badge text" },
+  { name: "--badge-blur", value: "10px", note: "Card badge backdrop blur" },
+  { name: "--badge-radius", value: "var(--radius-full)", note: "Card badge pill" },
+  { name: "--status-emoji-size", value: "18px", note: "Berlin strip emoji (globe, clock)" },
+  { name: "--weather-icon-size", value: "26px", note: "3D weather icon in the Berlin strip" },
+  { name: "--globe-spin", value: "2.4s", note: "SpinningGlobe cycle" },
+  { name: "--link-dot", value: "1.5px", note: "link-text dot size" },
+  { name: "--link-draw-ms / --link-erase-ms", value: "420ms / 280ms", note: "link-text redraw / erase speed" },
+  { name: "--footer-lift-max", value: "56px", note: "Footer bounce lift (on .footer-lift)" },
 ] as const;
 
 const radiusTokens = [
@@ -248,6 +263,41 @@ const radiusTokens = [
   { name: "--radius-4xl", value: "28px", className: "rounded-4xl" },
   { name: "--radius-5xl", value: "32px", className: "rounded-5xl" },
   { name: "--radius-full", value: "9999px", className: "rounded-full" },
+  { name: "--radius-pill", value: "= --radius-full", className: "rounded-pill" },
+  { name: "--radius-card", value: "= --radius-5xl", className: "rounded-card" },
+  { name: "--radius-card-inner", value: "5xl − --card-pad", className: "rounded-card-inner" },
+] as const;
+
+/** Custom utilities and global classes in globals.css. */
+const utilities = [
+  { name: "link-text", use: "Inline text links: dotted underline drawn / erased on hover" },
+  { name: "card-badge", use: "Glass NDA / meta pill on card media" },
+  { name: "glass-dark", use: "Menu button hover fill (--glass-dark-fill)" },
+  { name: "text-mono-caps / text-mono", use: "Mono labels (eyebrows, meta)" },
+  { name: "mask-fade-x", use: "Fades the marquee edges" },
+  { name: "animate-marquee", use: "ServiceTags scroll" },
+  { name: "bg-grid", use: "Soft 56px graph paper (Reviews)" },
+  { name: "dots-fade", use: "Square dots fading in towards the bottom (More pet projects band)" },
+  { name: "dots-fade-out", use: "Square dots fading out from the top (dark footer)" },
+  { name: "contact-word-in / -out", use: "ContactHeadline verb swap" },
+  { name: ".footer-lift", use: "Footer content lifted by --footer-lift on bottom bounce" },
+  { name: ".status-emoji", use: "Emoji sized by --status-emoji-size" },
+  { name: ".settings-reveal", use: "Staggered reveal of the header settings row" },
+] as const;
+
+/** Components in the repo that the live site doesn't import. */
+const unusedComponents = [
+  "BlogCard",
+  "FooterWordmark",
+  "HeroStack",
+  "Marquee",
+  "Pill",
+  "PillInput",
+  "PricingCard",
+  "Quote",
+  "WorkHistory",
+  "ui/accordion",
+  "ui/card",
 ] as const;
 
 const buttonSamples = [
@@ -338,6 +388,12 @@ const samplePet = petProjects[0]!;
       </div>
 
       <h3 class="pt-6 text-sm font-medium text-primary">Type</h3>
+      <p class="text-xs text-muted">
+        Families: <code class="font-mono">--family-sans</code> /
+        <code class="font-mono">--family-display</code> = Geist Variable ·
+        <code class="font-mono">--family-mono</code> = Geist Mono Variable ·
+        Handwriting = Caveat from the Tegaki bundle
+      </p>
       <div class="overflow-x-auto">
         {/*
           Narrow meta cols (wrap) so Sample owns most of the width for true-size
@@ -382,6 +438,8 @@ const samplePet = petProjects[0]!;
                         <h3 class={`text-pretty ${row.className}`}>{row.sample}</h3>
                       ) : row.tag === "p" ? (
                         <p class={`text-pretty ${row.className}`}>{row.sample}</p>
+                      ) : row.tag === "handwriting" ? (
+                        <Handwriting client:visible text={row.sample} className={row.className} />
                       ) : row.tag === "a" ? (
                         <a href="#top" class={row.className}>
                           {row.sample}
@@ -493,6 +551,39 @@ const samplePet = petProjects[0]!;
           </tbody>
         </table>
       </div>
+
+      <h3 class="pt-6 text-sm font-medium text-primary">Utilities</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-outline text-muted">
+              <th class="py-2 pr-3 font-medium">Class</th>
+              <th class="py-2 font-medium">Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              utilities.map((utility) => (
+                <tr class="border-b border-outline/70">
+                  <td class="py-2 pr-3 font-mono text-xs">{utility.name}</td>
+                  <td class="py-2 text-muted">{utility.use}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="relative h-28 border border-outline bg-page bg-grid">
+          <span class="absolute bottom-2 left-2 font-mono text-xs text-muted">bg-grid</span>
+        </div>
+        <div class="dots-fade relative h-28 border border-outline bg-page">
+          <span class="absolute top-2 left-2 font-mono text-xs text-muted">dots-fade</span>
+        </div>
+        <div class="dark dots-fade-out relative h-28 border border-outline bg-page">
+          <span class="absolute bottom-2 left-2 font-mono text-xs text-muted">dots-fade-out</span>
+        </div>
+      </div>
     </section>
 
     <section class="mb-8 space-y-10">
@@ -500,15 +591,18 @@ const samplePet = petProjects[0]!;
         <h2 class="text-lg font-medium text-primary">Components in use</h2>
         <p class="text-sm text-muted">
           Imported by <code class="font-mono text-xs">index.astro</code> /
-          <code class="font-mono text-xs">BaseLayout</code>. One live sample
-          each; props listed are those the site actually passes.
+          <code class="font-mono text-xs">BaseLayout</code> (directly or via
+          another component). One live sample each; props listed are those the
+          site actually passes.
         </p>
       </div>
 
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">SiteHeader</h3>
         <p class="font-mono text-xs text-muted">
-          BaseLayout · sticky · rails · marks · buttonVariants menu/outline
+          BaseLayout · sticky · rails · marks · buttonVariants menu/outline ·
+          HeaderStripHandoff (settings icon reveals Sound + Mode icons and a
+          close ✕ once the Berlin strip scrolls away)
         </p>
         <div
           class="relative overflow-hidden border border-outline bg-page"
@@ -588,7 +682,8 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">FrameEdgeMarks</h3>
         <p class="font-mono text-xs text-muted">
-          edge="bottom" | "top" · stops?: number[]
+          edge="bottom" | "top" · stops?: number[] · draws GridSquare at each
+          crossing
         </p>
         <div class="relative h-8 border-b border-outline">
           <FrameEdgeMarks edge="bottom" />
@@ -635,7 +730,9 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">SocialProof</h3>
         <p class="font-mono text-xs text-muted">
-          BerlinStatus (pin · weather · clock chips) · SiteSettings
+          Berlin strip: BerlinStatus (SpinningGlobe · BerlinClock · 3D weather
+          icon + temp · condition) · SiteSettings strip (Sound menu = Popover ·
+          theme)
         </p>
         <div class="overflow-hidden border border-outline">
           <SocialProof />
@@ -717,7 +814,7 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">ReviewPins</h3>
         <p class="font-mono text-xs text-muted">
-          reviews[] · client:visible · max 5 pins
+          reviews[] · client:visible · max 5 pins · opens ReviewsStories
         </p>
         <div
           class="relative isolate h-[320px] overflow-visible border border-outline bg-page"
@@ -746,15 +843,48 @@ const samplePet = petProjects[0]!;
       </article>
 
       <article class="space-y-3 border-t border-outline pt-8">
-        <h3 class="font-medium text-primary">FooterWordmark</h3>
+        <h3 class="font-medium text-primary">Handwriting</h3>
         <p class="font-mono text-xs text-muted">
-          client:visible · fit-to-width progressive blur
+          text · as="p" | "h2" | "div" · className (size) · client:visible ·
+          rewrites each time it enters view
         </p>
-        <div
-          class="overflow-hidden border border-outline bg-primary px-4 py-8 text-inverse"
-        >
-          <FooterWordmark client:visible />
+        <div class="dark border border-outline bg-page p-6 text-primary">
+          <Handwriting client:visible text="Kate Sosedova" className="text-[4rem]" />
         </div>
+      </article>
+
+      <article class="space-y-3 border-t border-outline pt-8">
+        <h3 class="font-medium text-primary">Contacts</h3>
+        <p class="font-mono text-xs text-muted">
+          contacts[] · contactForm (ContactForm: mailto subject + message) · iconLinks[] (outline icon buttons, LinkIcon) · languages[] · on a bg-fill-basic shadow-card card in the
+          dark footer · includes Languages + BerlinStatus (Based in)
+        </p>
+        <div class="dark border border-outline bg-page p-6 text-primary">
+          <div class="rounded-(--radius-2xl) bg-fill-basic p-8 shadow-card">
+            <Contacts contacts={contacts} contactForm={contactForm} iconLinks={iconLinks} languages={languages} />
+          </div>
+        </div>
+      </article>
+
+      <article class="space-y-3 border-t border-outline pt-8">
+        <h3 class="font-medium text-primary">WaveHand</h3>
+        <p class="font-mono text-xs text-muted">
+          static + tiny inline script · waves 3× each time it scrolls into view
+        </p>
+        <p class="text-lead text-muted">Hey there, I'm Kate <WaveHand /></p>
+      </article>
+
+      <article class="space-y-3 border-t border-outline pt-8">
+        <h3 class="font-medium text-primary">BottomBlur · NatureSound</h3>
+        <p class="font-mono text-xs text-muted">
+          BaseLayout only (no standalone sample)
+        </p>
+        <p class="text-sm text-muted">
+          BottomBlur is a fixed progressive backdrop blur along the bottom 96px
+          of the window (no JS). NatureSound plays the loop picked in the Sound
+          menu; "Berlin weather" maps live weather, season and day/night to a
+          loop in public/sounds/.
+        </p>
       </article>
 
       <article class="space-y-3 border-t border-outline pt-8">
@@ -766,6 +896,14 @@ const samplePet = petProjects[0]!;
           ScatterWorks flies project cards into the work grid. ElasticPage
           dips the page and squeezes hero cards on top overscroll, then snaps
           home. Header stays put. Homepage only.
+        </p>
+      </article>
+
+      <article class="space-y-3 border-t border-outline pt-8">
+        <h3 class="font-medium text-primary">Not on the live site</h3>
+        <p class="text-sm text-muted">
+          In the repo but not imported by the homepage:
+          <span class="font-mono text-xs">{unusedComponents.join(" · ")}</span>
         </p>
       </article>
     </section>

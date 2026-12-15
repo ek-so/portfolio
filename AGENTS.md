@@ -58,17 +58,17 @@ Compose pages from these instead of one-off markup:
 | ScatterWorks | `ScatterWorks.tsx` | Hero scatter → scroll-settle work cards (`client:load`) |
 | ElasticPage | `ElasticPage.tsx` | Top overscroll rubber-bands `#page-elastic` (`client:load`) |
 | Languages | `Languages.astro` | Flag · name · level row (static) |
-| Contacts | `Contacts.astro` | Contact links (label · link) + Languages, inside the dark footer under ContactHeadline |
+| Contacts | `Contacts.astro` | Contact links (label · link) + ContactForm (mailto: subject + message → email app) + outline icon-button row + Languages + BerlinStatus ("Based in"), inside the dark footer under ContactHeadline |
 | BerlinClock | `BerlinClock.tsx` | Live Berlin time (emoji clock + HH:MM), last chip in BerlinStatus |
 | SpinningGlobe | `SpinningGlobe.tsx` | Emoji globe 🌏🌍🌎 stepping in a loop (CSS only) |
-| NatureSound | `NatureSound.tsx` | Plays the loop picked in the Sound menu (Berlin weather → rain / wind / birds from live Berlin weather; or birds / waterfall / ocean / melody; `public/sounds/`), in BaseLayout (`client:idle`) |
+| NatureSound | `NatureSound.tsx` | Plays the loop picked in the Sound menu (Berlin weather → loop from live weather + season + day/night, mapped in `lib/berlin-weather.ts`; or birds / waterfall / ocean / melody; CC0 loops in `public/sounds/` — verify the license on each sound page), in BaseLayout (`client:idle`) |
 | WaveHand | `WaveHand.astro` | 👋🏻 that waves 3× each time it scrolls into view (tiny inline script) |
 | ContactHeadline | `ContactHeadline.tsx` | Contact CTA with rotating verb (`client:visible`) |
 | BottomBlur | `BottomBlur.astro` | Fixed progressive backdrop blur along the viewport bottom (in BaseLayout, no JS) |
 | Handwriting | `Handwriting.tsx` | Text hand-written stroke by stroke by Tegaki (Caveat): Kind words heading + footer name (`client:visible`) |
-| FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (components page only) |
-| Button / Card / Popover | `components/ui/` | shadcn primitives, pill + soft-shadow styled (Popover: `bg-page` + `shadow-card`, options `rounded-md`) |
-| Icons | `lucide-react` | Lucide only — use `*Icon` exports |
+| FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (unused, replaced by Handwriting) |
+| Button / Card / Popover / Input / Textarea | `components/ui/` | shadcn primitives, pill + soft-shadow styled (Popover: `bg-page` + `shadow-card`, options `rounded-md`; Input/Textarea share `fieldClass`: `bg-page`, `border-outline`, `rounded-md`) |
+| Icons | `lucide-react` | Lucide only — use `*Icon` exports. Brand logos Lucide lacks: Phosphor (`@phosphor-icons/react/ssr`) via `LinkIcon.astro` |
 
 Page layout (notebook):
 - One continuous slightly grey page (`bg-background`). Cards/pills can use white `bg-surface`.

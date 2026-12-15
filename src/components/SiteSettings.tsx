@@ -118,6 +118,18 @@ function trackName(track: SoundTrack): string {
       return "Ocean";
     case "melody":
       return "Melody";
+    case "thunderstorm":
+      return "Thunderstorm";
+    case "fireplace":
+      return "Fireplace";
+    case "winter":
+      return "Winter air";
+    case "crickets":
+      return "Crickets";
+    case "leaves":
+      return "Leaves";
+    case "stars":
+      return "Stars";
     default: {
       const _exhaustive: never = track;
       return _exhaustive;
@@ -269,7 +281,7 @@ function SoundMenu({ sound, onChoose, trigger }: SoundMenuProps) {
         )}
       </PopoverTrigger>
       <PopoverContent
-        align={trigger === "label" ? "end" : "start"}
+        align="start"
         collisionPadding={16}
         className="flex w-56 flex-col p-2"
       >

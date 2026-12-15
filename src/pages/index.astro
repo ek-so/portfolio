@@ -20,7 +20,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { ArrowUpRightIcon } from "lucide-react";
 import {
+  contactForm,
   contacts,
+  iconLinks,
   experience,
   languages,
   petProjects,
@@ -287,7 +289,7 @@ const projectLayouts = [
           <p class="text-mono-caps mb-3 text-muted">Contacts</p>
           <ContactHeadline client:visible />
           <div class="mt-16 rounded-(--radius-2xl) bg-fill-basic p-8 shadow-card md:mt-24 md:p-10">
-            <Contacts contacts={contacts} languages={languages} />
+            <Contacts contacts={contacts} contactForm={contactForm} iconLinks={iconLinks} languages={languages} />
           </div>
           <p
             class="text-description mt-8 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))]"

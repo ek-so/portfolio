@@ -86,7 +86,6 @@
   --color-inverse: var(--ink-inverse);
   --color-muted: var(--ink-muted);
   --color-subtle: var(--ink-subtle);
-  --color-accent: var(--accent);
   --color-outline: var(--border-subtle);
   --color-outline-hover: var(--border-hover);
   --color-success: var(--success);
@@ -148,6 +147,8 @@
   --content-px-narrow: 24px;
   /* Status emojis (globe / weather / clock): size; globe: one full turn */
   --status-emoji-size: 18px;
+  /* Custom 3D weather icons read smaller than emoji at the same box */
+  --weather-icon-size: 26px;
   --globe-spin: 2.4s;
   /* link-text dotted underline: dot size + draw (leave) / erase (hover) speed */
   --link-dot: 1.5px;
@@ -198,7 +199,6 @@
   --ink-inverse: oklch(0.985 0 0);
   --ink-muted: oklch(0.55 0 0);
   --ink-subtle: oklch(0.42 0 0);
-  --accent: oklch(0.62 0.2 262);
   /* Outline + hover/focus border */
   --border-subtle: oklch(0.9 0 0);
   --border-hover: oklch(0.84 0 0);
@@ -214,7 +214,6 @@
   --ink-inverse: oklch(0.205 0 0);
   --ink-muted: oklch(0.708 0 0);
   --ink-subtle: oklch(0.72 0 0);
-  --accent: oklch(0.76 0.14 262);
   /*
     Subtle line on dark paper (~0.30 L): a bit more prominent than a hairline
     against --bg-page 0.16, never near-white.
@@ -337,13 +336,12 @@
   line-height: 1;
 }
 
-/* Header settings — Berlin, then icons slide/fade in one after another when opened */
-.settings-reveal button,
-.settings-reveal > [data-reveal] {
+/* Header settings — icons slide/fade in one after another when opened */
+.settings-reveal button {
   animation: settings-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Berlin label first; Mode + Sound sit in SiteSettings' wrapper; Close is a direct child. */
+/* Sound + Mode sit in SiteSettings' wrapper; Close is a direct child. */
 .settings-reveal > div > button:nth-child(1) {
   animation-delay: 50ms;
 }
@@ -364,8 +362,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .settings-reveal button,
-  .settings-reveal > [data-reveal] {
+  .settings-reveal button {
     animation: none;
   }
 }
@@ -463,7 +460,7 @@
     background-size var(--link-draw-ms) cubic-bezier(0.65, 0, 0.35, 1);
   &:hover,
   &:focus-visible {
-    color: var(--accent);
+    color: var(--ink-muted);
     background-size: 0% var(--link-dot);
     transition:
       color 180ms ease-out,

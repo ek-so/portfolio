@@ -1,13 +1,20 @@
 ---
+import { BerlinStatus } from "@/components/BerlinStatus";
+import { ContactForm } from "@/components/ContactForm";
 import Languages from "@/components/Languages.astro";
+import LinkIcon from "@/components/LinkIcon.astro";
+import type { LinkIconName } from "@/components/LinkIcon.astro";
+import { buttonVariants } from "@/components/ui/button";
 import { ArrowUpRightIcon } from "lucide-react";
 
 interface Props {
   contacts: readonly { label: string; value: string; href: string; external: boolean }[];
+  contactForm: { email: string; subject: string };
+  iconLinks: readonly { label: string; icon: LinkIconName; href: string }[];
   languages: readonly { name: string; level: string; flagSrc: string }[];
 }
 
-const { contacts, languages } = Astro.props;
+const { contacts, contactForm, iconLinks, languages } = Astro.props;
 ---
 
 <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-6">
@@ -32,9 +39,35 @@ const { contacts, languages } = Astro.props;
         ))
       }
     </ul>
+    <ContactForm
+      client:visible
+      email={contactForm.email}
+      defaultSubject={contactForm.subject}
+      className="pt-3"
+    />
+    <div class="flex flex-wrap gap-2 pt-6">
+      {
+        iconLinks.map((link) => {
+          const external = link.href.startsWith("http");
+          return (
+            <a
+              href={link.href}
+              aria-label={link.label}
+              title={link.label}
+              class={buttonVariants({ variant: "outline", size: "icon" })}
+              {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              <LinkIcon name={link.icon} class="size-4" />
+            </a>
+          );
+        })
+      }
+    </div>
   </div>
   <div class="space-y-5 md:col-span-5">
     <p class="text-mono-caps text-muted">Languages</p>
     <Languages languages={languages} />
+    <p class="text-mono-caps pt-7 text-muted">Based in</p>
+    <BerlinStatus client:visible className="flex-wrap gap-x-6 gap-y-0" />
   </div>
 </div>

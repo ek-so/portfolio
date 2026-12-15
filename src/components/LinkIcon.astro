@@ -1,0 +1,31 @@
+---
+/** Brand marks from Phosphor (`/ssr`, no React context) — Lucide has no brand icons. */
+import {
+  BehanceLogoIcon,
+  DribbbleLogoIcon,
+  FigmaLogoIcon,
+  GithubLogoIcon,
+  LinkedinLogoIcon,
+} from "@phosphor-icons/react/ssr";
+
+export type LinkIconName = "linkedin" | "figma" | "github" | "dribbble" | "behance";
+
+interface Props {
+  name: LinkIconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const icons = {
+  linkedin: LinkedinLogoIcon,
+  figma: FigmaLogoIcon,
+  github: GithubLogoIcon,
+  dribbble: DribbbleLogoIcon,
+  behance: BehanceLogoIcon,
+} as const satisfies Record<LinkIconName, unknown>;
+
+const Icon = icons[name];
+---
+
+<Icon className={className} aria-hidden="true" />

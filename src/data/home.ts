@@ -63,15 +63,19 @@ export const languages = [
 /** Contacts block before the footer. `external` opens in a new tab. */
 export const contacts = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, external: false },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/ekso",
-    href: "https://www.linkedin.com/in/ekso/",
-    external: true,
-  },
-  { label: "GitHub", value: "github.com/ek-so", href: "https://github.com/ek-so", external: true },
-  { label: "Dribbble", value: "dribbble.com/ekso", href: "https://dribbble.com/ekso", external: true },
   { label: "CV", value: "Download PDF", href: site.cvUrl, external: true },
+] as const;
+
+/** mailto form in the Contacts block — subject is prefilled and editable. */
+export const contactForm = { email: site.email, subject: "Let's work together" } as const;
+
+/** Icon-only link row under the Contacts list. */
+export const iconLinks = [
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/ekso/" },
+  { label: "Figma", icon: "figma", href: "https://www.figma.com/@ekso" },
+  { label: "GitHub", icon: "github", href: "https://github.com/ek-so" },
+  { label: "Dribbble", icon: "dribbble", href: "https://dribbble.com/ekso" },
+  { label: "Behance", icon: "behance", href: "https://www.behance.net/ekso-design" },
 ] as const;
 
 export const services = [

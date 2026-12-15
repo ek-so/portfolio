@@ -17,6 +17,14 @@ const LEVEL: Record<SoundTrack, number> = {
   ocean: 1.08,
   /** Music sits a touch under the nature loops. */
   melody: 1.3,
+  /** Spiky loops (thunder, pops, crow calls) stay a little under so peaks don't clip. */
+  thunderstorm: 1.4,
+  fireplace: 2.4,
+  winter: 2.2,
+  crickets: 3.9,
+  leaves: 3.8,
+  /** Chime peaks already reach 0 dB. */
+  stars: 1,
 };
 const FADE_IN_S = 1.6;
 const FADE_OUT_S = 0.6;

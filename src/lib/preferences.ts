@@ -5,10 +5,22 @@ export const PREFERENCES_EVENT = "portfolio-preferences";
 
 export type ThemePreference = "system" | "light" | "dark";
 /** Loops in `public/sounds/<name>.mp3`. */
-export type SoundTrack = "rain" | "wind" | "birds" | "waterfall" | "ocean" | "melody";
+export type SoundTrack =
+  | "rain"
+  | "wind"
+  | "birds"
+  | "waterfall"
+  | "ocean"
+  | "melody"
+  | "thunderstorm"
+  | "fireplace"
+  | "winter"
+  | "crickets"
+  | "leaves"
+  | "stars";
 /** Menu choices not tied to the weather. */
 export type AmbientSound = "birds" | "waterfall" | "ocean" | "melody";
-/** `weather` picks rain / wind / birds from live Berlin weather. */
+/** `weather` picks a loop from live Berlin weather, season and time of day. */
 export type SoundPreference = "off" | "weather" | AmbientSound;
 
 export const AMBIENT_SOUNDS: readonly AmbientSound[] = [

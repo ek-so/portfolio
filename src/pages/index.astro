@@ -6,7 +6,6 @@ import Band from "@/components/Band.astro";
 import Section from "@/components/Section.astro";
 import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
-import SocialProof from "@/components/SocialProof.astro";
 import ServiceTags from "@/components/ServiceTags.astro";
 import WaveHand from "@/components/WaveHand.astro";
 import Contacts from "@/components/Contacts.astro";
@@ -98,7 +97,8 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    <SocialProof />
+    <!-- Skills strip under the hero (rails continuous). -->
+    <ServiceTags />
 
     <!-- Latest projects — uneven 12-col bento; slots 0–2 receive the flying cards -->
     <Section
@@ -156,17 +156,14 @@ const projectLayouts = [
       <Experience client:visible items={experience} />
     </Section>
 
-    <!-- Skills strip between Experience and Kind words (rails continuous). -->
-    <ServiceTags />
-
-    <!-- Kind words + Figma-style review pins. Rails/marks off; ServiceTags above
+    <!-- Kind words + Figma-style review pins. Rails/marks off; Experience above
          keeps rails + bottom marks on the shared edge. Height = 10×56px cells. -->
     <Block
       id="reviews"
       rails={false}
       marks={false}
       bottomBorder
-      background="bg-page bg-grid"
+      background="bg-fill-basic bg-grid"
       class="relative isolate flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
     >
       {/* Copy under pins; open cards/pins stack above heading + LinkedIn CTA. */}
@@ -190,7 +187,7 @@ const projectLayouts = [
             target="_blank"
             rel="noreferrer"
             class={cn(
-              buttonVariants({ variant: "outline", size: "default" }),
+              buttonVariants({ variant: "subtle", size: "default" }),
               "pointer-events-auto",
             )}
           >
@@ -215,7 +212,7 @@ const projectLayouts = [
       marks
       bottomBorder
       markStops={petColumnStops}
-      background="bg-fill-basic"
+      background="bg-page"
       class="scroll-mt-28 overflow-visible pt-16 md:pt-24"
     >
       <Container>

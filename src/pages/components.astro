@@ -7,7 +7,7 @@ import Section from "@/components/Section.astro";
 import Container from "@/components/Container.astro";
 import FrameEdgeMarks from "@/components/FrameEdgeMarks.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
-import SocialProof from "@/components/SocialProof.astro";
+import { BerlinStatus } from "@/components/BerlinStatus";
 import ServiceTags from "@/components/ServiceTags.astro";
 import { Experience } from "@/components/Experience";
 import Languages from "@/components/Languages.astro";
@@ -40,8 +40,8 @@ import { ArrowUpRightIcon, DownloadIcon } from "lucide-react";
 const colorTokens = [
   { name: "--bg-page", swatch: "bg-page", light: "oklch(0.975 0 0)", dark: "oklch(0.16 0 0)" },
   { name: "--fill-basic", swatch: "bg-fill-basic", light: "oklch(1 0 0)", dark: "oklch(0.20 0 0)" },
-  { name: "--fill-muted", swatch: "bg-fill-muted", light: "oklch(0.97 0 0)", dark: "oklch(0.24 0 0)" },
-  { name: "--fill-soft", swatch: "bg-fill-soft", light: "oklch(0.955 0 0)", dark: "oklch(0.269 0 0)" },
+  { name: "--fill-muted", swatch: "bg-fill-muted", light: "oklch(0.96 0 0)", dark: "oklch(0.25 0 0)" },
+  { name: "--fill-soft", swatch: "bg-fill-soft", light: "oklch(0.945 0 0)", dark: "oklch(0.28 0 0)" },
   { name: "--ink", swatch: "bg-primary", light: "oklch(0.145 0 0)", dark: "oklch(0.985 0 0)" },
   { name: "--ink-inverse", swatch: "bg-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
   { name: "--ink-muted", swatch: "bg-muted", light: "oklch(0.55 0 0)", dark: "oklch(0.708 0 0)" },
@@ -245,8 +245,8 @@ const spaceTokens = [
   { name: "--badge-size", value: "12px", note: "Card badge text" },
   { name: "--badge-blur", value: "10px", note: "Card badge backdrop blur" },
   { name: "--badge-radius", value: "var(--radius-full)", note: "Card badge pill" },
-  { name: "--status-emoji-size", value: "18px", note: "Berlin strip emoji (globe, clock)" },
-  { name: "--weather-icon-size", value: "26px", note: "3D weather icon in the Berlin strip" },
+  { name: "--status-emoji-size", value: "18px", note: "BerlinStatus emoji (globe, clock)" },
+  { name: "--weather-icon-size", value: "26px", note: "BerlinStatus 3D weather icon" },
   { name: "--globe-spin", value: "2.4s", note: "SpinningGlobe cycle" },
   { name: "--link-dot", value: "1.5px", note: "link-text dot size" },
   { name: "--link-draw-ms / --link-erase-ms", value: "420ms / 280ms", note: "link-text redraw / erase speed" },
@@ -302,6 +302,7 @@ const unusedComponents = [
 
 const buttonSamples = [
   { variant: "outline" as const, label: "outline · CV / CTAs" },
+  { variant: "subtle" as const, label: "subtle · More on LinkedIn" },
   { variant: "menu" as const, label: "menu · nav links" },
   { variant: "default" as const, label: "default · primary" },
 ] as const;
@@ -601,8 +602,8 @@ const samplePet = petProjects[0]!;
         <h3 class="font-medium text-primary">SiteHeader</h3>
         <p class="font-mono text-xs text-muted">
           BaseLayout · sticky · rails · marks · buttonVariants menu/outline ·
-          HeaderStripHandoff (settings icon reveals Sound + Mode icons and a
-          close ✕ once the Berlin strip scrolls away)
+          HeaderSettings (always next to the name: settings icon reveals
+          SiteSettings — Sound menu (Popover) + Mode icons — and a close ✕)
         </p>
         <div
           class="relative overflow-hidden border border-outline bg-page"
@@ -674,7 +675,7 @@ const samplePet = petProjects[0]!;
         </p>
         <Band rails={false} marks={false} border="none">
           <p class="text-sm text-muted">
-            Narrow full-bleed row (SocialProof / CTAs / footer credit).
+            Narrow full-bleed row (CTAs / footer credit).
           </p>
         </Band>
       </article>
@@ -728,14 +729,13 @@ const samplePet = petProjects[0]!;
       </article>
 
       <article class="space-y-3 border-t border-outline pt-8">
-        <h3 class="font-medium text-primary">SocialProof</h3>
+        <h3 class="font-medium text-primary">BerlinStatus</h3>
         <p class="font-mono text-xs text-muted">
-          Berlin strip: BerlinStatus (SpinningGlobe · BerlinClock · 3D weather
-          icon + temp · condition) · SiteSettings strip (Sound menu = Popover ·
-          theme)
+          SpinningGlobe · BerlinClock · 3D weather icon + temp · condition ·
+          client:visible · inside Contacts ("Based in")
         </p>
-        <div class="overflow-hidden border border-outline">
-          <SocialProof />
+        <div class="border border-outline p-6">
+          <BerlinStatus client:visible />
         </div>
       </article>
 
@@ -784,7 +784,7 @@ const samplePet = petProjects[0]!;
       <article class="space-y-3 border-t border-outline pt-8">
         <h3 class="font-medium text-primary">ServiceTags</h3>
         <p class="font-mono text-xs text-muted">
-          services[] · marquee · mask-fade-x
+          services[] · marquee · mask-fade-x · white strip under the hero
         </p>
         <div class="overflow-hidden border border-outline">
           <ServiceTags />

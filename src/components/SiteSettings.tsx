@@ -1,7 +1,6 @@
 import * as React from "react";
 import {
   CheckIcon,
-  ChevronDownIcon,
   MonitorIcon,
   MoonIcon,
   SunIcon,
@@ -64,22 +63,6 @@ export function ThemeIcon({ theme }: { theme: ThemePreference }) {
 
 function notifyPreferences() {
   window.dispatchEvent(new Event(PREFERENCES_EVENT));
-}
-
-/** Visible label for the current theme on the strip button. */
-function themeText(theme: ThemePreference): string {
-  switch (theme) {
-    case "light":
-      return "Light mode";
-    case "dark":
-      return "Dark mode";
-    case "system":
-      return "Device mode";
-    default: {
-      const _exhaustive: never = theme;
-      return _exhaustive;
-    }
-  }
 }
 
 function soundName(sound: SoundPreference): string {
@@ -199,12 +182,10 @@ export function useSitePreferences() {
 type SoundMenuProps = {
   sound: SoundPreference;
   onChoose: (next: SoundPreference) => void;
-  /** `label` — strip button with current sound name; `icon` — header icon button. */
-  trigger: "label" | "icon";
 };
 
 /** Sound picker: Berlin weather, then fixed loops; "Sound off" pinned at the bottom while playing. */
-function SoundMenu({ sound, onChoose, trigger }: SoundMenuProps) {
+function SoundMenu({ sound, onChoose }: SoundMenuProps) {
   const [open, setOpen] = React.useState(false);
   const [weatherNow, setWeatherNow] = React.useState<SoundTrack | null>(null);
   const label = `Sound: ${soundName(sound)}`;
@@ -258,27 +239,9 @@ function SoundMenu({ sound, onChoose, trigger }: SoundMenuProps) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        {trigger === "icon" ? (
-          <Button type="button" variant="menu" size="icon" aria-label={label} title={label}>
-            {icon}
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="menu"
-            size="default"
-            aria-label={label}
-            className="text-description-accent"
-          >
-            {icon}
-            {soundName(sound)}
-            <ChevronDownIcon
-              className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
-              strokeWidth={2.25}
-              aria-hidden
-            />
-          </Button>
-        )}
+        <Button type="button" variant="menu" size="icon" aria-label={label} title={label}>
+          {icon}
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -313,55 +276,27 @@ function SoundMenu({ sound, onChoose, trigger }: SoundMenuProps) {
 
 type SiteSettingsProps = {
   className?: string;
-  /**
-   * `strip` — menu buttons labelled with the current mode / sound state (Berlin band).
-   * `icons` — icon-only menu buttons (header settings cluster).
-   */
-  variant?: "strip" | "icons";
 };
 
 /**
- * Appearance (System → Light → Dark) + Sound menu.
+ * Sound menu + Appearance (System → Light → Dark) as icon-only menu buttons.
  * Theme is also applied by an inline head script to avoid a flash on load.
  */
-export function SiteSettings({
-  className,
-  variant = "strip",
-}: SiteSettingsProps) {
+export function SiteSettings({ className }: SiteSettingsProps) {
   const { theme, sound, onThemeClick, chooseSound } = useSitePreferences();
 
-  if (variant === "icons") {
-    return (
-      <div className={cn("flex items-center gap-1", className)}>
-        <SoundMenu sound={sound} onChoose={chooseSound} trigger="icon" />
-        <Button
-          type="button"
-          variant="menu"
-          size="icon"
-          aria-label={themeLabel(theme)}
-          title={themeLabel(theme)}
-          onClick={onThemeClick}
-        >
-          <ThemeIcon theme={theme} />
-        </Button>
-      </div>
-    );
-  }
-
   return (
-    <div className={cn("flex items-center", className)}>
-      <SoundMenu sound={sound} onChoose={chooseSound} trigger="label" />
+    <div className={cn("flex items-center gap-1", className)}>
+      <SoundMenu sound={sound} onChoose={chooseSound} />
       <Button
         type="button"
         variant="menu"
-        size="default"
+        size="icon"
         aria-label={themeLabel(theme)}
         title={themeLabel(theme)}
-        className="text-description-accent"
         onClick={onThemeClick}
       >
         <ThemeIcon theme={theme} />
-        {themeText(theme)}
       </Button>
     </div>
   );

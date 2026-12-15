@@ -30,6 +30,8 @@ export const cn = createCn({
       ],
       /** Custom radius token, so `rounded-md` etc. can override the button's `rounded-pill`. */
       rounded: [{ rounded: ["pill"] }],
+      /** `bg-grid` is a pattern, so it must not drop the background colour next to it. */
+      "bg-image": [{ bg: ["grid"] }],
     },
   },
 });

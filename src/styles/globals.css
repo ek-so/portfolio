@@ -40,7 +40,7 @@
   /* Experience entries, card descriptions; ~1rem under lead */
   --text-body: var(--size-body);
   --text-body--line-height: 1.5;
-  /* SocialProof strip — same size/lh as Body, weight 500 */
+  /* Same size/lh as Body, weight 500 */
   --text-body-accent: var(--size-body);
   --text-body-accent--line-height: 1.5;
   --text-body-accent--font-weight: 500;
@@ -120,7 +120,7 @@
   --size-h4: clamp(1rem, 0.96rem + 0.35vw, 1.125rem);
   /* Matches former hero `text-lg`; slightly smaller on narrow viewports */
   --size-lead: clamp(1rem, 0.96rem + 0.4vw, 1.125rem);
-  /* Body / Body Accent — card descriptions + SocialProof strip; under lead */
+  /* Body / Body Accent — card descriptions; under lead */
   --size-body: 1rem;
   /* Description family — work meta, roles, chips, quotes, footer, review name */
   --size-description: 0.875rem;
@@ -192,8 +192,8 @@
   --bg-page: oklch(0.975 0 0);
   /* Fills */
   --fill-basic: oklch(1 0 0);
-  --fill-muted: oklch(0.97 0 0);
-  --fill-soft: oklch(0.955 0 0);
+  --fill-muted: oklch(0.96 0 0);
+  --fill-soft: oklch(0.945 0 0);
   /* Text */
   --ink: oklch(0.145 0 0);
   --ink-inverse: oklch(0.985 0 0);
@@ -208,8 +208,8 @@
 .dark {
   --bg-page: oklch(0.16 0 0);
   --fill-basic: oklch(0.20 0 0);
-  --fill-muted: oklch(0.24 0 0);
-  --fill-soft: oklch(0.269 0 0);
+  --fill-muted: oklch(0.25 0 0);
+  --fill-soft: oklch(0.28 0 0);
   --ink: oklch(0.985 0 0);
   --ink-inverse: oklch(0.205 0 0);
   --ink-muted: oklch(0.708 0 0);

@@ -12,6 +12,9 @@ const buttonVariants = cva(
           "bg-primary text-inverse shadow-float hover:bg-primary/90",
         outline:
           "border border-outline bg-fill-basic text-subtle shadow-pill transition-[box-shadow,border-color,background-color,color] hover:border-outline-hover hover:text-primary hover:bg-fill-basic hover:shadow-[0_4px_20px_rgb(0_0_0/0.07)]",
+        /** Quiet outline on --fill-muted (hover --fill-soft), no shadow (secondary links like More on LinkedIn). */
+        subtle:
+          "border border-outline bg-fill-muted text-subtle transition-[border-color,background-color,color] hover:border-outline-hover hover:bg-fill-soft hover:text-primary",
         secondary:
           "bg-fill-soft text-primary shadow-pill hover:bg-fill-soft",
         ghost: "hover:bg-fill-soft hover:text-primary",

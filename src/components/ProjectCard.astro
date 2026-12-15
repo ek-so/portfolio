@@ -18,7 +18,7 @@ interface Props {
   /** Where the meta/title reveal sits. Alternates across the Work grid. */
   caption?: "top" | "bottom";
   /**
-   * Pet Projects: beige fills the square cell on hover; outlined image frame moves.
+   * Pet Projects: the square cell turns white on hover; outlined image frame moves.
    * Work stays on the default media hover.
    */
   hover?: "media" | "card";
@@ -42,7 +42,7 @@ const {
 const mediaRadius = "rounded-card-inner";
 /**
  * Shared chrome: Hamza pad / radius / rest shadow.
- * Pet and Work rest on white `--fill-basic`. Work picks up hover shadow.
+ * Work rests on white `--fill-basic` and picks up hover shadow; the Pet cell rests on the page and turns white on hover.
  */
 const mediaCardChrome =
   "overflow-hidden rounded-card bg-fill-basic p-(--card-pad) shadow-card";
@@ -61,7 +61,7 @@ const workBadgePos =
   class={cn(
     "project-card group flex min-h-0 min-w-0 flex-col",
     stacked
-      ? "overflow-visible bg-fill-basic"
+      ? "overflow-visible"
       : cn("overflow-hidden", mediaCardChrome),
     className,
   )}
@@ -213,7 +213,7 @@ const workBadgePos =
   }
 
   /*
-   * Pet hover (besides image Y shift): beige media cell + darker frame border.
+   * Pet hover (besides image Y shift): page-grey cell turns white + frame shadow.
    * No card lift, no shadow change, no rotation.
    */
   .project-card[data-hover="card"] {
@@ -231,7 +231,7 @@ const workBadgePos =
   }
 
   .project-card[data-hover="card"]:hover .project-card-media {
-    background-color: var(--fill-muted);
+    background-color: var(--fill-basic);
     transition-delay: 220ms;
   }
 

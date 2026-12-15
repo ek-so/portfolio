@@ -46,7 +46,8 @@ Compose pages from these instead of one-off markup:
 | Band | `Band.astro` | Narrow full-bleed row; always `py-(--band-py)` (24px) top + bottom (Block) |
 | Pill | `Pill.astro` | Status / meta badges |
 | Section | `Section.astro` | Tall content Block with header; optional `grid`, `rails`, `marks` |
-| SocialProof | `SocialProof.astro` | Client avatars + logo strip |
+| HeaderSettings | `HeaderSettings.tsx` | Settings icon next to the name → Sound + Mode icons + close (`client:load`) |
+| ServiceTags | `ServiceTags.astro` | White marquee strip of skills under the hero |
 | ProjectCard | `ProjectCard.astro` | Work item |
 | Quote | `Quote.astro` | Testimonial (`featured` for big centered quote) |
 | Marquee | `Marquee.astro` | Scrolling skill strip |

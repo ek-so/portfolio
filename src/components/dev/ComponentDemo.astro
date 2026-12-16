@@ -15,15 +15,15 @@ const { id, name, path, props: propsNote, class: className } = Astro.props;
 
 <section
   id={id}
-  class={cn("scroll-mt-28 border-b border-outline", className)}
+  class={cn("scroll-mt-28 border-b border-basic", className)}
 >
   <div
-    class="border-b border-outline bg-fill-muted/60 px-(--content-px-narrow) py-4 md:px-(--content-px)"
+    class="border-b border-basic bg-fill-muted/60 px-(--content-px-narrow) py-4 md:px-(--content-px)"
   >
     <h2 class="font-display text-lg font-medium tracking-tight text-primary">
       {name}
     </h2>
-    <p class="mt-1 font-mono text-xs text-muted">{path}</p>
+    <p class="mt-1 font-mono text-xs text-subdued">{path}</p>
     {
       propsNote && (
         <p class="mt-1 font-mono text-[11px] leading-relaxed text-subtle">
@@ -32,7 +32,7 @@ const { id, name, path, props: propsNote, class: className } = Astro.props;
       )
     }
   </div>
-  <div class="bg-page bg-grid">
+  <div class="bg-fill-subdued bg-grid">
     <slot />
   </div>
 </section>

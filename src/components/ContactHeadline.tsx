@@ -148,7 +148,7 @@ export function ContactHeadline({ className }: ContactHeadlineProps) {
           </span>
         </span>
       </span>
-      <span className="block text-[color-mix(in_oklab,var(--ink)_58%,var(--bg-page))]">
+      <span className="block text-[color-mix(in_oklab,var(--text-basic)_58%,var(--fill-subdued))]">
         incredible things together
       </span>
 

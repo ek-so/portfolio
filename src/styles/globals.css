@@ -62,39 +62,41 @@
   --text-caption-accent: var(--size-caption);
   --text-caption-accent--line-height: 1.5;
   --text-caption-accent--font-weight: 500;
-  --shadow-soft: var(--elevation-soft);
+  --shadow-dimmed: var(--elevation-dimmed);
   --shadow-float: var(--elevation-float);
   --shadow-pill: var(--elevation-pill);
+  --shadow-pill-hover: var(--elevation-pill-hover);
   --shadow-card: var(--elevation-card);
   --shadow-card-hover: var(--elevation-card-hover);
 
   --radius-card: var(--radius-5xl);
   --radius-card-inner: calc(var(--radius-5xl) - var(--card-pad));
-  --color-badge-fill: var(--badge-fill);
-  --color-badge-ink: var(--badge-ink);
-
   /* Content widths → max-w-landing / max-w-reading */
   --container-landing: var(--width-landing);
   --container-reading: var(--width-reading);
 
-  /* Role colors → bg-page, bg-fill-basic, text-primary, border-outline, … */
-  --color-page: var(--bg-page);
+  /* Role colors → bg-fill-*, text-*, border-basic / border-dimmed, … */
   --color-fill-basic: var(--fill-basic);
+  --color-fill-subdued: var(--fill-subdued);
   --color-fill-muted: var(--fill-muted);
-  --color-fill-soft: var(--fill-soft);
-  --color-primary: var(--ink);
-  --color-inverse: var(--ink-inverse);
-  --color-muted: var(--ink-muted);
-  --color-subtle: var(--ink-subtle);
-  --color-outline: var(--border-subtle);
-  --color-outline-hover: var(--border-hover);
+  --color-fill-dimmed: var(--fill-dimmed);
+  --color-fill-glass: var(--fill-glass);
+  --color-primary: var(--text-basic);
+  --color-inverse: var(--text-inverse);
+  --color-subdued: var(--text-subdued);
+  --color-subtle: var(--text-subtle);
+  /* Border tokens — utilities: border-basic, border-solid, bg-basic, ring-dimmed, … */
+  --color-basic: var(--border-basic);
+  --color-dimmed: var(--border-dimmed);
+  /* Selected / emphasis outline — same ink as text-basic (not the border-style utility). */
+  --color-solid: var(--border-solid);
   --color-success: var(--success);
 }
 
 :root {
   /* Launchfolio-inspired palette: grayscale + one success green */
-  /* S → 5XL, 4px steps. S is the comment-pin bottom-left corner. */
-  --radius-s: 4px;
+  /* S → 5XL. S is the comment-pin bottom-left corner. */
+  --radius-s: 2px;
   --radius-m: 8px;
   --radius-l: 12px;
   --radius-xl: 16px;
@@ -129,15 +131,13 @@
   /* Mono / Mono Caps — same size as caption */
   --size-mono: 0.75rem;
 
-  --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --elevation-dimmed: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.14);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
-  /* Work/pet chrome — Hamza .wk-frame --elevation-custom */
-  --elevation-card: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
-    0 2px 4px 0 rgb(0 0 0 / 0.04);
-  /* Hover = custom-hover + paper */
-  --elevation-card-hover: 0 0 0 1px var(--border-hover),
-    0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06),
+  --elevation-pill-hover: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 20px rgb(0 0 0 / 0.1);
+  /* Card lift (ring comes from border-basic / border-dimmed on cards) */
+  --elevation-card: 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
+  --elevation-card-hover: 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06),
     0 1px 3px -1px rgb(0 0 0 / 0.04), 0 8px 24px -6px rgb(0 0 0 / 0.07);
 
   --width-landing: 87.5rem; /* 1400px — landing / marketing pages */
@@ -161,18 +161,12 @@
   --card-pad: 4px;
   /* Alias used by ProjectCard rim */
   --card-media-inset: var(--card-pad);
-  /* Hamza .wk-date glass pill on media */
+  /* NDA / meta pill on card media — fill-muted + border-basic + text-basic */
   --badge-height: 24px;
   --badge-pad-x: 10px;
   --badge-radius: var(--radius-full);
   --badge-size: 12px;
-  --badge-fill: rgb(255 255 255 / 0.16);
-  --badge-ink: #fff;
-  --badge-ring: inset 0 0 0 1px rgb(255 255 255 / 0.22);
-  --badge-blur: 10px;
   --badge-inset: 12px;
-  /* Menu button hover — darken what's beneath (header supplies the blur) */
-  --glass-dark-fill: rgb(0 0 0 / 0.07);
   /* Pet column: shared inset from grid lines to image mini-card (~40px to text) */
   --pet-inset: 40px;
   /* Clearance between revealed description and the image frame on hover */
@@ -187,52 +181,54 @@
   /* SiteHeader: band pad + h-10 control + border-b — keep in sync with SiteHeader.astro */
   --site-header-height: calc(var(--band-py) * 2 + 2.5rem + 1px);
   --sticky-gap-below-menu: 48px;
+  /* Top overscroll travel — PageFrame rail bridge covers this under the sticky header */
+  --page-bounce: 28px;
 
-  /* Background */
-  --bg-page: oklch(0.975 0 0);
   /* Fills */
   --fill-basic: oklch(1 0 0);
+  --fill-subdued: oklch(0.975 0 0);
   --fill-muted: oklch(0.96 0 0);
-  --fill-soft: oklch(0.945 0 0);
+  --fill-dimmed: oklch(0.945 0 0);
+  /* Menu / glass wash — 10% dark on light; apply with .glass (bg + blur) */
+  --fill-glass: rgb(0 0 0 / 0.08);
   /* Text */
-  --ink: oklch(0.145 0 0);
-  --ink-inverse: oklch(0.985 0 0);
-  --ink-muted: oklch(0.55 0 0);
-  --ink-subtle: oklch(0.42 0 0);
-  /* Outline + hover/focus border */
-  --border-subtle: oklch(0.9 0 0);
-  --border-hover: oklch(0.84 0 0);
+  --text-basic: oklch(0.145 0 0);
+  --text-inverse: oklch(0.985 0 0);
+  --text-subdued: oklch(0.60 0 0);
+  --text-subtle: oklch(0.42 0 0);
+  /* Outline + dimmed (hover/focus, marks) — hairline on --fill-subdued / --fill-basic */
+  --border-basic: oklch(0.91 0 0);
+  --border-dimmed: oklch(0.88 0 0);
+  /* Selected comment / strong outline — matches --text-basic */
+  --border-solid: var(--text-basic);
   --success: oklch(0.68 0.2 152);
 }
 
 .dark {
-  --bg-page: oklch(0.16 0 0);
   --fill-basic: oklch(0.20 0 0);
+  --fill-subdued: oklch(0.16 0 0);
   --fill-muted: oklch(0.25 0 0);
-  --fill-soft: oklch(0.28 0 0);
-  --ink: oklch(0.985 0 0);
-  --ink-inverse: oklch(0.205 0 0);
-  --ink-muted: oklch(0.708 0 0);
-  --ink-subtle: oklch(0.72 0 0);
+  --fill-dimmed: oklch(0.28 0 0);
+  --fill-glass: rgb(255 255 255 / 0.1);
+  --text-basic: oklch(0.985 0 0);
+  --text-inverse: oklch(0.205 0 0);
+  --text-subdued: oklch(0.76 0 0);
+  --text-subtle: oklch(0.72 0 0);
   /*
-    Subtle line on dark paper (~0.30 L): a bit more prominent than a hairline
-    against --bg-page 0.16, never near-white.
+    Subtle line on dark paper: soft hairline against page --fill-subdued,
+    never near-white.
   */
-  --border-subtle: oklch(0.30 0 0);
-  --border-hover: oklch(0.4 0 0);
+  --border-basic: oklch(0.28 0 0);
+  --border-dimmed: oklch(0.34 0 0);
+  --border-solid: var(--text-basic);
   --success: oklch(0.72 0.19 152);
-  --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --elevation-dimmed: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   --elevation-float: 0 16px 48px rgb(0 0 0 / 0.45);
   --elevation-pill: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.3);
-  --elevation-card: 0 0 0 1px rgb(255 255 255 / 0.1),
-    0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4);
-  --elevation-card-hover: 0 0 0 1px var(--border-hover),
-    0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4),
+  --elevation-pill-hover: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 20px rgb(0 0 0 / 0.4);
+  --elevation-card: 0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4);
+  --elevation-card-hover: 0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 4px 0 rgb(0 0 0 / 0.4),
     0 1px 3px -1px rgb(0 0 0 / 0.5), 0 8px 24px -6px rgb(0 0 0 / 0.7);
-  --badge-fill: rgb(255 255 255 / 0.14);
-  --badge-ink: #fff;
-  --badge-ring: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-  --glass-dark-fill: rgb(0 0 0 / 0.32);
 }
 
 @property --page-pull {
@@ -243,7 +239,7 @@
 
 #page-elastic {
   --page-pull: 0;
-  transform: translate3d(0, calc(var(--page-pull) * 28px), 0);
+  transform: translate3d(0, calc(var(--page-pull) * var(--page-bounce)), 0);
 }
 
 #page-elastic.is-bounce {
@@ -258,7 +254,7 @@
   }
   40% {
     --page-pull: 1;
-    transform: translate3d(0, 28px, 0);
+    transform: translate3d(0, var(--page-bounce), 0);
   }
 }
 
@@ -292,7 +288,7 @@
 
 @layer base {
   * {
-    @apply border-outline outline-outline-hover/50;
+    @apply border-basic outline-dimmed/50;
   }
 
   html {
@@ -305,7 +301,7 @@
   }
 
   body {
-    @apply bg-page font-sans text-primary antialiased;
+    @apply bg-fill-subdued font-sans text-primary antialiased;
   }
 
   h1,
@@ -446,6 +442,8 @@
  * left → right. Dot period is in px, so shrinking the tile never rescales dots.
  */
 @utility link-text {
+  /* Inherit surrounding text; hover/focus → text-basic. Dotted underline erases on hover. */
+  color: inherit;
   text-decoration: none;
   background-image: repeating-linear-gradient(
     to right,
@@ -460,7 +458,7 @@
     background-size var(--link-draw-ms) cubic-bezier(0.65, 0, 0.35, 1);
   &:hover,
   &:focus-visible {
-    color: var(--ink-muted);
+    color: var(--text-basic);
     background-size: 0% var(--link-dot);
     transition:
       color 180ms ease-out,
@@ -476,6 +474,14 @@
   letter-spacing: 0.02em;
 }
 
+/*
+ * Selected / emphasis border color (--border-solid = text-basic ink).
+ * Overrides Tailwind’s border-style `border-solid` (redundant — `border` is already solid).
+ */
+@utility border-solid {
+  border-color: var(--border-solid);
+}
+
 /* Named radius scale — not rounded-s / rounded-l (those are logical sides). */
 @utility rounded-s {
   border-radius: var(--radius-s);
@@ -489,7 +495,7 @@
   border-radius: var(--radius-l);
 }
 
-/* Hamza .wk-date — glass pill on card media (NDA / tags) */
+/* NDA / meta pill on card media */
 @utility card-badge {
   pointer-events: none;
   position: absolute;
@@ -499,11 +505,9 @@
   height: var(--badge-height);
   padding: 0 var(--badge-pad-x);
   border-radius: var(--badge-radius);
-  background: var(--badge-fill);
-  color: var(--badge-ink);
-  box-shadow: var(--badge-ring);
-  backdrop-filter: blur(var(--badge-blur));
-  -webkit-backdrop-filter: blur(var(--badge-blur));
+  border: 1px solid var(--border-basic);
+  background: var(--fill-muted);
+  color: var(--text-basic);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--badge-size);
   font-weight: 500;
@@ -514,11 +518,13 @@
 }
 
 /*
- * Darken — menu hover. No own backdrop-filter: the sticky header already
- * blurs the page, and a nested backdrop-filter makes Chrome flash on hover.
+ * Glass wash — menu hover etc. 10% dark on light / 10% light on dark + blur.
+ * Named `glass` (not fill-glass) so it doesn’t clash with SVG fill-* utilities.
  */
-@utility glass-dark {
-  background: var(--glass-dark-fill);
+@utility glass {
+  background-color: var(--fill-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Mono Caps — uppercase mono labels (section labels, NDA, pin initials) */
@@ -593,22 +599,26 @@
 }
 
 /* Soft graph paper — opt in per section with `grid` on Section, or class `bg-grid`.
-   Thin border-token lines, ~56px square cells (~17% over 48), centered on the frame. */
+   Cell size = content-frame width ÷ even column count, so the frame always
+   holds an even number of squares (default 20). Origin on the left rail. */
 @utility bg-grid {
+  --grid-cols: 20;
+  --grid-cell: calc(min(100vw, var(--frame-max)) / var(--grid-cols));
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--border-subtle) 70%, transparent) 1px,
+      color-mix(in oklab, var(--border-basic) 70%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--border-subtle) 70%, transparent) 1px,
+      color-mix(in oklab, var(--border-basic) 70%, transparent) 1px,
       transparent 1px
     );
-  background-size: 56px 56px;
-  /* Nudge 1px up so the first grid rule doesn’t sit on the block’s top border. */
-  background-position: center -1px;
+  background-size: var(--grid-cell) var(--grid-cell);
+  /* Left content-frame rail; −1px Y so the first rule isn’t on the top border. */
+  background-position:
+    max(0px, calc((100vw - min(100vw, var(--frame-max))) / 2)) -1px;
 }
 
 /* Square dot paper on ::before so the fade mask never touches the block’s content.
@@ -626,7 +636,7 @@
     /* 1.5px square dot in each tile's top-left corner. */
     background-image: conic-gradient(
       from 270deg at 1.5px 1.5px,
-      var(--ink-muted) 25%,
+      var(--text-subdued) 25%,
       transparent 0
     );
     background-size: 12px 12px;
@@ -648,7 +658,7 @@
     pointer-events: none;
     background-image: conic-gradient(
       from 270deg at 1.5px 1.5px,
-      var(--ink-muted) 25%,
+      var(--text-subdued) 25%,
       transparent 0
     );
     background-size: 12px 12px;

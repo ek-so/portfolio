@@ -7,17 +7,21 @@ interface Props {
 }
 
 const { class: className, style } = Astro.props;
+
+/** Odd size so it can center on a 1px stroke without a half-pixel remainder. */
+const size = 7;
+const half = size / 2;
 ---
 
 <!--
   Shared notebook intersection mark: sits on a horizontal × vertical crossing.
-  Parent positions with left/top; this centers on that point.
+  Parent passes the stroke center as left/top; we offset by half the square.
 -->
 <span
   aria-hidden="true"
   class={cn(
-    "pointer-events-none absolute z-[2] size-1.5 -translate-x-1/2 -translate-y-1/2 bg-outline",
+    "pointer-events-none absolute z-[2] bg-(--border-dimmed)",
     className,
   )}
-  style={style}
+  style={`width:${size}px;height:${size}px;margin-left:-${half}px;margin-top:-${half}px;${style ?? ""}`}
 ></span>

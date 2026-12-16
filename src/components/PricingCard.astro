@@ -25,10 +25,10 @@ const {
 
 <article
   class={cn(
-    "flex h-full flex-col gap-6 rounded-2xl border p-6 shadow-soft md:p-8",
+    "flex h-full flex-col gap-6 rounded-2xl border p-6 shadow-dimmed md:p-8",
     featured
       ? "border-primary bg-primary text-inverse"
-      : "border-outline/70 bg-fill-basic text-primary",
+      : "border-basic/70 bg-fill-basic text-primary",
   )}
 >
   <div class="space-y-3">
@@ -42,7 +42,7 @@ const {
         )
       }
     </div>
-    <p class={cn("text-sm leading-relaxed", featured ? "text-inverse/75" : "text-muted")}>
+    <p class={cn("text-sm leading-relaxed", featured ? "text-inverse/75" : "text-subdued")}>
       {description}
     </p>
   </div>
@@ -51,7 +51,7 @@ const {
     <p class="font-display text-4xl tracking-tight md:text-5xl">{price}</p>
     {
       period && (
-        <p class={cn("pb-1 text-sm", featured ? "text-inverse/70" : "text-muted")}>
+        <p class={cn("pb-1 text-sm", featured ? "text-inverse/70" : "text-subdued")}>
           {period}
         </p>
       )

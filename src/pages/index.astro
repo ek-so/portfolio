@@ -69,12 +69,12 @@ const projectLayouts = [
       <Container class="flex flex-col items-center gap-5 text-center md:gap-6">
         <div class="relative z-20 w-full space-y-6">
           <h1 class="text-h1 text-balance">
-            <span class="block text-muted">Hey there, I'm Kate <WaveHand /></span>
+            <span class="block text-subdued">Hey there, I'm Kate <WaveHand /></span>
             <span class="block text-primary">
               Product designer for 12+ years
             </span>
           </h1>
-          <p class="mx-auto max-w-2xl text-lead text-muted">
+          <p class="mx-auto max-w-2xl text-lead text-subtle">
             I started in an agency, then moved into product. I've worked on both
             B2C and B2B, across large companies and small startups. Currently at{" "}
             <a
@@ -151,52 +151,53 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Experience — header tops align with first years; copy TBD -->
-    <Section id="experience">
+    <!-- Experience — header tops align with first years; copy TBD.
+         Bottom marks owned by Reviews (z-30) so dots aren’t covered. -->
+    <Section id="experience" marks={false}>
       <Experience client:visible items={experience} />
     </Section>
 
-    <!-- Kind words + Figma-style review pins. Rails/marks off; Experience above
-         keeps rails + bottom marks on the shared edge. Height = 10×56px cells. -->
+    <!-- Kind words + Figma-style review pins. Graph paper only (no frame rails —
+         those read as extra lines on the grid). Owns edge marks/dots on both
+         shared edges. Height = 10 even rows × --grid-cell (from bg-grid). -->
     <Block
       id="reviews"
       rails={false}
-      marks={false}
+      marks
+      markEdge="both"
       bottomBorder
       background="bg-fill-basic bg-grid"
-      class="relative isolate flex h-[560px] scroll-mt-28 items-center justify-center overflow-visible"
+      class="relative z-30 flex h-[calc(var(--grid-cell)*10)] scroll-mt-28 items-center justify-center overflow-visible"
     >
       {/* Copy under pins; open cards/pins stack above heading + LinkedIn CTA. */}
-      <Container class="relative z-0">
-        <div class="pointer-events-none flex flex-col items-center gap-6 text-center">
-          <div class="space-y-3">
-            <p
-              class="text-mono-caps text-muted"
-            >
-              Reviews
-            </p>
-            <Handwriting
-              client:visible
-              as="h2"
-              text="Kind words from my colleagues"
-              className="text-[calc(var(--size-h2)*1.4)] text-primary"
-            />
-          </div>
-          <a
-            href={reviewsMoreHref}
-            target="_blank"
-            rel="noreferrer"
-            class={cn(
-              buttonVariants({ variant: "subtle", size: "default" }),
-              "pointer-events-auto",
-            )}
-          >
-            More on LinkedIn
-            <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
-          </a>
+      <div
+        class="pointer-events-none z-0 flex flex-col items-center gap-10 text-center"
+      >
+        <div
+          class="flex w-max max-w-[min(100vw-2rem,56rem)] flex-col items-center gap-2 whitespace-nowrap"
+        >
+          <p class="text-mono-caps text-subdued">Reviews</p>
+          <Handwriting
+            client:visible
+            as="h2"
+            text="Kind words from my colleagues"
+            className="m-0 text-[4.4625rem] text-primary"
+          />
         </div>
-      </Container>
-      {/* Wrapper beats island stacking so pins sit above copy; open card highest. */}
+        <a
+          href={reviewsMoreHref}
+          target="_blank"
+          rel="noreferrer"
+          class={cn(
+            buttonVariants({ variant: "subtle", size: "default" }),
+            "pointer-events-auto",
+          )}
+        >
+          More on LinkedIn
+          <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
+        </a>
+      </div>
+      {/* Pins/cards must paint over Pet projects below (section z-30 + overflow visible). */}
       <div
         class="pointer-events-none absolute inset-0 z-20 overflow-visible"
         data-review-pins-layer=""
@@ -212,13 +213,13 @@ const projectLayouts = [
       marks
       bottomBorder
       markStops={petColumnStops}
-      background="bg-page"
-      class="scroll-mt-28 overflow-visible pt-16 md:pt-24"
+      background="bg-fill-subdued"
+      class="relative z-0 scroll-mt-28 overflow-visible pt-16 md:pt-24"
     >
       <Container>
         {/* mb matches section pt so space under title = space above eyebrow */}
         <div class="mb-16 space-y-3 md:mb-24">
-          <p class="text-mono-caps text-muted">Pet projects</p>
+          <p class="text-mono-caps text-subdued">Pet projects</p>
           <h2 class="text-h1 text-primary text-pretty">
             Things I build on the side
           </h2>
@@ -226,7 +227,7 @@ const projectLayouts = [
       </Container>
 
       <!-- Full page-width rule under the header (beyond the content frame). -->
-      <div class="relative border-t border-outline" aria-hidden="true">
+      <div class="relative border-t border-basic" aria-hidden="true">
         <FrameEdgeMarks edge="top" stops={petColumnStops} />
       </div>
 
@@ -238,7 +239,7 @@ const projectLayouts = [
               <div
                 class={cn(
                   "relative min-h-0 overflow-visible",
-                  index < petColumns.length - 1 && "border-r border-outline",
+                  index < petColumns.length - 1 && "border-r border-basic",
                 )}
               >
                 <ProjectCard
@@ -257,8 +258,8 @@ const projectLayouts = [
       </Container>
     </Block>
 
-    {/* Owns the light GridSquares on the shared edge; z-[1] keeps their lower half above the dark footer. */}
-    <Band class="dots-fade z-[1]" contentClass="flex justify-center pb-56">
+    {/* No edge marks here — footer owns the shared-edge squares in dark tokens. */}
+    <Band marks={false} class="dots-fade" contentClass="flex justify-center pb-56">
       <a
         href="#pet-projects"
         class={cn(buttonVariants({ variant: "outline", size: "default" }))}
@@ -268,28 +269,29 @@ const projectLayouts = [
       </a>
     </Band>
 
-    <!-- Contacts + footer: dark band; rails + bottom marks (the band above owns the shared top edge).
+    <!-- Contacts + footer: dark band. Owns shared-edge GridSquares (markEdge both)
+         so the last square is already dark; z-[1] keeps their upper half above the band.
          Overflow clip stays on the inner shell. -->
     <Block
       as="footer"
       id="contact"
       rails
       marks
-      markEdge="bottom"
+      markEdge="both"
       bottomBorder
       railTone="dark"
-      background="bg-page"
-      class="dark dots-fade-out scroll-mt-28 text-primary"
+      background="bg-fill-subdued"
+      class="dark dots-fade-out relative z-[1] scroll-mt-28 text-primary"
     >
       <div class="overflow-hidden">
         <Container class="footer-lift flex flex-col pt-16 md:pt-24">
-          <p class="text-mono-caps mb-3 text-muted">Contacts</p>
+          <p class="text-mono-caps mb-3 text-subdued">Contacts</p>
           <ContactHeadline client:visible />
           <div class="mt-16 rounded-(--radius-2xl) bg-fill-basic p-8 shadow-card md:mt-24 md:p-10">
             <Contacts contacts={contacts} contactForm={contactForm} iconLinks={iconLinks} languages={languages} />
           </div>
           <p
-            class="text-description mt-8 text-[color-mix(in_oklab,var(--ink)_48%,var(--bg-page))]"
+            class="text-description mt-8 text-[color-mix(in_oklab,var(--text-basic)_48%,var(--fill-subdued))]"
           >
             ❤️ Made with love in 2027 by me and agents
           </p>

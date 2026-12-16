@@ -38,26 +38,25 @@ import { ArrowUpRightIcon, DownloadIcon } from "lucide-react";
 
 /** Role color tokens — light (:root) and dark (.dark). Name + value only. */
 const colorTokens = [
-  { name: "--bg-page", swatch: "bg-page", light: "oklch(0.975 0 0)", dark: "oklch(0.16 0 0)" },
   { name: "--fill-basic", swatch: "bg-fill-basic", light: "oklch(1 0 0)", dark: "oklch(0.20 0 0)" },
+  { name: "--fill-subdued", swatch: "bg-fill-subdued", light: "oklch(0.975 0 0)", dark: "oklch(0.16 0 0)" },
   { name: "--fill-muted", swatch: "bg-fill-muted", light: "oklch(0.96 0 0)", dark: "oklch(0.25 0 0)" },
-  { name: "--fill-soft", swatch: "bg-fill-soft", light: "oklch(0.945 0 0)", dark: "oklch(0.28 0 0)" },
-  { name: "--ink", swatch: "bg-primary", light: "oklch(0.145 0 0)", dark: "oklch(0.985 0 0)" },
-  { name: "--ink-inverse", swatch: "bg-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
-  { name: "--ink-muted", swatch: "bg-muted", light: "oklch(0.55 0 0)", dark: "oklch(0.708 0 0)" },
-  { name: "--ink-subtle", swatch: "bg-subtle", light: "oklch(0.42 0 0)", dark: "oklch(0.72 0 0)" },
-  { name: "--border-subtle", swatch: "bg-outline", light: "oklch(0.9 0 0)", dark: "oklch(0.30 0 0)" },
-  { name: "--border-hover", swatch: "bg-outline-hover", light: "oklch(0.84 0 0)", dark: "oklch(0.4 0 0)" },
+  { name: "--fill-dimmed", swatch: "bg-fill-dimmed", light: "oklch(0.945 0 0)", dark: "oklch(0.28 0 0)" },
+  { name: "--fill-glass", swatch: "bg-fill-glass", light: "rgb(0 0 0 / 0.08)", dark: "rgb(255 255 255 / 0.1)" },
+  { name: "--text-basic", swatch: "bg-primary", light: "oklch(0.145 0 0)", dark: "oklch(0.985 0 0)" },
+  { name: "--text-inverse", swatch: "bg-inverse", light: "oklch(0.985 0 0)", dark: "oklch(0.205 0 0)" },
+  { name: "--text-subdued", swatch: "bg-subdued", light: "oklch(0.60 0 0)", dark: "oklch(0.76 0 0)" },
+  { name: "--text-subtle", swatch: "bg-subtle", light: "oklch(0.42 0 0)", dark: "oklch(0.72 0 0)" },
+  { name: "--border-basic", swatch: "bg-basic", light: "oklch(0.91 0 0)", dark: "oklch(0.28 0 0)" },
+  { name: "--border-dimmed", swatch: "bg-dimmed", light: "oklch(0.88 0 0)", dark: "oklch(0.34 0 0)" },
+  { name: "--border-solid", swatch: "bg-solid", light: "= text-basic", dark: "= text-basic" },
   { name: "--success", swatch: "bg-success", light: "oklch(0.68 0.2 152)", dark: "oklch(0.72 0.19 152)" },
-  { name: "--badge-fill", swatch: "bg-badge-fill", light: "rgb(255 255 255 / 0.16)", dark: "rgb(255 255 255 / 0.14)" },
-  { name: "--badge-ink", swatch: "bg-badge-ink", light: "#fff", dark: "#fff" },
-  { name: "--glass-dark-fill", swatch: "bg-[var(--glass-dark-fill)]", light: "rgb(0 0 0 / 0.07)", dark: "rgb(0 0 0 / 0.32)" },
 ] as const;
 
 const shadowTokens = [
   {
-    name: "--elevation-soft",
-    className: "shadow-soft",
+    name: "--elevation-dimmed",
+    className: "shadow-dimmed",
     light: "0 1px 2px / 0.04, 0 8px 24px / 0.06",
     dark: "0 1px 2px / 0.3, 0 8px 24px / 0.35",
   },
@@ -68,6 +67,12 @@ const shadowTokens = [
     dark: "0 1px 2px / 0.25, 0 4px 16px / 0.3",
   },
   {
+    name: "--elevation-pill-hover",
+    className: "shadow-pill-hover",
+    light: "0 1px 2px / 0.05, 0 4px 20px / 0.1",
+    dark: "0 1px 2px / 0.3, 0 4px 20px / 0.4",
+  },
+  {
     name: "--elevation-float",
     className: "shadow-float",
     light: "0 16px 48px / 0.14",
@@ -76,14 +81,14 @@ const shadowTokens = [
   {
     name: "--shadow-card",
     className: "shadow-card",
-    light: "ring 1px / 0.06 + 0 1px 2px / 0.06 + 0 2px 4px / 0.04",
-    dark: "ring 1px / 0.10 + 0 1px 2px / 0.5 + 0 2px 4px / 0.4",
+    light: "0 1px 2px / 0.06 + 0 2px 4px / 0.04",
+    dark: "0 1px 2px / 0.5 + 0 2px 4px / 0.4",
   },
   {
     name: "--shadow-card-hover",
     className: "shadow-card-hover",
-    light: "ring --border-hover + 0 1px 2px / 0.08 + 0 2px 4px / 0.06 + paper 0 8px 24px / 0.07",
-    dark: "ring --border-hover + 0 1px 2px / 0.5 + 0 2px 4px / 0.4 + paper 0 8px 24px / 0.7",
+    light: "0 1px 2px / 0.08 + 0 2px 4px / 0.06 + paper 0 8px 24px / 0.07",
+    dark: "0 1px 2px / 0.5 + 0 2px 4px / 0.4 + paper 0 8px 24px / 0.7",
   },
 ] as const;
 
@@ -133,14 +138,14 @@ const typeSamples: TypeSample[] = [
   {
     name: "Lead",
     tag: "p",
-    className: "text-lead text-muted",
+    className: "text-lead text-subdued",
     spec: "clamp(1rem…1.125rem) · lh 1.625 · regular · muted",
     sample: "I started in an agency, then moved into product.",
   },
   {
     name: "Body",
     tag: "p",
-    className: "text-body text-muted",
+    className: "text-body text-subdued",
     spec: "1rem · lh 1.5 · regular · muted",
     sample: "A lightweight prototype for turning rough sketches into structured UI flows.",
   },
@@ -154,21 +159,21 @@ const typeSamples: TypeSample[] = [
   {
     name: "Mono Caps",
     tag: "p",
-    className: "text-mono-caps text-muted",
+    className: "text-mono-caps text-subdued",
     spec: "0.75rem · lh 1 · mono · 0.08em · uppercase",
     sample: "Selected work",
   },
   {
     name: "Mono",
     tag: "p",
-    className: "text-mono text-muted",
+    className: "text-mono text-subdued",
     spec: "0.75rem · lh 1.5 · mono · 0.02em · sentence case",
     sample: "Side project · Prototype",
   },
   {
     name: "Description",
     tag: "p",
-    className: "text-description text-muted",
+    className: "text-description text-subdued",
     spec: "0.875rem · lh 1.5 · regular",
     sample: "Sep 20–Jan 21 · Web & Mobile · Cloud",
   },
@@ -189,7 +194,7 @@ const typeSamples: TypeSample[] = [
   {
     name: "Caption",
     tag: "p",
-    className: "text-caption text-muted",
+    className: "text-caption text-subdued",
     spec: "0.75rem · lh 1.5 · regular",
     sample: "Leapsome · 2 mo ago",
   },
@@ -203,15 +208,15 @@ const typeSamples: TypeSample[] = [
   {
     name: "Handwriting",
     tag: "handwriting",
-    className: "text-[calc(var(--size-h2)*1.4)] text-primary",
-    spec: "Caveat (Tegaki bundle) · stroke-by-stroke · lh 1 · Kind words = h2 × 1.4 · footer = clamp(4rem, 11vw, 9rem)",
+    className: "text-[4.4625rem] text-primary",
+    spec: "Caveat (Tegaki bundle) · stroke-by-stroke · lh 1 · Kind words = 4.4625rem (fixed) · footer = clamp(4rem, 11vw, 9rem)",
     sample: "Kind words",
   },
   {
     name: "Inline link",
     tag: "a",
-    className: "link-text text-primary",
-    spec: "dotted underline (--link-dot) · hover/focus erases it right → left and turns --ink-muted",
+    className: "link-text",
+    spec: "inherit color · hover/focus --text-basic · dotted underline erase right → left",
     sample: "Elastic",
   },
 ];
@@ -223,7 +228,7 @@ const spaceTokens = [
   { name: "--width-landing", value: "87.5rem / 1400px", note: "Landing frame" },
   { name: "--width-reading", value: "62.5rem / 1000px", note: "Reading frame" },
   { name: "--card-pad", value: "4px", note: "Work/pet chrome inset" },
-  { name: "--badge-height", value: "24px", note: "Card glass pill" },
+  { name: "--badge-height", value: "24px", note: "Card NDA pill" },
   { name: "--badge-pad-x", value: "10px", note: "Card badge x pad" },
   { name: "--badge-inset", value: "12px", note: "Badge inset on media" },
   { name: "--card-radius", value: "var(--radius-5xl)", note: "Work/pet chrome; hero scatter uses 2XL" },
@@ -243,7 +248,6 @@ const spaceTokens = [
     note: "Experience sticky gap",
   },
   { name: "--badge-size", value: "12px", note: "Card badge text" },
-  { name: "--badge-blur", value: "10px", note: "Card badge backdrop blur" },
   { name: "--badge-radius", value: "var(--radius-full)", note: "Card badge pill" },
   { name: "--status-emoji-size", value: "18px", note: "BerlinStatus emoji (globe, clock)" },
   { name: "--weather-icon-size", value: "26px", note: "BerlinStatus 3D weather icon" },
@@ -254,7 +258,7 @@ const spaceTokens = [
 ] as const;
 
 const radiusTokens = [
-  { name: "--radius-s", value: "4px", className: "rounded-s" },
+  { name: "--radius-s", value: "2px", className: "rounded-s" },
   { name: "--radius-m", value: "8px", className: "rounded-m" },
   { name: "--radius-l", value: "12px", className: "rounded-l" },
   { name: "--radius-xl", value: "16px", className: "rounded-xl" },
@@ -270,13 +274,13 @@ const radiusTokens = [
 
 /** Custom utilities and global classes in globals.css. */
 const utilities = [
-  { name: "link-text", use: "Inline text links: dotted underline drawn / erased on hover" },
-  { name: "card-badge", use: "Glass NDA / meta pill on card media" },
-  { name: "glass-dark", use: "Menu button hover fill (--glass-dark-fill)" },
+  { name: "link-text", use: "Inline text links: inherit color, text-basic on hover; dotted underline erases" },
+  { name: "card-badge", use: "NDA / meta pill on card media (fill-muted + border-basic + text-basic)" },
+  { name: "glass", use: "Unused — prefer fill-dimmed for hover washes" },
   { name: "text-mono-caps / text-mono", use: "Mono labels (eyebrows, meta)" },
   { name: "mask-fade-x", use: "Fades the marquee edges" },
   { name: "animate-marquee", use: "ServiceTags scroll" },
-  { name: "bg-grid", use: "Soft 56px graph paper (Reviews)" },
+  { name: "bg-grid", use: "Graph paper · cell = frame ÷ 20 (even cols); origin on left rail" },
   { name: "dots-fade", use: "Square dots fading in towards the bottom (More pet projects band)" },
   { name: "dots-fade-out", use: "Square dots fading out from the top (dark footer)" },
   { name: "contact-word-in / -out", use: "ContactHeadline verb swap" },
@@ -316,14 +320,14 @@ const samplePet = petProjects[0]!;
   description="Essentials: design tokens and components used on the live site."
 >
   <main class="mx-auto w-full max-w-5xl px-6 py-12 md:px-8 md:py-16">
-    <header class="mb-12 space-y-2 border-b border-outline pb-8">
+    <header class="mb-12 space-y-2 border-b border-basic pb-8">
       <p
-        class="text-mono-caps text-muted"
+        class="text-mono-caps text-subdued"
       >
         Reference
       </p>
       <h1 class="text-h2 text-primary">Components</h1>
-      <p class="text-sm leading-relaxed text-muted">
+      <p class="text-sm leading-relaxed text-subdued">
         Tokens and building blocks imported by the live site. No decorative
         chrome — name, value, and one working sample each.
       </p>
@@ -331,19 +335,19 @@ const samplePet = petProjects[0]!;
 
     <section class="mb-16 space-y-4">
       <h2 class="text-lg font-medium text-primary">Design tokens</h2>
-      <p class="text-sm text-muted">
+      <p class="text-sm text-subdued">
         From <code class="font-mono text-xs">src/styles/globals.css</code>
       </p>
 
       <h3 class="pt-4 text-sm font-medium text-primary">Colors</h3>
-      <p class="text-xs text-muted">
+      <p class="text-xs text-subdued">
         Light = <code class="font-mono">:root</code> · Dark =
         <code class="font-mono">.dark</code> (footer / dark bands)
       </p>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[36rem] text-left text-sm">
           <thead>
-            <tr class="border-b border-outline text-muted">
+            <tr class="border-b border-basic text-subdued">
               <th class="py-2 pr-3 font-medium">Token</th>
               <th class="py-2 pr-3 font-medium">Light</th>
               <th class="py-2 font-medium">Dark</th>
@@ -352,31 +356,31 @@ const samplePet = petProjects[0]!;
           <tbody>
             {
               colorTokens.map((token) => (
-                <tr class="border-b border-outline/70 align-top">
+                <tr class="border-b border-basic/70 align-top">
                   <td class="py-2.5 pr-3 font-mono text-xs">{token.name}</td>
                   <td class="py-2.5 pr-3">
                     <span class="inline-flex items-center gap-2">
                       <span
                         class={cn(
-                          "inline-block size-6 shrink-0 rounded-sm border border-outline",
+                          "inline-block size-6 shrink-0 rounded-sm border border-basic",
                           token.swatch,
                         )}
                       />
-                      <span class="font-mono text-[11px] leading-snug text-muted">
+                      <span class="font-mono text-[11px] leading-snug text-subdued">
                         {token.light}
                       </span>
                     </span>
                   </td>
                   <td class="py-2.5 pr-3">
                     {/* Scoped .dark so swatch uses .dark token values from globals.css */}
-                    <span class="dark inline-flex items-center gap-2 rounded-sm bg-page p-0.5">
+                    <span class="dark inline-flex items-center gap-2 rounded-sm bg-fill-subdued p-0.5">
                       <span
                         class={cn(
-                          "inline-block size-6 shrink-0 rounded-sm border border-outline",
+                          "inline-block size-6 shrink-0 rounded-sm border border-basic",
                           token.swatch,
                         )}
                       />
-                      <span class="font-mono text-[11px] leading-snug text-muted">
+                      <span class="font-mono text-[11px] leading-snug text-subdued">
                         {token.dark}
                       </span>
                     </span>
@@ -389,7 +393,7 @@ const samplePet = petProjects[0]!;
       </div>
 
       <h3 class="pt-6 text-sm font-medium text-primary">Type</h3>
-      <p class="text-xs text-muted">
+      <p class="text-xs text-subdued">
         Families: <code class="font-mono">--family-sans</code> /
         <code class="font-mono">--family-display</code> = Geist Variable ·
         <code class="font-mono">--family-mono</code> = Geist Mono Variable ·
@@ -407,7 +411,7 @@ const samplePet = petProjects[0]!;
             <col class="w-[60%]" />
           </colgroup>
           <thead>
-            <tr class="border-b border-outline text-sm text-muted">
+            <tr class="border-b border-basic text-sm text-subdued">
               <th class="py-2 pr-2 font-medium">Name</th>
               <th class="py-2 pr-2 font-medium">Size / lh / weight / tracking</th>
               <th class="py-2 font-medium">Sample</th>
@@ -416,11 +420,11 @@ const samplePet = petProjects[0]!;
           <tbody>
             {
               typeSamples.map((row) => (
-                <tr class="border-b border-outline/70 align-top">
+                <tr class="border-b border-basic/70 align-top">
                   <td class="py-2.5 pr-2 text-sm break-words font-medium text-primary">
                     {row.name}
                   </td>
-                  <td class="py-2.5 pr-2 font-mono text-[11px] leading-snug break-words text-muted">
+                  <td class="py-2.5 pr-2 font-mono text-[11px] leading-snug break-words text-subdued">
                     {row.spec}
                   </td>
                   <td class="py-2.5 text-base">
@@ -463,7 +467,7 @@ const samplePet = petProjects[0]!;
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
           <thead>
-            <tr class="border-b border-outline text-muted">
+            <tr class="border-b border-basic text-subdued">
               <th class="py-2 pr-3 font-medium">Token</th>
               <th class="py-2 pr-3 font-medium">Value</th>
               <th class="py-2 font-medium">Use</th>
@@ -472,12 +476,12 @@ const samplePet = petProjects[0]!;
           <tbody>
             {
               spaceTokens.map((token) => (
-                <tr class="border-b border-outline/70">
+                <tr class="border-b border-basic/70">
                   <td class="py-2 pr-3 font-mono text-xs">{token.name}</td>
-                  <td class="py-2 pr-3 font-mono text-xs text-muted">
+                  <td class="py-2 pr-3 font-mono text-xs text-subdued">
                     {token.value}
                   </td>
-                  <td class="py-2 text-muted">{token.note}</td>
+                  <td class="py-2 text-subdued">{token.note}</td>
                 </tr>
               ))
             }
@@ -492,13 +496,13 @@ const samplePet = petProjects[0]!;
             <div class="flex items-center gap-3">
               <span
                 class={cn(
-                  "size-10 border border-outline bg-fill-basic",
+                  "size-10 border border-basic bg-fill-basic",
                   token.className,
                 )}
               />
               <div class="font-mono text-xs">
                 <div>{token.name}</div>
-                <div class="text-muted">{token.value}</div>
+                <div class="text-subdued">{token.value}</div>
               </div>
             </div>
           ))
@@ -509,7 +513,7 @@ const samplePet = petProjects[0]!;
       <div class="overflow-x-auto">
         <table class="w-full min-w-[36rem] text-left text-sm">
           <thead>
-            <tr class="border-b border-outline text-muted">
+            <tr class="border-b border-basic text-subdued">
               <th class="py-2 pr-3 font-medium">Token</th>
               <th class="py-2 pr-3 font-medium">Light</th>
               <th class="py-2 font-medium">Dark</th>
@@ -518,30 +522,30 @@ const samplePet = petProjects[0]!;
           <tbody>
             {
               shadowTokens.map((token) => (
-                <tr class="border-b border-outline/70 align-middle">
+                <tr class="border-b border-basic/70 align-middle">
                   <td class="py-2.5 pr-3 font-mono text-xs">{token.name}</td>
                   <td class="py-2.5 pr-3">
                     <span class="inline-flex items-center gap-2">
                       <span
                         class={cn(
-                          "size-10 shrink-0 rounded-lg border border-outline/50 bg-fill-basic",
+                          "size-10 shrink-0 rounded-lg border border-basic/50 bg-fill-basic",
                           token.className,
                         )}
                       />
-                      <span class="font-mono text-[11px] text-muted">
+                      <span class="font-mono text-[11px] text-subdued">
                         {token.light}
                       </span>
                     </span>
                   </td>
                   <td class="py-2.5">
-                    <span class="dark inline-flex items-center gap-2 rounded-sm bg-page p-1">
+                    <span class="dark inline-flex items-center gap-2 rounded-sm bg-fill-subdued p-1">
                       <span
                         class={cn(
-                          "size-10 shrink-0 rounded-lg border border-outline/50 bg-fill-basic",
+                          "size-10 shrink-0 rounded-lg border border-basic/50 bg-fill-basic",
                           token.className,
                         )}
                       />
-                      <span class="font-mono text-[11px] text-muted">
+                      <span class="font-mono text-[11px] text-subdued">
                         {token.dark}
                       </span>
                     </span>
@@ -557,7 +561,7 @@ const samplePet = petProjects[0]!;
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
           <thead>
-            <tr class="border-b border-outline text-muted">
+            <tr class="border-b border-basic text-subdued">
               <th class="py-2 pr-3 font-medium">Class</th>
               <th class="py-2 font-medium">Use</th>
             </tr>
@@ -565,9 +569,9 @@ const samplePet = petProjects[0]!;
           <tbody>
             {
               utilities.map((utility) => (
-                <tr class="border-b border-outline/70">
+                <tr class="border-b border-basic/70">
                   <td class="py-2 pr-3 font-mono text-xs">{utility.name}</td>
-                  <td class="py-2 text-muted">{utility.use}</td>
+                  <td class="py-2 text-subdued">{utility.use}</td>
                 </tr>
               ))
             }
@@ -575,14 +579,14 @@ const samplePet = petProjects[0]!;
         </table>
       </div>
       <div class="grid gap-4 sm:grid-cols-3">
-        <div class="relative h-28 border border-outline bg-page bg-grid">
-          <span class="absolute bottom-2 left-2 font-mono text-xs text-muted">bg-grid</span>
+        <div class="relative h-28 border border-basic bg-fill-subdued bg-grid">
+          <span class="absolute bottom-2 left-2 font-mono text-xs text-subdued">bg-grid</span>
         </div>
-        <div class="dots-fade relative h-28 border border-outline bg-page">
-          <span class="absolute top-2 left-2 font-mono text-xs text-muted">dots-fade</span>
+        <div class="dots-fade relative h-28 border border-basic bg-fill-subdued">
+          <span class="absolute top-2 left-2 font-mono text-xs text-subdued">dots-fade</span>
         </div>
-        <div class="dark dots-fade-out relative h-28 border border-outline bg-page">
-          <span class="absolute bottom-2 left-2 font-mono text-xs text-muted">dots-fade-out</span>
+        <div class="dark dots-fade-out relative h-28 border border-basic bg-fill-subdued">
+          <span class="absolute bottom-2 left-2 font-mono text-xs text-subdued">dots-fade-out</span>
         </div>
       </div>
     </section>
@@ -590,7 +594,7 @@ const samplePet = petProjects[0]!;
     <section class="mb-8 space-y-10">
       <div class="space-y-2">
         <h2 class="text-lg font-medium text-primary">Components in use</h2>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-subdued">
           Imported by <code class="font-mono text-xs">index.astro</code> /
           <code class="font-mono text-xs">BaseLayout</code> (directly or via
           another component). One live sample each; props listed are those the
@@ -598,59 +602,59 @@ const samplePet = petProjects[0]!;
         </p>
       </div>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">SiteHeader</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           BaseLayout · sticky · rails · marks · buttonVariants menu/outline ·
           HeaderSettings (always next to the name: settings icon reveals
           SiteSettings — Sound menu (Popover) + Mode icons — and a close ✕)
         </p>
         <div
-          class="relative overflow-hidden border border-outline bg-page"
+          class="relative overflow-hidden border border-basic bg-fill-subdued"
         >
           <SiteHeader />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">PageFrame</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           width="landing" | "reading" · sets --frame-max
         </p>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-subdued">
           Layout shell on the homepage (landing via BaseLayout); this reference
           page uses BareLayout (no site chrome).
         </p>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Block</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           rails · marks · bottomBorder · background · as
         </p>
         <Block rails={false} marks={false} bottomBorder={false}>
-          <div class="border border-outline bg-fill-basic p-4 text-sm">
+          <div class="border border-basic bg-fill-basic p-4 text-sm">
             Plain block content (rails/marks off for this reference).
           </div>
         </Block>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Container</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           pad="wide" | "narrow" | false · centers to --frame-max
         </p>
         <Container
           pad={false}
-          class="border border-dashed border-outline bg-fill-muted px-4 py-3 text-sm"
+          class="border border-dashed border-basic bg-fill-muted px-4 py-3 text-sm"
         >
           Content padded to the frame.
         </Container>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Section</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           eyebrow · title · description (text-lead) · contentClass · rails · marks · grid
         </p>
         <Section
@@ -662,38 +666,38 @@ const samplePet = petProjects[0]!;
           description="Intro under the heading — same text-lead as the hero."
           class="!py-0"
         >
-          <p class="text-sm text-muted">
+          <p class="text-sm text-subdued">
             Tall content block with header (homepage Work / Experience).
           </p>
         </Section>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Band</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           py --band-py (24) · pad narrow · rails · marks · contentClass
         </p>
         <Band rails={false} marks={false} border="none">
-          <p class="text-sm text-muted">
+          <p class="text-sm text-subdued">
             Narrow full-bleed row (CTAs / footer credit).
           </p>
         </Band>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">FrameEdgeMarks</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           edge="bottom" | "top" · stops?: number[] · draws GridSquare at each
           crossing
         </p>
-        <div class="relative h-8 border-b border-outline">
+        <div class="relative h-8 border-b border-basic">
           <FrameEdgeMarks edge="bottom" />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">buttonVariants</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           variant: outline | menu | default · size: default
         </p>
         <div class="flex flex-wrap items-center gap-3">
@@ -723,25 +727,25 @@ const samplePet = petProjects[0]!;
             ))
           }
         </div>
-        <p class="text-xs text-muted">
+        <p class="text-xs text-subdued">
           {buttonSamples.map((s) => s.label).join(" · ")}
         </p>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">BerlinStatus</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           SpinningGlobe · BerlinClock · 3D weather icon + temp · condition ·
           client:visible · inside Contacts ("Based in")
         </p>
-        <div class="border border-outline p-6">
+        <div class="border border-basic p-6">
           <BerlinStatus client:visible />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">ProjectCard</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           title · meta · image · nda · caption · hover · stack · description
         </p>
         <div class="grid gap-4 sm:grid-cols-2">
@@ -763,16 +767,16 @@ const samplePet = petProjects[0]!;
             class="aspect-square max-w-xs"
           />
         </div>
-        <p class="text-xs text-muted">
-          All cards: fill-basic at rest and hover. Work/pet hover: shadow-card-hover.
+        <p class="text-xs text-subdued">
+          All cards: fill-basic + border-basic + shadow-card; hover → border-dimmed + shadow-card-hover.
           Caption top → badge bottom-left; caption bottom → badge top-right.
         </p>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">card-badge</h3>
-        <p class="font-mono text-xs text-muted">
-          .card-badge · 12px/500 · h 24 · px 10 · pill · glass fill · inset ring
+        <p class="font-mono text-xs text-subdued">
+          .card-badge · 12px/500 · h 24 · px 10 · pill · fill-muted · border-basic · text-basic
           · blur 10px
         </p>
         <div class="relative h-24 overflow-hidden rounded-card bg-subtle">
@@ -781,48 +785,48 @@ const samplePet = petProjects[0]!;
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">ServiceTags</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           services[] · marquee · mask-fade-x · white strip under the hero
         </p>
-        <div class="overflow-hidden border border-outline">
+        <div class="overflow-hidden border border-basic">
           <ServiceTags />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Experience</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           items · client:visible · 12-col scroll-fill
         </p>
-        <div class="overflow-hidden border border-outline p-4">
+        <div class="overflow-hidden border border-basic p-4">
           <Experience client:visible items={experience.slice(0, 3)} />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Languages</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           languages[] · flag · name · level · static
         </p>
-        <div class="border border-outline p-4">
+        <div class="border border-basic p-4">
           <Languages languages={languages} />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">ReviewPins</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           reviews[] · client:visible · max 5 pins · opens ReviewsStories
         </p>
         <div
-          class="relative isolate h-[320px] overflow-visible border border-outline bg-page"
+          class="relative isolate h-[320px] overflow-visible border border-basic bg-fill-subdued"
         >
           <div
             class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
           >
-            <p class="text-sm text-muted">Kind words sample</p>
+            <p class="text-sm text-subdued">Kind words sample</p>
           </div>
           <div class="pointer-events-none absolute inset-0 z-20 overflow-visible">
             <ReviewPins client:visible reviews={reviews} />
@@ -830,56 +834,56 @@ const samplePet = petProjects[0]!;
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">ContactHeadline</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           client:visible · rotating verb
         </p>
         <div
-          class="border border-outline bg-primary p-6 text-inverse"
+          class="border border-basic bg-primary p-6 text-inverse"
         >
           <ContactHeadline client:visible />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Handwriting</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           text · as="p" | "h2" | "div" · className (size) · client:visible ·
           rewrites each time it enters view
         </p>
-        <div class="dark border border-outline bg-page p-6 text-primary">
+        <div class="dark border border-basic bg-fill-subdued p-6 text-primary">
           <Handwriting client:visible text="Kate Sosedova" className="text-[4rem]" />
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Contacts</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           contacts[] · contactForm (ContactForm: mailto subject + message) · iconLinks[] (outline icon buttons, LinkIcon) · languages[] · on a bg-fill-basic shadow-card card in the
           dark footer · includes Languages + BerlinStatus (Based in)
         </p>
-        <div class="dark border border-outline bg-page p-6 text-primary">
+        <div class="dark border border-basic bg-fill-subdued p-6 text-primary">
           <div class="rounded-(--radius-2xl) bg-fill-basic p-8 shadow-card">
             <Contacts contacts={contacts} contactForm={contactForm} iconLinks={iconLinks} languages={languages} />
           </div>
         </div>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">WaveHand</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           static + tiny inline script · waves 3× each time it scrolls into view
         </p>
-        <p class="text-lead text-muted">Hey there, I'm Kate <WaveHand /></p>
+        <p class="text-lead text-subdued">Hey there, I'm Kate <WaveHand /></p>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">BottomBlur · NatureSound</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           BaseLayout only (no standalone sample)
         </p>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-subdued">
           BottomBlur is a fixed progressive backdrop blur along the bottom 96px
           of the window (no JS). NatureSound plays the loop picked in the Sound
           menu; "Berlin weather" maps live weather, season and day/night to a
@@ -887,21 +891,21 @@ const samplePet = petProjects[0]!;
         </p>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">ScatterWorks · ElasticPage</h3>
-        <p class="font-mono text-xs text-muted">
+        <p class="font-mono text-xs text-subdued">
           client:load · homepage hero only (no standalone sample)
         </p>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-subdued">
           ScatterWorks flies project cards into the work grid. ElasticPage
           dips the page and squeezes hero cards on top overscroll, then snaps
           home. Header stays put. Homepage only.
         </p>
       </article>
 
-      <article class="space-y-3 border-t border-outline pt-8">
+      <article class="space-y-3 border-t border-basic pt-8">
         <h3 class="font-medium text-primary">Not on the live site</h3>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-subdued">
           In the repo but not imported by the homepage:
           <span class="font-mono text-xs">{unusedComponents.join(" · ")}</span>
         </p>

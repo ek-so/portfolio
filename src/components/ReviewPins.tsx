@@ -1,6 +1,8 @@
 import * as React from "react";
 import { XIcon } from "lucide-react";
 import type { Review } from "@/components/ReviewsStories";
+import { buttonVariants } from "@/components/ui/button";
+import { reviewsMoreHref } from "@/data/home";
 import { useCloseOnScroll } from "@/lib/use-close-on-scroll";
 import { cn } from "@/lib/utils";
 
@@ -23,20 +25,14 @@ const PIN_SLOTS: ReadonlyArray<{ left: string; top: string; card: CardPlace }> =
     { left: "54%", top: "78%", card: "top" },
   ];
 
-const RELATIVE_DATES = [
-  "2 mo ago",
-  "4 mo ago",
-  "6 mo ago",
-  "9 mo ago",
-  "1 yr ago",
-] as const;
-
 const PLACE_CLASS: Record<CardPlace, string> = {
   right: "top-0 left-[calc(100%+10px)]",
   left: "top-0 right-[calc(100%+10px)]",
   bottom: "top-[calc(100%+10px)] left-1/2 -translate-x-1/2",
   top: "bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2",
 };
+
+type Point = { x: number; y: number };
 
 type ReviewPinsProps = {
   reviews: readonly Review[];
@@ -55,23 +51,69 @@ function displayName(review: Review): string {
   return review.role;
 }
 
+/** Clamp a drag delta so the pin stays inside the section. */
+function clampDelta(
+  dx: number,
+  dy: number,
+  el: DOMRect,
+  bounds: DOMRect,
+): Point {
+  const minLeft = Math.min(bounds.left, bounds.right - el.width);
+  const maxLeft = Math.max(bounds.left, bounds.right - el.width);
+  const minTop = Math.min(bounds.top, bounds.bottom - el.height);
+  const maxTop = Math.max(bounds.top, bounds.bottom - el.height);
+
+  const nextLeft = Math.min(maxLeft, Math.max(minLeft, el.left + dx));
+  const nextTop = Math.min(maxTop, Math.max(minTop, el.top + dy));
+
+  return { x: nextLeft - el.left, y: nextTop - el.top };
+}
+
 /**
- * Figma-style comment pins over the Kind words grid: teardrop avatar
- * markers open one thread card at a time (Esc / outside click / scroll to close).
+ * Comment pins: hover scales; drag moves the avatar pin within the section;
+ * click (no drag) opens the side card with a close control.
  */
 export function ReviewPins({ reviews, className }: ReviewPinsProps) {
   const pins = reviews.slice(0, MAX_PINS);
   const rootRef = React.useRef<HTMLDivElement>(null);
+  const pinRefs = React.useRef<Array<HTMLDivElement | null>>([]);
+  const offsetsRef = React.useRef<Point[]>(
+    Array.from({ length: MAX_PINS }, () => ({ x: 0, y: 0 })),
+  );
+  const dragSession = React.useRef<{
+    index: number;
+    pointerId: number;
+    start: Point;
+    origin: Point;
+    moved: boolean;
+  } | null>(null);
   const [openIndex, setOpenIndex] = React.useState<number | null>(null);
+  const [offsets, setOffsets] = React.useState<Point[]>(() =>
+    Array.from({ length: MAX_PINS }, () => ({ x: 0, y: 0 })),
+  );
+  const [draggingIndex, setDraggingIndex] = React.useState<number | null>(null);
   const [reduceMotion, setReduceMotion] = React.useState(false);
-  useCloseOnScroll(openIndex !== null, () => setOpenIndex(null));
+
+  const setOffsetAt = React.useCallback((index: number, next: Point) => {
+    offsetsRef.current[index] = next;
+    setOffsets((prev) => {
+      const copy = prev.slice();
+      copy[index] = next;
+      return copy;
+    });
+  }, []);
+
+  useCloseOnScroll(
+    openIndex !== null && draggingIndex === null,
+    () => setOpenIndex(null),
+  );
 
   React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduceMotion(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReduceMotion(motionMq.matches);
+    syncMotion();
+    motionMq.addEventListener("change", syncMotion);
+    return () => motionMq.removeEventListener("change", syncMotion);
   }, []);
 
   React.useEffect(() => {
@@ -81,6 +123,7 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
       if (event.key === "Escape") setOpenIndex(null);
     };
     const onPointer = (event: PointerEvent) => {
+      if (dragSession.current) return;
       const root = rootRef.current;
       if (!root) return;
       if (event.target instanceof Node && !root.contains(event.target)) {
@@ -95,6 +138,82 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
       window.removeEventListener("pointerdown", onPointer);
     };
   }, [openIndex]);
+
+  const onPinPointerDown = (
+    index: number,
+    event: React.PointerEvent<HTMLButtonElement>,
+  ) => {
+    event.stopPropagation();
+    if (event.button !== 0) return;
+
+    const session = {
+      index,
+      pointerId: event.pointerId,
+      start: { x: event.clientX, y: event.clientY },
+      origin: offsetsRef.current[index] ?? { x: 0, y: 0 },
+      moved: false,
+    };
+    dragSession.current = session;
+    event.currentTarget.setPointerCapture(event.pointerId);
+
+    const onMove = (moveEvent: PointerEvent) => {
+      if (moveEvent.pointerId !== session.pointerId) return;
+
+      const dx = moveEvent.clientX - session.start.x;
+      const dy = moveEvent.clientY - session.start.y;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        if (!session.moved) {
+          session.moved = true;
+          // Only mark dragging after real movement — avoids hover-scale flash on click.
+          setDraggingIndex(index);
+        }
+      }
+      if (!session.moved) return;
+
+      const raw = {
+        x: session.origin.x + dx,
+        y: session.origin.y + dy,
+      };
+
+      const pinEl = pinRefs.current[session.index];
+      const boundsEl =
+        rootRef.current?.closest<HTMLElement>("#reviews") ?? rootRef.current;
+      if (!pinEl || !boundsEl) {
+        setOffsetAt(session.index, raw);
+        return;
+      }
+
+      const current = offsetsRef.current[session.index] ?? { x: 0, y: 0 };
+      const delta = clampDelta(
+        raw.x - current.x,
+        raw.y - current.y,
+        pinEl.getBoundingClientRect(),
+        boundsEl.getBoundingClientRect(),
+      );
+      setOffsetAt(session.index, {
+        x: current.x + delta.x,
+        y: current.y + delta.y,
+      });
+    };
+
+    const onUp = (upEvent: PointerEvent) => {
+      if (upEvent.pointerId !== session.pointerId) return;
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+
+      const { moved } = session;
+      dragSession.current = null;
+      setDraggingIndex(null);
+      if (!moved) {
+        setOpenIndex((current) => (current === index ? null : index));
+      }
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  };
 
   if (pins.length === 0) return null;
 
@@ -111,8 +230,9 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
       {pins.map((review, index) => {
         const slot = PIN_SLOTS[index] ?? PIN_SLOTS[0]!;
         const open = openIndex === index;
+        const dragging = draggingIndex === index;
+        const offset = offsets[index] ?? { x: 0, y: 0 };
         const name = displayName(review);
-        const when = RELATIVE_DATES[index] ?? RELATIVE_DATES[0];
         const initials = initialsFor(review);
 
         return (
@@ -120,39 +240,61 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
             key={`${review.role}-${review.company}-${index}`}
             className={cn(
               "pointer-events-auto absolute overflow-visible",
-              open ? "z-30" : "z-10",
+              open || dragging ? "z-30" : "z-10",
             )}
-            style={{ left: slot.left, top: slot.top }}
+            style={{
+              left: slot.left,
+              top: slot.top,
+              transform: `translate(${offset.x}px, ${offset.y}px)`,
+            }}
           >
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={`review-pin-card-${index}`}
-              aria-label={`Review from ${name} at ${review.company}`}
-              onClick={(event) => {
-                event.stopPropagation();
-                setOpenIndex((current) => (current === index ? null : index));
+            {/* Ref on the avatar chrome only — not the open card — for drag bounds. */}
+            <div
+              ref={(el) => {
+                pinRefs.current[index] = el;
               }}
               className={cn(
-                "review-pin group relative block size-10 origin-bottom-left overflow-visible rounded-[50%_50%_50%_var(--radius-s)] bg-fill-basic p-0.5 shadow-pill",
-                "outline-none focus-visible:ring-[3px] focus-visible:ring-outline-hover/50",
+                "review-pin-scale origin-center",
                 !reduceMotion &&
-                  "transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:scale-105",
-                open && !reduceMotion && "-translate-y-0.5 scale-105",
+                  "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-125",
+                open && !reduceMotion && "scale-125",
               )}
             >
-              {review.avatar ? (
-                <img
-                  src={review.avatar}
-                  alt=""
-                  className="size-full rounded-full object-cover"
-                />
-              ) : (
-                <span className="text-mono-caps flex size-full items-center justify-center rounded-full bg-fill-muted text-subtle">
-                  {initials}
-                </span>
-              )}
-            </button>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={`review-pin-card-${index}`}
+                aria-label={`Review from ${name} at ${review.company}`}
+                onPointerDown={(event) => onPinPointerDown(index, event)}
+                onClick={(event) => {
+                  // Open/close is handled on pointerup when it wasn’t a drag.
+                  event.preventDefault();
+                  event.stopPropagation();
+                }}
+                className={cn(
+                  "review-pin relative block size-10 touch-none overflow-visible rounded-[50%_50%_50%_var(--radius-s)] border border-basic bg-fill-basic p-1 shadow-pill",
+                  "outline-none transition-[box-shadow,border-color,background-color] duration-500 ease-out",
+                  "focus-visible:ring-[3px] focus-visible:ring-dimmed/50",
+                  open
+                    ? /* Selected: invert chrome; keep resting (non-hover) shadow. */
+                      "dark hover:border-basic hover:bg-fill-basic hover:shadow-pill"
+                    : "hover:border-dimmed hover:bg-fill-basic hover:shadow-pill-hover",
+                )}
+              >
+                {review.avatar ? (
+                  <img
+                    src={review.avatar}
+                    alt=""
+                    className="pointer-events-none size-full rounded-full object-cover"
+                    draggable={false}
+                  />
+                ) : (
+                  <span className="text-mono-caps pointer-events-none flex size-full items-center justify-center rounded-full bg-fill-muted text-subtle">
+                    {initials}
+                  </span>
+                )}
+              </button>
+            </div>
 
             {open && (
               <div
@@ -160,48 +302,41 @@ export function ReviewPins({ reviews, className }: ReviewPinsProps) {
                 role="dialog"
                 aria-label={`Comment from ${name}`}
                 className={cn(
-                  "absolute z-50 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-outline/70 bg-fill-basic p-3.5 shadow-float",
+                  "absolute z-50 w-[min(24rem,calc(100vw-2.5rem))] rounded-2xl border border-basic bg-fill-basic py-5 pr-5 pl-6 shadow-pill transition-[box-shadow,border-color,background-color] hover:border-dimmed hover:bg-fill-basic hover:shadow-pill-hover",
                   PLACE_CLASS[slot.card],
                 )}
                 onPointerDown={(event) => event.stopPropagation()}
               >
-                <div className="flex items-start gap-2.5">
-                  {review.avatar ? (
-                    <img
-                      src={review.avatar}
-                      alt=""
-                      className="size-8 shrink-0 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-mono-caps flex size-8 shrink-0 items-center justify-center rounded-full bg-fill-muted text-subtle">
-                      {initials}
-                    </span>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="text-description-bold text-primary">
-                          {name}
-                        </p>
-                        <p className="text-caption text-muted">
-                          {review.company}
-                          <span className="text-outline"> · </span>
-                          {when}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label="Close review"
-                        onClick={() => setOpenIndex(null)}
-                        className="shrink-0 rounded-pill p-1 text-muted outline-none hover:bg-fill-muted hover:text-primary focus-visible:ring-[3px] focus-visible:ring-outline-hover/50"
-                      >
-                        <XIcon className="size-3.5" strokeWidth={2.25} />
-                      </button>
-                    </div>
-                    <p className="text-description mt-2 text-primary">
-                      {review.body}
-                    </p>
-                  </div>
+                <div className="relative pr-9">
+                  <button
+                    type="button"
+                    aria-label="Close review"
+                    onClick={() => setOpenIndex(null)}
+                    className={cn(
+                      buttonVariants({
+                        variant: "ghost",
+                        size: "icon-sm",
+                      }),
+                      "absolute top-0 right-0 z-10 shrink-0 cursor-pointer text-subdued",
+                    )}
+                  >
+                    <XIcon className="size-4" strokeWidth={2.25} />
+                  </button>
+                  <p className="text-description-bold text-primary">{name}</p>
+                  <p className="text-description text-subdued">
+                    {review.company}
+                  </p>
+                  <p className="text-description mt-2 text-primary">
+                    {review.body}
+                  </p>
+                  <a
+                    href={reviewsMoreHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-text text-description-accent mt-3 inline-block cursor-pointer text-subdued"
+                  >
+                    Open on LinkedIn
+                  </a>
                 </div>
               </div>
             )}

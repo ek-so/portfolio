@@ -1,7 +1,8 @@
 import * as React from "react";
-import caveat from "tegaki/fonts/caveat";
 import { TegakiRenderer, type TegakiRendererHandle } from "tegaki/react";
 
+import caveat from "@/assets/tegaki/caveat-latin-extended/bundle";
+import { wobblePlugin } from "@/lib/tegaki-wobble";
 import { cn } from "@/lib/utils";
 
 type HandwritingProps = {
@@ -11,12 +12,23 @@ type HandwritingProps = {
 };
 
 /** Starts paused; the observer below writes it out each time it enters view. */
-const TIME = { mode: "uncontrolled", playing: false, delay: 0.2, speed: 1.6 } as const;
+const TIME = { mode: "uncontrolled", playing: false, delay: 0.1, speed: 2.8 } as const;
+
+/** Matches Tegaki Studio Style → Effects / Rendering (seed, wobble, clip, segment). */
+const SEED = 130;
+const PLUGINS = [
+  wobblePlugin({ amplitude: 3, frequency: 10, mode: "noise" }),
+] as const;
+const QUALITY = {
+  clipText: 1,
+  segmentSize: 2,
+  smoothing: false,
+} as const;
 
 /**
- * Text written by hand, stroke by stroke (Tegaki, Caveat), over real selectable
- * text. Rewrites every time it scrolls into view and wipes once out of view.
- * Ink follows the text colour; set the size with a font-size class.
+ * Text written by hand, stroke by stroke (Tegaki, Caveat Latin Extended), over
+ * real selectable text. Studio Style settings: wobble noise, seed 130, clip ×1,
+ * no pressure/taper/glow; lh 0.8 / tracking −1px. Rewrites on scroll-in.
  */
 export function Handwriting({ text, as = "p", className }: HandwritingProps) {
   const ref = React.useRef<TegakiRendererHandle>(null);
@@ -44,8 +56,12 @@ export function Handwriting({ text, as = "p", className }: HandwritingProps) {
       as={as}
       font={caveat}
       time={TIME}
+      seed={SEED}
+      plugins={PLUGINS}
+      quality={QUALITY}
+      pressure={0}
       reducedMotion="user"
-      className={cn("leading-none tracking-normal", className)}
+      className={cn("leading-[0.8] tracking-[-1px]", className)}
     >
       {text}
     </TegakiRenderer>

@@ -58,7 +58,7 @@ export function PillInput({
       ref={formRef}
       onSubmit={handleSubmit}
       className={cn(
-        "relative flex items-center rounded-pill border border-outline/80 bg-fill-basic shadow-pill",
+        "relative flex items-center rounded-pill border border-basic/80 bg-fill-basic shadow-pill",
         compact ? "w-fit gap-1 p-1" : "w-full gap-2 p-2",
         "transition-colors duration-200 has-[:focus]:border-accent-foreground",
         className,
@@ -79,7 +79,7 @@ export function PillInput({
         onMouseDown={onMouseDown}
         placeholder={placeholder}
         className={cn(
-          "min-w-0 flex-1 bg-transparent text-sm text-primary outline-none placeholder:text-muted disabled:opacity-60",
+          "min-w-0 flex-1 bg-transparent text-sm text-primary outline-none placeholder:text-subdued disabled:opacity-60",
           compact ? "px-2.5 py-1" : "px-3 py-2",
           inputClassName,
         )}

@@ -393,7 +393,7 @@ export function ScatterWorks({
             onPointerLeave={interactive ? onCardLeave : undefined}
             onClick={onCardClick}
             className={cn(
-              "absolute overflow-hidden rounded-(--radius-2xl) bg-fill-basic p-(--card-pad) shadow-card",
+              "absolute overflow-hidden rounded-(--radius-2xl) border border-basic bg-fill-basic p-(--card-pad) shadow-card transition-[border-color,box-shadow] duration-500 hover:border-dimmed hover:shadow-card-hover",
               !ready && "invisible",
             )}
             style={{
@@ -411,7 +411,7 @@ export function ScatterWorks({
                   className="absolute inset-0 size-full object-cover"
                 />
               ) : (
-                <div className="absolute inset-0 bg-fill-soft" />
+                <div className="absolute inset-0 bg-fill-dimmed" />
               )}
             </div>
           </a>

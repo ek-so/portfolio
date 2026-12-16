@@ -19,20 +19,20 @@ const { contacts, contactForm, iconLinks, languages } = Astro.props;
 
 <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-6">
   <div class="space-y-5 md:col-span-7">
-    <p class="text-mono-caps text-muted">Get in touch</p>
+    <p class="text-mono-caps text-subdued">Get in touch</p>
     <ul class="flex flex-col gap-4">
       {
         contacts.map((contact) => (
           <li class="text-body grid grid-cols-[6rem_1fr] items-baseline gap-4">
-            <span class="text-muted">{contact.label}</span>
+            <span class="text-subdued">{contact.label}</span>
             <a
               href={contact.href}
-              class="link-text inline-flex w-fit items-center gap-1 whitespace-nowrap text-primary"
+              class="link-text inline-flex w-fit items-center gap-1 whitespace-nowrap"
               {...(contact.external ? { target: "_blank", rel: "noreferrer" } : {})}
             >
               {contact.value}
               {contact.external && (
-                <ArrowUpRightIcon className="size-4 text-muted" strokeWidth={2.25} />
+                <ArrowUpRightIcon className="size-4 text-subdued" strokeWidth={2.25} />
               )}
             </a>
           </li>
@@ -65,9 +65,9 @@ const { contacts, contactForm, iconLinks, languages } = Astro.props;
     </div>
   </div>
   <div class="space-y-5 md:col-span-5">
-    <p class="text-mono-caps text-muted">Languages</p>
+    <p class="text-mono-caps text-subdued">Languages</p>
     <Languages languages={languages} />
-    <p class="text-mono-caps pt-7 text-muted">Based in</p>
+    <p class="text-mono-caps pt-7 text-subdued">Based in</p>
     <BerlinStatus client:visible className="flex-wrap gap-x-6 gap-y-0" />
   </div>
 </div>

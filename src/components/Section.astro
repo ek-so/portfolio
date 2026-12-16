@@ -48,7 +48,7 @@ const {
   marks={!last && marks}
   bottomBorder={!last}
   markStops={markStops}
-  background={grid ? "bg-page bg-grid" : undefined}
+  background={grid ? "bg-fill-subdued bg-grid" : undefined}
   class={cn("scroll-mt-28 py-16 md:py-24", className)}
 >
   <Container>
@@ -57,7 +57,7 @@ const {
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
           <div class="min-w-0 flex-1 space-y-3">
             {eyebrow && (
-              <p class="text-mono-caps text-muted">
+              <p class="text-mono-caps text-subdued">
                 {eyebrow}
               </p>
             )}
@@ -67,7 +67,7 @@ const {
               </h2>
             )}
             {description && (
-              <p class="text-lead max-w-2xl text-muted">
+              <p class="text-lead max-w-2xl text-subdued">
                 {description}
               </p>
             )}
@@ -75,7 +75,7 @@ const {
           {actionHref && actionLabel && (
             <a
               href={actionHref}
-              class="link-text text-sm font-medium text-subtle"
+              class="link-text text-sm font-medium"
             >
               {actionLabel}
             </a>

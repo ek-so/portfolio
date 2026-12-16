@@ -106,7 +106,7 @@ export function ReviewsStories({
               <React.Fragment key={`${review.role}-${review.company}-${i}`}>
                 {i > 0 && (
                   <span
-                    className="font-mono text-xs text-outline"
+                    className="font-mono text-xs text-basic"
                     aria-hidden="true"
                   >
                     |
@@ -122,7 +122,7 @@ export function ReviewsStories({
                     navItemClass,
                     selected
                       ? "font-semibold text-primary"
-                      : "font-normal text-muted hover:text-muted",
+                      : "font-normal text-subdued hover:text-subdued",
                   )}
                 >
                   {label}
@@ -130,7 +130,7 @@ export function ReviewsStories({
               </React.Fragment>
             );
           })}
-          <span className="font-mono text-xs text-outline" aria-hidden="true">
+          <span className="font-mono text-xs text-basic" aria-hidden="true">
             |
           </span>
           <a
@@ -139,7 +139,7 @@ export function ReviewsStories({
             rel="noreferrer"
             className={cn(
               navItemClass,
-              "text-muted hover:text-muted",
+              "text-subdued hover:text-subdued",
             )}
           >
             more
@@ -170,7 +170,7 @@ export function ReviewsStories({
               <p className="text-sm font-semibold text-primary">
                 {active.role}
               </p>
-              <p className="text-sm text-muted">{active.company}</p>
+              <p className="text-sm text-subdued">{active.company}</p>
             </div>
           </figcaption>
         </figure>

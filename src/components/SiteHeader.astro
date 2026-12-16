@@ -19,7 +19,7 @@ const logoHref = onHome ? "#top" : "/#top";
   rails
   marks
   bottomBorder
-  background="bg-page/90"
+  background="bg-fill-subdued/70"
   class="sticky top-0 z-50 backdrop-blur-md"
 >
   <Container
@@ -29,7 +29,7 @@ const logoHref = onHome ? "#top" : "/#top";
     <div class="relative z-10 flex min-w-0 items-center gap-1">
       <a
         href={logoHref}
-        class="flex min-w-0 items-center gap-3 rounded-pill py-0.5 pr-2 transition-colors hover:bg-fill-muted"
+        class="flex min-w-0 items-center gap-3 rounded-pill py-0.5 pr-2"
       >
         <img
           src={kateAvatar.src}
@@ -38,7 +38,7 @@ const logoHref = onHome ? "#top" : "/#top";
           height={kateAvatar.height}
           class="size-8 shrink-0 rounded-full object-cover"
         />
-        <span class="truncate text-description-accent">{site.author}</span>
+        <span class="truncate text-description-accent text-primary">{site.author}</span>
       </a>
       <HeaderSettings client:load />
     </div>
@@ -62,7 +62,7 @@ const logoHref = onHome ? "#top" : "/#top";
         download
         class={cn(buttonVariants({ variant: "outline", size: "default" }))}
       >
-        <DownloadIcon className="size-4" strokeWidth={2.25} />
+        <DownloadIcon className="size-4 text-current" strokeWidth={2.25} />
         CV
       </a>
     </div>

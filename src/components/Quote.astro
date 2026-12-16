@@ -26,18 +26,18 @@ const { body, name, role, avatar, featured = false } = Astro.props;
         )}
         <div class="text-left">
           <p class="text-sm font-semibold text-primary">{name}</p>
-          <p class="text-sm text-muted">{role}</p>
+          <p class="text-sm text-subdued">{role}</p>
         </div>
       </figcaption>
     </figure>
   ) : (
-    <figure class="flex h-full flex-col justify-between gap-8 rounded-2xl border border-outline/70 bg-fill-basic p-6 shadow-soft">
+    <figure class="flex h-full flex-col justify-between gap-8 rounded-2xl border border-basic/70 bg-fill-basic p-6 shadow-dimmed">
       <blockquote class="font-display text-xl leading-snug tracking-tight text-primary">
         “{body}”
       </blockquote>
       <figcaption>
         <p class="text-sm font-medium text-primary">{name}</p>
-        <p class="text-sm text-muted">{role}</p>
+        <p class="text-sm text-subdued">{role}</p>
       </figcaption>
     </figure>
   )

@@ -220,7 +220,7 @@ function SoundMenu({ sound, onChoose }: SoundMenuProps) {
       >
         {soundName(option)}
         {option === "weather" && weatherNow ? (
-          <span className="text-muted">· {trackName(weatherNow)}</span>
+          <span className="text-subdued">· {trackName(weatherNow)}</span>
         ) : null}
         {selected ? (
           <CheckIcon className="ml-auto size-4" strokeWidth={2.25} aria-hidden />
@@ -253,7 +253,7 @@ function SoundMenu({ sound, onChoose }: SoundMenuProps) {
           {AMBIENT_SOUNDS.map(renderOption)}
         </div>
         {sound !== "off" ? (
-          <div className="mt-2 border-t border-outline pt-2">
+          <div className="mt-2 border-t border-basic pt-2">
             <Button
               type="button"
               variant="menu"

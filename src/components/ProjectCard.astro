@@ -41,11 +41,11 @@ const {
 /** Same radius Work uses for the photo inside the chrome pad. */
 const mediaRadius = "rounded-card-inner";
 /**
- * Shared chrome: Hamza pad / radius / rest shadow.
- * Work rests on white `--fill-basic` and picks up hover shadow; the Pet cell rests on the page and turns white on hover.
+ * Shared chrome: pad / radius / fill-basic + border-basic → border-dimmed.
+ * Work rests on `--fill-basic`; Pet cell rests on the page and turns white on hover.
  */
 const mediaCardChrome =
-  "overflow-hidden rounded-card bg-fill-basic p-(--card-pad) shadow-card";
+  "overflow-hidden rounded-card border border-basic bg-fill-basic p-(--card-pad) shadow-card transition-[border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-dimmed group-hover:shadow-card-hover";
 const stacked = stack === "media-first" || stack === "copy-first";
 const revealAtBottom = stack === "media-first";
 /** Caption top-left → badge bottom-left; caption bottom-left → badge top-right. */
@@ -89,7 +89,7 @@ const workBadgePos =
               {title}
             </h3>
             {description && (
-              <p class="text-body line-clamp-2 text-muted">
+              <p class="text-body line-clamp-2 text-subdued">
                 {description}
               </p>
             )}
@@ -118,7 +118,7 @@ const workBadgePos =
                 ) : (
                   <div
                     class={cn(
-                      "absolute inset-0 size-full bg-fill-soft",
+                      "absolute inset-0 size-full bg-fill-dimmed",
                       mediaRadius,
                     )}
                   />
@@ -150,7 +150,7 @@ const workBadgePos =
           ) : (
             <div
               class={cn(
-                "project-card-image absolute inset-0 bg-fill-soft",
+                "project-card-image absolute inset-0 bg-fill-dimmed",
                 mediaRadius,
               )}
             />
@@ -165,11 +165,11 @@ const workBadgePos =
 
         <div
           class={cn(
-            "project-card-caption absolute inset-x-0 z-10 flex flex-col gap-1 px-5 py-4",
+            "project-card-caption absolute inset-x-0 z-10 flex flex-col gap-1 px-6 py-5",
             caption === "top" ? "top-0" : "bottom-0",
           )}
         >
-          <p class="truncate text-description text-muted">{meta}</p>
+          <p class="truncate text-description text-subdued">{meta}</p>
           <h3 class="text-h4 text-primary">
             {title}
           </h3>
@@ -200,6 +200,7 @@ const workBadgePos =
   }
 
   .project-card[data-hover="media"]:hover {
+    border-color: var(--border-dimmed);
     box-shadow: var(--shadow-card-hover);
     transition-delay: 220ms;
   }
@@ -245,12 +246,14 @@ const workBadgePos =
   .project-card[data-hover="card"] .project-card-image {
     transition:
       transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+      border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
       box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
   }
 
   .project-card[data-hover="card"]:hover .project-card-image {
     position: relative;
     z-index: 41;
+    border-color: var(--border-dimmed);
     box-shadow: var(--shadow-card-hover);
     transition-delay: 220ms;
   }
@@ -287,13 +290,13 @@ const workBadgePos =
 
     .project-card[data-hover="media"][data-caption="bottom"]:hover
       .project-card-image {
-      transform: translate3d(2.75rem, -4.75rem, 0) rotate(4deg);
+      transform: translate3d(2.75rem, calc(-4.75rem - 8px), 0) rotate(4deg);
       transition-delay: 220ms;
     }
 
     .project-card[data-hover="media"][data-caption="top"]:hover
       .project-card-image {
-      transform: translate3d(-2.75rem, 4.75rem, 0) rotate(-4deg);
+      transform: translate3d(-2.75rem, calc(4.75rem + 8px), 0) rotate(-4deg);
       transition-delay: 220ms;
     }
 

@@ -16,19 +16,33 @@ interface Props {
 const { edge, stops = [], class: className } = Astro.props;
 
 const xs = [...new Set([0, ...stops, 1])].sort((a, b) => a - b);
+
+/**
+ * Stroke centers: rails are `w-px` from the frame edge (center ±0.5px);
+ * mid stops sit on `border-r` (center just left of the fraction).
+ */
+const centerX = (x: number): string => {
+  if (x === 0) return "0.5px";
+  if (x === 1) return "calc(100% - 0.5px)";
+  return `calc(${x * 100}% - 0.5px)`;
+};
 ---
 
+<!--
+  1px-tall strip sits exactly on the border stroke (outside the padding edge).
+  Squares are placed on the stroke center (50% of this strip).
+-->
 <div
   aria-hidden="true"
   class={cn(
-    "pointer-events-none absolute inset-x-0 z-[2] mx-auto h-0 w-full max-w-(--frame-max)",
-    edge === "top" ? "top-0" : "bottom-0",
+    "pointer-events-none absolute inset-x-0 z-[2] mx-auto h-px w-full max-w-(--frame-max)",
+    edge === "top" ? "-top-px" : "-bottom-px",
     className,
   )}
 >
   {
     xs.map((x) => (
-      <GridSquare style={`left: ${x * 100}%; top: 0;`} />
+      <GridSquare style={`left:${centerX(x)};top:50%;`} />
     ))
   }
 </div>

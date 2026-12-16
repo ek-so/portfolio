@@ -4,49 +4,49 @@ import { site } from "@/config/site";
 export const projects = [
   {
     title: "Leapsome",
-    meta: "Jan 23–Jun 24 · Web App · HRIS",
+    meta: "Jan 23–Jun 24",
     image:
       "https://framerusercontent.com/images/UIRWk7avGZ0ZdsJJJb01TIHFWA.png?width=1800&height=1140",
     nda: true,
   },
   {
     title: "Yandex Services",
-    meta: "Mar 21–Jul 22 · Web & Mobile · On-demand",
+    meta: "Mar 21–Jul 22",
     image:
       "https://framerusercontent.com/images/6lcBXC5K4jspkJ54ZRs1hvPw0.png?width=1800&height=1140",
     nda: true,
   },
   {
     title: "Mera Performance",
-    meta: "Aug 20–Mar 21 · Productivity",
+    meta: "Aug 20–Mar 21",
     image:
       "https://framerusercontent.com/images/cQfA33T7as5MqfqhBJPY4aeDKA.png?width=1800&height=1140",
     nda: false,
   },
   {
     title: "Sberdisk",
-    meta: "Sep 20–Jan 21 · Web & Mobile · Cloud",
+    meta: "Sep 20–Jan 21",
     image:
       "https://framerusercontent.com/images/9Rm0I9kEazgcQ9rgFpzSMVDgjc.png?width=1800&height=1140",
     nda: true,
   },
   {
     title: "Plastic Surgery Institute",
-    meta: "Dec 19–Jun 20 · Medicine",
+    meta: "Dec 19–Jun 20",
     image:
       "https://framerusercontent.com/images/ituKf4SYpm0GXOkJeDFb1zgqtrA.png?width=1800&height=1140",
     nda: true,
   },
   {
     title: "Rival CrossFit",
-    meta: "Oct 19 · Mobile App · Sport",
+    meta: "Oct 19",
     image:
       "https://framerusercontent.com/images/Hqc0p0fEZXsJq84tNdbjqxVrs.png?width=1800&height=1140",
     nda: false,
   },
   {
     title: "Otkritie Bank",
-    meta: "Dec 18–Aug 19 · Mobile App · Finance",
+    meta: "Dec 18–Aug 19",
     image:
       "https://framerusercontent.com/images/IFxv0AG0C9jWa09RtK6KNPAKc30.png?width=1800&height=1140",
     nda: false,

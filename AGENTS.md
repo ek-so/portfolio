@@ -68,11 +68,11 @@ Compose pages from these instead of one-off markup:
 | BottomBlur | `BottomBlur.astro` | Fixed progressive backdrop blur along the viewport bottom (in BaseLayout, no JS) |
 | Handwriting | `Handwriting.tsx` | Text hand-written stroke by stroke by Tegaki (Caveat): Kind words heading + footer name (`client:visible`) |
 | FooterWordmark | `FooterWordmark.tsx` | Fit-to-width progressive-blur name (unused, replaced by Handwriting) |
-| Button / Card / Popover / Input / Textarea | `components/ui/` | shadcn primitives, pill + soft-shadow styled (Popover: `bg-page` + `shadow-card`, options `rounded-md`; Input/Textarea share `fieldClass`: `bg-page`, `border-outline`, `rounded-md`) |
+| Button / Card / Popover / Input / Textarea | `components/ui/` | shadcn primitives, pill + soft-shadow styled (Popover: `bg-fill-subdued` + `shadow-card`, options `rounded-md`; Input/Textarea share `fieldClass`: `bg-fill-subdued`, `border-basic`, `rounded-md`) |
 | Icons | `lucide-react` | Lucide only — use `*Icon` exports. Brand logos Lucide lacks: Phosphor (`@phosphor-icons/react/ssr`) via `LinkIcon.astro` |
 
 Page layout (notebook):
-- One continuous slightly grey page (`bg-background`). Cards/pills can use white `bg-surface`.
+- One continuous slightly grey page (`bg-fill-subdued`) including the menu. Cards/pills can use white `bg-fill-basic`.
 - Each `Block` (via Section / Band / header / footer) owns its own vertical rails at `--frame-max`. Turn rails off on Thoughts + footer only.
 - Adjacent blocks with rails on meet flush so the side lines read continuous (no gap, no double stroke).
 - Each `Section` / `Band` / header draws a **full-bleed** horizontal rule edge to edge across the viewport.

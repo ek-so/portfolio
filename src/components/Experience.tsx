@@ -73,21 +73,14 @@ export function Experience({
       const trackRect = track.getBoundingClientRect();
       const trackTop = trackRect.top + window.scrollY;
       const trackHeight = track.offsetHeight || 1;
-      const sectionEl =
-        (root.closest("section") as HTMLElement | null) ?? root;
-      const sectionTop =
-        sectionEl.getBoundingClientRect().top + window.scrollY;
-      // Start once the section is ~1/4 into the viewport (top at 75% down).
-      // Stretch the range past the track length so fill advances more gradually.
-      const start = sectionTop - window.innerHeight * 0.75;
-      const end = start + trackHeight * 1.65;
+      // Each dot lights when its entry hits mid-viewport; fill follows the same line.
+      const viewportMid = window.scrollY + window.innerHeight * 0.5;
       const next = Math.min(
         1,
-        Math.max(0, (window.scrollY - start) / Math.max(1, end - start)),
+        Math.max(0, (viewportMid - trackTop) / trackHeight),
       );
       setProgress(next);
 
-      const probe = trackTop + next * trackHeight;
       let reached = 0;
       for (const node of nodeRefs.current) {
         if (!node) continue;
@@ -95,7 +88,7 @@ export function Experience({
           node.getBoundingClientRect().top +
           window.scrollY +
           node.offsetHeight / 2;
-        if (probe >= nodeCenter) reached += 1;
+        if (viewportMid >= nodeCenter) reached += 1;
       }
       setActiveCount(reached);
     };
@@ -135,7 +128,7 @@ export function Experience({
       <div className="min-w-0 space-y-3 md:sticky md:top-[calc(var(--site-header-height)+var(--sticky-gap-below-menu))] md:col-span-6 md:self-start md:pr-10">
         <p
           ref={eyebrowRef}
-          className="text-mono-caps text-muted"
+          className="text-mono-caps text-subdued"
         >
           {eyebrow}
         </p>
@@ -147,12 +140,12 @@ export function Experience({
       {/* Center line: first square → last */}
       <div
         ref={trackRef}
-        className="pointer-events-none absolute left-4 w-[1.5px] bg-outline md:left-1/2 md:-translate-x-1/2"
+        className="pointer-events-none absolute left-4 w-[1.5px] bg-dimmed md:left-1/2 md:-translate-x-1/2"
         style={{ top: trackBox.top, height: trackBox.height }}
         aria-hidden="true"
       >
         <div
-          className="absolute inset-x-0 top-0 h-full origin-top bg-primary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="absolute inset-x-0 top-0 h-full origin-top bg-solid transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{ transform: `scaleY(${progress})` }}
         />
       </div>
@@ -173,8 +166,8 @@ export function Experience({
                 className={cn(
                   "absolute top-[0.2rem] left-4 size-2.5 -translate-x-1/2 rounded-none border-[1.5px] transition-colors duration-300 md:left-0 md:-translate-x-1/2",
                   active
-                    ? "border-primary bg-primary"
-                    : "border-outline bg-page",
+                    ? "border-solid bg-solid"
+                    : "border-dimmed bg-fill-subdued",
                 )}
                 aria-hidden="true"
               />
@@ -183,7 +176,7 @@ export function Experience({
                 ref={i === 0 ? yearsRef : undefined}
                 className={cn(
                   "text-mono-caps transition-colors duration-300",
-                  active ? "text-primary" : "text-muted",
+                  active ? "text-primary" : "text-subdued",
                 )}
               >
                 {item.dates}
@@ -199,7 +192,7 @@ export function Experience({
                   {item.company}
                 </a>
               </h3>
-              <p className="text-description mt-1 text-muted">
+              <p className="text-description mt-2 text-subdued">
                 {item.role}
               </p>
               <p className="text-body mt-3 max-w-xl text-subtle">

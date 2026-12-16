@@ -23,12 +23,12 @@ const {
 <a
   href={href}
   class={cn(
-    "group block rounded-2xl border border-outline/70 bg-fill-basic p-5 shadow-soft transition-transform duration-300 hover:-translate-y-0.5 md:p-6",
+    "group block rounded-2xl border border-basic/70 bg-fill-basic p-5 shadow-dimmed transition-transform duration-300 hover:-translate-y-0.5 md:p-6",
     featured && "md:col-span-2 md:row-span-2",
   )}
 >
   <article class="flex h-full flex-col gap-4">
-    <p class="text-mono-caps text-muted">
+    <p class="text-mono-caps text-subdued">
       {author ? `${date} · ${author}` : date}
     </p>
     <h3
@@ -41,7 +41,7 @@ const {
     </h3>
     {
       excerpt && (
-        <p class="text-sm leading-relaxed text-muted md:text-base">
+        <p class="text-sm leading-relaxed text-subdued md:text-base">
           {excerpt}
         </p>
       )
